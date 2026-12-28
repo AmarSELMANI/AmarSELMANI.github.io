@@ -24,15 +24,15 @@ site.prices.dzd = Object.fromEntries(Object.entries(site.prices.eur)
 
 const NB = '\u00a0', NN = '\u202f';
 
-// Aksat's address. Change it here, once, when the Netlify site is renamed, then run src/build.mjs.
-const AKSAT = 'https://el-baraka-demo.netlify.app/';
+// Aksat's address: change it here, then run src/build.mjs.
+const AKSAT = 'https://aksat.netlify.app/';
 
 // Projects shown on the light table, in order. Screens are real captures of the live demos (October 2026).
 // `page` is the project's description page: under each language's home for work/<slug>/ (built by
 // src/build.mjs from T[lang].pages), or the B2B demo's own page. `demo` is where the description page sends
 // visitors; Aksat and HyperTech have a live site instead (`live`, one address per language).
 export const projects = [
-  { id: 'aksat', slug: 'aksat', page: 'work/aksat/', url: 'Aksat · démo',
+  { id: 'aksat', slug: 'aksat', page: 'work/aksat/', url: 'aksat.netlify.app',
     live: { en: AKSAT, fr: AKSAT },
     mock: { kind: 'browser', src: 'img/aksat.webp', w: 1600, h: 1000, pos: '0 0', phone: { src: 'img/aksat-phone.webp', w: 780, h: 1688 } } },
   { id: 'hypertech', slug: 'hypertech', page: 'work/hypertech/', url: 'hypertech-dz.netlify.app',

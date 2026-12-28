@@ -260,7 +260,7 @@ export const T = {
         ],
         role: ['I designed the brand and built the whole platform: the logo, the store, the PC builder, the motion and the admin panel. The store runs on example products until its database is connected.'],
         stack: ['Next.js', 'React', 'TypeScript', 'Supabase', 'Netlify', 'SVG & CSS animation'],
-        note: 'The live site shows example products and saves no order. The PC builder is shown in screenshots: it joins the public site with its next update.',
+        note: 'The live site shows example products and saves no order. The PC builder works there too: try it, nothing is ordered.',
         shotAlts: ['The PC builder: a complete build powers on, its fans spinning and its lights running', 'The PC builder in a compact case: a part that does not fit is greyed out, with the reason', 'The shop: real product photos, with filters by brand and specification'],
       },
       naftal: {
@@ -551,7 +551,7 @@ export const T = {
         ],
         role: [`J’ai conçu la marque et développé toute la plateforme${NB}: le logo, la boutique, le configurateur, les animations et l’espace d’administration. La boutique tourne sur des produits d’exemple tant que sa base de données n’est pas connectée.`],
         stack: ['Next.js', 'React', 'TypeScript', 'Supabase', 'Netlify', 'Animation SVG et CSS'],
-        note: `Le site en ligne montre des produits d’exemple et n’enregistre aucune commande. Le configurateur est montré en captures${NB}: il rejoindra le site public à sa prochaine mise à jour.`,
+        note: `Le site en ligne montre des produits d’exemple et n’enregistre aucune commande. Le configurateur y fonctionne aussi${NB}: essayez-le, rien n’est commandé.`,
         shotAlts: [`Le configurateur${NB}: une configuration complète démarre, ventilateurs en rotation et lumières allumées`, `Le configurateur dans un boîtier compact${NB}: une pièce qui n’y va pas est grisée, avec la raison`, `La boutique${NB}: de vraies photos de produits, avec des filtres par marque et par caractéristique`],
       },
       naftal: {

@@ -24,14 +24,17 @@ site.prices.dzd = Object.fromEntries(Object.entries(site.prices.eur)
 
 const NB = '\u00a0', NN = '\u202f';
 
+// Aksat's address: change it here, then run src/build.mjs.
+const AKSAT = 'https://aksat.netlify.app/';
+
 // Projects shown on the light table, in order. Screens are real captures of the live demos (October 2026).
 // `page` is the project's description page: under each language's home for work/<slug>/ (built by
 // src/build.mjs from T[lang].pages), or the B2B demo's own page. `demo` is where the description page sends
-// visitors; Triple A has a live site instead (`live`, one address per language).
+// visitors; Aksat and HyperTech have a live site instead (`live`, one address per language).
 export const projects = [
-  { id: 'triple', slug: 'triple-a', page: 'work/triple-a/', url: 'triple-a-studio.netlify.app',
-    live: { en: 'https://triple-a-studio.netlify.app/en/', fr: 'https://triple-a-studio.netlify.app/' },
-    mock: { kind: 'browser', src: 'img/triple-a.webp', w: 1600, h: 1000, pos: '0 0', phone: { src: 'img/triple-a-phone.webp', w: 780, h: 1410 } } },
+  { id: 'aksat', slug: 'aksat', page: 'work/aksat/', url: 'aksat.netlify.app',
+    live: { en: AKSAT, fr: AKSAT },
+    mock: { kind: 'browser', src: 'img/aksat.webp', w: 1600, h: 1000, pos: '0 0', phone: { src: 'img/aksat-phone.webp', w: 780, h: 1688 } } },
   { id: 'hypertech', slug: 'hypertech', page: 'work/hypertech/', url: 'hypertech-dz.netlify.app',
     live: { en: 'https://hypertech-dz.netlify.app/en', fr: 'https://hypertech-dz.netlify.app/' },
     mock: { kind: 'browser', src: 'img/hypertech.webp', w: 1600, h: 1000, pos: '0 0', phone: { src: 'img/hypertech-phone.webp', w: 780, h: 1410 } } },
@@ -48,9 +51,9 @@ export const projects = [
 
 // Extra captures shown on each description page, after the main print.
 export const shots = {
-  triple: [
-    { src: 'img/triple-a-solutions.webp', w: 1600, h: 1000, url: 'triple-a-studio.netlify.app/solutions' },
-    { src: 'img/triple-a-projects.webp', w: 1600, h: 1000, url: 'triple-a-studio.netlify.app/projets' },
+  aksat: [
+    { src: 'img/aksat-dashboard.webp', w: 1600, h: 1000, url: 'Aksat · admin' },
+    { src: 'img/aksat-contract.webp', w: 1600, h: 1000, url: 'Aksat · admin' },
   ],
   hypertech: [
     { src: 'img/hypertech-builder.webp', w: 1600, h: 1000, url: 'hypertech-dz.netlify.app/monter-mon-pc' },
@@ -96,7 +99,7 @@ export const T = {
         selected: 'Selected',
       },
       projects: {
-        triple: { title: 'Triple A', kind: 'Brand & agency website · 2026', line: 'The brand and platform of Triple A, a digital agency in Blida: an animated website in French, Arabic and English, which the partners update from their own admin panel.', alt: 'The Triple A website, “Le digital qui fait vendre.”, on a computer and a phone' },
+        aksat: { title: 'Aksat', kind: 'Store & back office · 2026', line: 'For shops that sell in monthly installments: a store where every price reads by the month, and a back office that follows each contract to its last payment.', alt: 'The Aksat store on a computer and a phone: “Équipez la maison. Payez au mois.”' },
         hypertech: { title: 'HyperTech', kind: 'E-commerce platform · 2026', line: 'An online shop for PC components in Algeria, with a PC builder that checks that every part fits, and an admin panel to edit everything.', alt: 'The HyperTech store on a computer and a phone, with the animated graphics card of its home page' },
         naftal: { title: 'Naftal AI Platform', kind: 'AI web platform', line: 'An AI assistant that writes reports from company data. It runs on the company’s own servers, and each team sees only its own district.', alt: 'The Naftal AI dashboard for District Tébessa, on a computer and a phone' },
         b2b: { title: 'Naftal B2B', kind: 'Mobile app · iOS & Android', line: 'Business customers order tires and lubricants on credit from their phone, and Naftal’s agents approve accounts and payments in a web console.', alt: 'The Naftal B2B app: the tire catalog and the orders screen with the available credit' },
@@ -116,7 +119,7 @@ export const T = {
           { id: 'websites', tag: 'Websites & landing pages', pitch: 'A site that looks like your brand and moves like a film.', body: 'Custom design that stays smooth on phones, in English, French or Arabic.' },
           { id: 'webapps', tag: 'Web apps & dashboards', pitch: 'The tools your team works in every day, with rules that hold.', body: 'Accounts and roles, a database and an API, dashboards and reports.' },
           { id: 'mobile', tag: 'Mobile apps', pitch: 'One app for iOS and Android, connected to your business.', body: 'React Native and Expo, tested on real phones.' },
-          { id: 'ai', tag: 'AI assistants & bots', pitch: 'Answers from your documents, and bots that do the repetitive work.', body: 'Local models when your data must stay in-house. Telegram and WhatsApp bots.' },
+          { id: 'ai', tag: 'AI assistants & bots', pitch: 'Answers from your documents, and bots that do the repetitive work.', body: 'Local models when your data must stay in-house. Telegram bots and website assistants.' },
         ],
       },
       about: {
@@ -125,7 +128,7 @@ export const T = {
         role: 'Full-stack & AI engineer',
         body: [
           'I’m a Master’s student in Artificial Intelligence at Saad Dahlab University, Blida 1, and I build software for businesses where a mistake costs money: orders on credit, reports people act on, bookings.',
-          'Every project ships with tests that prove its rules work, and an honest note of what it doesn’t do yet.',
+          'The rules that touch money, stock or access are covered by automated tests, and every project comes with an honest note of what it doesn’t do yet.',
         ],
         stack: ['React', 'React Native', 'TypeScript', 'Node.js', 'Python', 'PostgreSQL', 'AI & LLMs'],
         github: 'GitHub profile',
@@ -151,18 +154,18 @@ export const T = {
         { id: 'websites', tab: 'Websites', tag: 'Websites & landing pages', pitch: 'A site that looks like your brand and moves like a film.',
           body: 'For businesses, hotels, restaurants and brands that want to be remembered. Designed from scratch, animated with care, and fast on a phone over a mobile connection.',
           list: ['Custom design, light and dark', 'Motion that stays smooth on phones', 'English, French and Arabic', 'Contact or booking form', 'Search basics and visitor statistics'],
-          proof: [['Triple A', 'triple'], ['BN Signature', 'bn'], ['this portfolio', null]] },
+          proof: [['HyperTech', 'hypertech'], ['BN Signature', 'bn'], ['this portfolio', null]] },
         { id: 'webapps', tab: 'Web apps', tag: 'Web apps & dashboards', pitch: 'The tools your team works in every day, with rules that hold.',
           body: 'Client portals, back offices and internal tools. The business rules live on the server and are proven by tests, so the numbers on the dashboard are the numbers in the database.',
           list: ['Accounts, roles and permissions', 'Database and API', 'Admin back office and dashboards', 'Exports and reports', 'Tests that prove the business rules'],
-          proof: [['Naftal AI Platform', 'naftal'], ['HyperTech', 'hypertech']] },
+          proof: [['Aksat', 'aksat'], ['Naftal AI Platform', 'naftal']] },
         { id: 'mobile', tab: 'Mobile apps', tag: 'Mobile apps', pitch: 'One app for iOS and Android, connected to your business.',
           body: 'Ordering, booking and field apps built with React Native and Expo, from one codebase, connected to your existing API or to a new one.',
-          list: ['iOS and Android from one codebase', 'Connected to your API, or a new one', 'Notifications', 'Account and ordering flows', 'Tested on real phones'],
+          list: ['iOS and Android from one codebase', 'Connected to your API, or a new one', 'More than one language', 'Account and ordering flows', 'Tested on real phones'],
           proof: [['Naftal B2B', 'b2b']] },
         { id: 'ai', tab: 'AI & bots', tag: 'AI assistants, bots & automation', pitch: 'Answers from your documents, and bots that do the repetitive work.',
-          body: 'Assistants that cite their sources, bots on Telegram and WhatsApp, and automation for repetitive tasks. Your rules make the decisions; the AI only writes the words.',
-          list: ['Answers from your documents, with sources', 'Local models: your data stays on your server', 'Telegram and WhatsApp bots', 'Automation of repetitive tasks', 'Your rules decide; the AI only writes'],
+          body: 'Assistants that cite their sources, bots on Telegram, chat assistants for your website, and automation for repetitive tasks. Your rules make the decisions; the AI only writes the words.',
+          list: ['Answers from your documents, with sources', 'Local models: your data stays on your server', 'Telegram bots and website assistants', 'Automation of repetitive tasks', 'Your rules decide; the AI only writes'],
           proof: [['Marine Bot', 'marine'], ['Naftal AI', 'naftal']] },
       ],
       process: {
@@ -199,35 +202,35 @@ export const T = {
       role: 'My part', stack: 'Built with', next: 'Next project', shots: 'More screens',
     },
     pages: {
-      triple: {
-        title: 'Triple A · Brand and website · Mohamed Amar Selmani',
-        description: 'Triple A, a digital agency in Blida: I named it, designed its brand and built its platform, an animated website in French, Arabic and English with its own admin panel.',
-        kicker: 'Brand & agency website · 2026',
-        l1: 'Triple A',
-        l2: 'One A, three pieces, {c:one} team.',
-        sub: 'Triple A is a digital agency in Blida for businesses, creators and individuals. I named it, designed its brand and built its platform: an animated website in French, Arabic and English that the partners update themselves.',
+      aksat: {
+        title: 'Aksat · Installment sales, store and back office · Mohamed Amar Selmani',
+        description: 'Aksat, for shops that sell in monthly installments: I designed and built the store, in French and Arabic, and the back office that follows every contract, payment and late month.',
+        kicker: 'Store & back office · 2026',
+        l1: 'Aksat',
+        l2: 'Every month {c:counted}, to the dinar.',
+        sub: 'Many Algerian shops sell appliances and phones in monthly installments, and follow them on paper. Aksat gives them a store where every price reads by the month, and a back office that works out the schedules, records the payments and shows who is late.',
         facts: [
-          { n: 3, suffix: '', label: 'Languages: French, Arabic (right to left) and English' },
-          { n: 7, suffix: '', label: 'Kinds of content the partners edit without code' },
-          { text: '0', label: 'Audio files: every sound is made in the browser' },
+          { n: 28, suffix: '', label: 'Automated tests on the database: money, roles, limits' },
+          { n: 4, suffix: '', label: 'Staff roles, enforced by the database itself' },
+          { n: 2, suffix: '', label: 'Languages in the store: French and Arabic (right to left)' },
         ],
         does: [
-          { tag: 'The brand', pitch: 'A name, and an A in three pieces.', body: 'Each piece of the A is a pole of the team: build, grow, protect. None stands alone, and the site tells it with the logo itself.' },
-          { tag: 'The motion', pitch: 'The A assembles, falls, then stands.', body: 'A first-visit intro, a curtain between pages, project screens floating in 3D, and an A that only stands once its three pieces are in.' },
-          { tag: 'The sound', pitch: 'Sound design, without one audio file.', body: 'Each logo animation has its own sound, made in the browser with the Web Audio API. One button mutes it, and the choice is remembered.' },
-          { tag: 'The platform', pitch: 'The partners run the site themselves.', body: 'Projects, services, client logos and every text in three languages, from an admin panel. A change is online within minutes, and clients ask for a call from the contact page.' },
+          { tag: 'The store', pitch: 'How much a month? Answered first.', body: 'A catalogue priced by the month, a simulator for the term and the down payment, and a request sent in a few taps. The prices are read again on the server.' },
+          { tag: 'The tracking', pitch: 'A code and a phone number, no account.', body: 'The customer sees where the request stands, then the months paid, the next date and what is left.' },
+          { tag: 'The contracts', pitch: 'Schedules that always add up.', body: 'The last month absorbs the rounding, a payment goes to the oldest open month first, and a returned check is reversed with its reason: nothing is ever erased.' },
+          { tag: 'The back office', pitch: 'What came in, what is due, who is late.', body: 'Live requests, receipts to print, the daily cash report, reminders on WhatsApp, a dashboard for any period and a journal of who did what.' },
         ],
-        tryTitle: 'look',
+        tryTitle: 'try',
         try: [
-          'Open the home page: on a first visit, the A assembles while the site loads.',
-          'Go to another page: a curtain closes on the next page’s name.',
-          'Open Solutions and scroll: the A rises piece by piece, and stands only once the crossbar locks in.',
-          'Switch to Arabic: the whole site reads right to left.',
-          'Click once anywhere for the sound; the button with three bars mutes it.',
+          'Open the store and set the simulator: the term and the down payment change the monthly amount at once.',
+          'Open the catalogue and switch the prices between the month and the total.',
+          'Switch to Arabic: the whole store reads right to left.',
+          'Press the sun icon for the light mode.',
         ],
-        role: ['Triple A was my partners’ idea. I gave it its name, designed the brand, then designed and built the platform: the website, its motion and sound, the admin panel and the booking.'],
-        stack: ['Astro', 'GSAP', 'React', 'Keystatic', 'Cal.com', 'Netlify', 'Web Audio API'],
-        shotAlts: ['The Solutions page: the A rises piece by piece as the poles are read', 'The Projects page: case studies as screens floating in 3D'],
+        role: ['I designed the brand and built the whole system: the logo and its motion, the store, the back office, and the database with its money rules.'],
+        stack: ['Next.js', 'React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Netlify'],
+        note: 'The live store runs on an example shop. The back office is for staff: it is shown here in screenshots, on example data.',
+        shotAlts: ['The dashboard: what came in, what is late and what is expected, on example data', 'A contract: its price, the months paid and its schedule, on example data'],
       },
       hypertech: {
         title: 'HyperTech · Online store and PC builder · Mohamed Amar Selmani',
@@ -269,12 +272,12 @@ export const T = {
         sub: 'An internal platform for Naftal, Algeria’s fuel distributor. Employees sign in, and a local AI writes reports from the company’s sales data, on Naftal’s own machine. Each employee sees only their own district or centre.',
         facts: [
           { text: '100%', label: 'Local AI: no data leaves the machine' },
-          { n: 57, suffix: '', label: 'Automated tests, including a security suite' },
+          { n: 80, suffix: '', label: 'Automated tests, including a security suite' },
           { n: 3, suffix: '', label: 'Demo accounts, from one centre to the whole country' },
         ],
         does: [
           { tag: 'The assistant', pitch: 'A question in French, an answer with its figures.', body: 'The assistant runs the right queries, answers with the real numbers, and lists the data it read for that answer.' },
-          { tag: 'The scope', pitch: 'Each employee sees their perimeter, nothing more.', body: 'A district manager sees one district, a centre head one centre. A test suite proves it against the real database, even when someone tries to trick the AI.' },
+          { tag: 'The scope', pitch: 'Each employee sees their perimeter, nothing more.', body: 'A district manager sees one district, a centre head one centre. A test suite checks it on every change, even when someone tries to trick the AI.' },
           { tag: 'The access', pitch: 'A second code, and accounts an admin approves.', body: 'A one-time code after the password, a lock after five wrong attempts, and new accounts that work only once an administrator sets their scope.' },
           { tag: 'The reports', pitch: 'Dashboards, analytics and PDF exports.', body: 'Monthly deliveries, the service rate by centre, a knowledge base searched by meaning, and reports to download.' },
         ],
@@ -350,10 +353,11 @@ export const T = {
         shotAlts: ['Slide 10: the guest composes a celebration request', 'A still from the deck: an evening at the hotel'],
       },
     },
+    missing: { title: 'Page not found · Mohamed Amar Selmani', kicker: 'Error 404', l1: 'This page', l2: 'isn’t {c:here}.', sub: 'It may have moved, or the address has a typo.', home: 'Back to the home page' },
     footer: {
       bio: 'Full-stack and AI engineer in Blida, Algeria. Websites, mobile apps and AI tools that hold when it counts.',
       pages: 'Pages', demos: 'Projects', elsewhere: 'Elsewhere',
-      demoNames: ['Triple A', 'HyperTech', 'Naftal AI Platform', 'Naftal B2B', 'Marine Bot', 'BN Signature'],
+      demoNames: ['Aksat', 'HyperTech', 'Naftal AI Platform', 'Naftal B2B', 'Marine Bot', 'BN Signature'],
       made: 'Designed and built by me',
       top: 'Back to top',
     },
@@ -387,7 +391,7 @@ export const T = {
         selected: 'Choisi',
       },
       projects: {
-        triple: { title: 'Triple A', kind: 'Marque et site d’agence · 2026', line: `La marque et la plateforme de Triple A, agence digitale à Blida${NB}: un site animé en français, en arabe et en anglais, que les associés mettent à jour depuis leur propre espace d’administration.`, alt: 'Le site de Triple A, «' + NB + 'Le digital qui fait vendre.' + NB + '», sur ordinateur et sur téléphone' },
+        aksat: { title: 'Aksat', kind: 'Boutique et gestion · 2026', line: `Pour les magasins qui vendent par facilité${NB}: une boutique où chaque prix se lit au mois, et un espace de gestion qui suit chaque contrat jusqu’au dernier versement.`, alt: 'La boutique Aksat sur ordinateur et sur téléphone' + NB + ': «' + NB + 'Équipez la maison. Payez au mois.' + NB + '»' },
         hypertech: { title: 'HyperTech', kind: 'Plateforme e-commerce · 2026', line: `Une boutique en ligne de composants PC en Algérie, avec un configurateur qui vérifie que chaque pièce va avec les autres, et un espace d’administration pour tout modifier.`, alt: 'La boutique HyperTech sur ordinateur et sur téléphone, avec la carte graphique animée de son accueil' },
         naftal: { title: 'Naftal AI Platform', kind: 'Plateforme web IA', line: 'Un assistant IA qui rédige des rapports à partir des données de l’entreprise. Il tourne sur ses propres serveurs, et chaque équipe ne voit que son district.', alt: 'Le tableau de bord Naftal AI du district de Tébessa, sur ordinateur et sur téléphone' },
         b2b: { title: 'Naftal B2B', kind: 'Application mobile · iOS et Android', line: 'Les clients professionnels commandent pneus et lubrifiants à crédit depuis leur téléphone, et les agents de Naftal valident comptes et paiements dans une console web.', alt: 'L’application Naftal B2B' + NB + ': le catalogue de pneus et l’écran des commandes avec le crédit disponible' },
@@ -407,7 +411,7 @@ export const T = {
           { id: 'websites', tag: 'Sites vitrines et landing pages', pitch: 'Un site à l’image de votre marque, animé comme un film.', body: 'Un design sur mesure, fluide sur téléphone, en français, en anglais ou en arabe.' },
           { id: 'webapps', tag: 'Applications web et tableaux de bord', pitch: 'Les outils de votre équipe, avec des règles qui tiennent.', body: 'Comptes et rôles, base de données et API, tableaux de bord et rapports.' },
           { id: 'mobile', tag: 'Applications mobiles', pitch: 'Une seule application pour iOS et Android, reliée à votre activité.', body: 'React Native et Expo, testée sur de vrais téléphones.' },
-          { id: 'ai', tag: 'Assistants IA et bots', pitch: 'Des réponses tirées de vos documents, et des bots pour le travail répétitif.', body: 'Des modèles locaux quand vos données doivent rester chez vous. Bots Telegram et WhatsApp.' },
+          { id: 'ai', tag: 'Assistants IA et bots', pitch: 'Des réponses tirées de vos documents, et des bots pour le travail répétitif.', body: 'Des modèles locaux quand vos données doivent rester chez vous. Bots Telegram et assistants pour votre site.' },
         ],
       },
       about: {
@@ -416,7 +420,7 @@ export const T = {
         role: 'Ingénieur full-stack et IA',
         body: [
           'Étudiant en master d’Intelligence artificielle à l’Université Saad Dahlab, Blida 1, je construis des logiciels pour les entreprises où une erreur coûte cher' + NB + ': des commandes à crédit, des rapports sur lesquels on agit, des réservations.',
-          'Chaque projet est livré avec des tests qui prouvent que ses règles tiennent, et une note honnête sur ce qu’il ne fait pas encore.',
+          'Les règles qui touchent à l’argent, au stock ou aux accès sont couvertes par des tests automatiques, et chaque projet dit honnêtement ce qu’il ne fait pas encore.',
         ],
         stack: ['React', 'React Native', 'TypeScript', 'Node.js', 'Python', 'PostgreSQL', 'IA et LLM'],
         github: 'Profil GitHub',
@@ -442,18 +446,18 @@ export const T = {
         { id: 'websites', tab: 'Sites', tag: 'Sites vitrines et landing pages', pitch: 'Un site à l’image de votre marque, animé comme un film.',
           body: 'Pour les entreprises, hôtels, restaurants et marques qui veulent marquer les esprits. Conçu de zéro, animé avec soin, et rapide sur un téléphone en 4G.',
           list: ['Design sur mesure, mode clair et sombre', 'Des animations fluides, même sur téléphone', 'Français, anglais et arabe', 'Formulaire de contact ou de réservation', 'Référencement de base et statistiques de visite'],
-          proof: [['Triple A', 'triple'], ['BN Signature', 'bn'], ['ce portfolio', null]] },
+          proof: [['HyperTech', 'hypertech'], ['BN Signature', 'bn'], ['ce portfolio', null]] },
         { id: 'webapps', tab: 'Applications web', tag: 'Applications web et tableaux de bord', pitch: 'Les outils de votre équipe, avec des règles qui tiennent.',
           body: 'Portails clients, back-offices et outils internes. Les règles métier vivent sur le serveur et sont prouvées par des tests' + NB + ': les chiffres du tableau de bord sont ceux de la base.',
           list: ['Comptes, rôles et permissions', 'Base de données et API', 'Back-office et tableaux de bord', 'Exports et rapports', 'Des tests qui prouvent les règles métier'],
-          proof: [['Naftal AI Platform', 'naftal'], ['HyperTech', 'hypertech']] },
+          proof: [['Aksat', 'aksat'], ['Naftal AI Platform', 'naftal']] },
         { id: 'mobile', tab: 'Applications mobiles', tag: 'Applications mobiles', pitch: 'Une seule application pour iOS et Android, reliée à votre activité.',
           body: 'Applications de commande, de réservation ou de terrain en React Native et Expo, avec un seul code, reliées à votre API ou à une nouvelle.',
-          list: ['iOS et Android, un seul code', 'Reliée à votre API, ou à une nouvelle', 'Notifications', 'Parcours de compte et de commande', 'Testée sur de vrais téléphones'],
+          list: ['iOS et Android, un seul code', 'Reliée à votre API, ou à une nouvelle', 'Plusieurs langues', 'Parcours de compte et de commande', 'Testée sur de vrais téléphones'],
           proof: [['Naftal B2B', 'b2b']] },
         { id: 'ai', tab: 'IA et bots', tag: 'Assistants IA, bots et automatisation', pitch: 'Des réponses tirées de vos documents, et des bots pour le travail répétitif.',
-          body: 'Des assistants qui citent leurs sources, des bots Telegram et WhatsApp, et l’automatisation des tâches répétitives. Vos règles prennent les décisions' + NN + '; l’IA ne fait qu’écrire.',
-          list: ['Des réponses tirées de vos documents, avec les sources', 'Modèles locaux' + NB + ': vos données restent sur votre serveur', 'Bots Telegram et WhatsApp', 'Automatisation des tâches répétitives', 'Vos règles décident' + NN + '; l’IA ne fait que rédiger'],
+          body: 'Des assistants qui citent leurs sources, des bots Telegram, des assistants pour votre site, et l’automatisation des tâches répétitives. Vos règles prennent les décisions' + NN + '; l’IA ne fait qu’écrire.',
+          list: ['Des réponses tirées de vos documents, avec les sources', 'Modèles locaux' + NB + ': vos données restent sur votre serveur', 'Bots Telegram et assistants pour votre site', 'Automatisation des tâches répétitives', 'Vos règles décident' + NN + '; l’IA ne fait que rédiger'],
           proof: [['Marine Bot', 'marine'], ['Naftal AI', 'naftal']] },
       ],
       process: {
@@ -489,35 +493,35 @@ export const T = {
       role: 'Ma part', stack: 'Réalisé avec', next: 'Projet suivant', shots: 'D’autres écrans',
     },
     pages: {
-      triple: {
-        title: 'Triple A · Marque et site · Mohamed Amar Selmani',
-        description: `Triple A, agence digitale à Blida${NB}: je lui ai donné son nom, j’ai conçu sa marque et développé sa plateforme, un site animé en français, en arabe et en anglais, avec son propre espace d’administration.`,
-        kicker: 'Marque et site d’agence · 2026',
-        l1: 'Triple A',
-        l2: 'Un A, trois pièces, {c:une} équipe.',
-        sub: `Triple A est une agence digitale à Blida pour les entreprises, les créateurs et les particuliers. Je lui ai donné son nom, j’ai conçu sa marque et développé sa plateforme${NB}: un site animé en français, en arabe et en anglais, que les associés mettent à jour eux-mêmes.`,
+      aksat: {
+        title: 'Aksat · Vente par facilité, boutique et gestion · Mohamed Amar Selmani',
+        description: `Aksat, pour les magasins qui vendent par facilité${NB}: j’ai conçu et développé la boutique, en français et en arabe, et l’espace de gestion qui suit chaque contrat, chaque paiement et chaque retard.`,
+        kicker: 'Boutique et gestion · 2026',
+        l1: 'Aksat',
+        l2: 'Chaque mois {c:compté}, au dinar près.',
+        sub: 'Beaucoup de magasins algériens vendent électroménager et téléphones par facilité, et suivent les versements sur papier. Aksat leur donne une boutique où chaque prix se lit au mois, et un espace de gestion qui calcule les échéanciers, enregistre les paiements et montre qui est en retard.',
         facts: [
-          { n: 3, suffix: '', label: `Langues${NB}: français, arabe (de droite à gauche) et anglais` },
-          { n: 7, suffix: '', label: 'Types de contenu que les associés modifient sans code' },
-          { text: '0', label: `Fichier audio${NB}: chaque son est créé dans le navigateur` },
+          { n: 28, suffix: '', label: `Tests automatiques sur la base de données${NB}: argent, rôles, limites` },
+          { n: 4, suffix: '', label: 'Rôles pour l’équipe, imposés par la base de données elle-même' },
+          { n: 2, suffix: '', label: `Langues dans la boutique${NB}: français et arabe (de droite à gauche)` },
         ],
         does: [
-          { tag: 'La marque', pitch: 'Un nom, et un A en trois pièces.', body: `Chaque pièce du A est un pôle de l’équipe${NB}: construire, faire grandir, protéger. Aucune ne tient seule, et le site le raconte avec le logo lui-même.` },
-          { tag: 'Le mouvement', pitch: 'Le A s’assemble, tombe, puis tient debout.', body: 'Une intro à la première visite, un rideau entre les pages, des écrans de projets qui flottent en 3D, et un A qui ne tient debout qu’une fois ses trois pièces en place.' },
-          { tag: 'Le son', pitch: 'Un design sonore, sans un seul fichier audio.', body: 'Chaque animation du logo a son propre son, créé dans le navigateur avec la Web Audio API. Un bouton le coupe, et le choix est retenu.' },
-          { tag: 'La plateforme', pitch: 'Les associés gèrent le site eux-mêmes.', body: 'Projets, services, logos des clients et chaque texte en trois langues, depuis un espace d’administration. Une modification est en ligne en quelques minutes, et les clients demandent un appel depuis la page contact.' },
+          { tag: 'La boutique', pitch: `Combien par mois${NN}? La réponse d’abord.`, body: 'Un catalogue dont les prix se lisent au mois, un simulateur pour la durée et l’apport, et une demande envoyée en quelques gestes. Les prix sont relus sur le serveur.' },
+          { tag: 'Le suivi', pitch: 'Un code et un numéro, sans compte.', body: 'Le client voit où en est sa demande, puis les mois payés, la prochaine date et ce qu’il reste à régler.' },
+          { tag: 'Les contrats', pitch: 'Des échéanciers qui tombent toujours juste.', body: `Le dernier mois absorbe l’arrondi, un paiement va d’abord au plus ancien mois ouvert, et un chèque impayé est annulé avec son motif${NB}: rien n’est jamais effacé.` },
+          { tag: 'La gestion', pitch: 'Ce qui rentre, ce qui est dû, qui est en retard.', body: 'Les demandes en direct, les reçus à imprimer, la caisse du jour, les relances sur WhatsApp, un tableau de bord pour chaque période et un journal de qui a fait quoi.' },
         ],
-        tryTitle: 'look',
+        tryTitle: 'try',
         try: [
-          `Ouvrez l’accueil${NB}: à la première visite, le A s’assemble pendant le chargement.`,
-          `Changez de page${NB}: un rideau se ferme sur le nom de la page suivante.`,
-          `Ouvrez Solutions et faites défiler${NB}: le A se dresse pièce par pièce, et ne tient debout qu’une fois la barre en place.`,
-          `Passez en arabe${NB}: tout le site se lit de droite à gauche.`,
-          `Cliquez une fois pour le son${NN}; le bouton aux trois barres le coupe.`,
+          `Ouvrez la boutique et réglez le simulateur${NB}: la durée et l’apport changent aussitôt la mensualité.`,
+          'Ouvrez le catalogue et passez les prix du mois au total.',
+          `Passez en arabe${NB}: toute la boutique se lit de droite à gauche.`,
+          'Appuyez sur le soleil pour le mode clair.',
         ],
-        role: [`Triple A est l’idée de mes associés. Je lui ai donné son nom, j’ai conçu la marque, puis conçu et développé la plateforme${NB}: le site, ses animations et son design sonore, l’espace d’administration et la prise de rendez-vous.`],
-        stack: ['Astro', 'GSAP', 'React', 'Keystatic', 'Cal.com', 'Netlify', 'Web Audio API'],
-        shotAlts: [`La page Solutions${NB}: le A se dresse pièce par pièce à la lecture des pôles`, `La page Projets${NB}: les études de cas en écrans qui flottent en 3D`],
+        role: [`J’ai conçu la marque et développé tout le système${NB}: le logo et son animation, la boutique, l’espace de gestion, et la base de données avec ses règles d’argent.`],
+        stack: ['Next.js', 'React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Netlify'],
+        note: `La boutique en ligne tourne sur un magasin d’exemple. L’espace de gestion est réservé à l’équipe${NB}: il est montré ici en captures, sur des données d’exemple.`,
+        shotAlts: [`Le tableau de bord${NB}: ce qui est rentré, ce qui est en retard et ce qui est attendu, sur des données d’exemple`, `Un contrat${NB}: son prix, les mois payés et son échéancier, sur des données d’exemple`],
       },
       hypertech: {
         title: 'HyperTech · Boutique et configurateur PC · Mohamed Amar Selmani',
@@ -559,12 +563,12 @@ export const T = {
         sub: 'Une plateforme interne pour Naftal, le distributeur algérien de carburants. Les employés se connectent, et une IA locale rédige des rapports à partir des ventes de l’entreprise, sur la machine de Naftal. Chaque employé ne voit que son district ou son centre.',
         facts: [
           { text: `100${NN}%`, label: `IA locale${NB}: aucune donnée ne quitte la machine` },
-          { n: 57, suffix: '', label: 'Tests automatisés, dont une suite de sécurité' },
+          { n: 80, suffix: '', label: 'Tests automatisés, dont une suite de sécurité' },
           { n: 3, suffix: '', label: 'Comptes de démo, d’un centre au pays entier' },
         ],
         does: [
           { tag: 'L’assistant', pitch: 'Une question en français, une réponse chiffrée.', body: 'L’assistant lance les bonnes requêtes, répond avec les vrais chiffres, et liste les données lues pour cette réponse.' },
-          { tag: 'Le périmètre', pitch: 'Chaque employé voit son périmètre, rien de plus.', body: 'Un commercial de district voit un district, un chef de centre un centre. Une suite de tests le prouve sur la vraie base, même quand on tente de tromper l’IA.' },
+          { tag: 'Le périmètre', pitch: 'Chaque employé voit son périmètre, rien de plus.', body: 'Un commercial de district voit un district, un chef de centre un centre. Une suite de tests le vérifie à chaque changement, même quand on tente de tromper l’IA.' },
           { tag: 'L’accès', pitch: 'Un second code, et des comptes validés par un administrateur.', body: 'Un code à usage unique après le mot de passe, un blocage après cinq essais erronés, et de nouveaux comptes actifs seulement quand un administrateur fixe leur périmètre.' },
           { tag: 'Les rapports', pitch: 'Tableaux de bord, analyses et exports PDF.', body: 'Les livraisons mensuelles, le taux de service par centre, une base de savoir interrogée par le sens, et des rapports à télécharger.' },
         ],
@@ -643,7 +647,7 @@ export const T = {
     footer: {
       bio: 'Ingénieur full-stack et IA à Blida, en Algérie. Des sites, des applications mobiles et des outils d’IA qui tiennent quand ça compte.',
       pages: 'Pages', demos: 'Projets', elsewhere: 'Ailleurs',
-      demoNames: ['Triple A', 'HyperTech', 'Naftal AI Platform', 'Naftal B2B', 'Marine Bot', 'BN Signature'],
+      demoNames: ['Aksat', 'HyperTech', 'Naftal AI Platform', 'Naftal B2B', 'Marine Bot', 'BN Signature'],
       made: 'Conçu et développé par moi',
       top: 'Retour en haut',
     },

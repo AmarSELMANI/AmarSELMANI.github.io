@@ -9,6 +9,7 @@
  *   tabs       the services panels (deep links: services.html#mobile)
  *   inquiry    a form that opens WhatsApp or e-mail with the message ready (nothing is stored)
  *   chrome     theme (paper / safelight), phone menu
+ *   language   a switch keeps the reader's place, project and tab, and replays nothing
  */
 (function () {
   'use strict';
@@ -27,10 +28,82 @@
     if (a.target === '_blank' || a.hasAttribute('download')) return;
     var u; try { u = new URL(a.href, location.href); } catch (e) { return; }
     if (u.origin !== location.origin || /\.(png|jpe?g|webp|pdf)$/i.test(u.pathname)) return;
+    if (a.hasAttribute('hreflang')) { a.removeAttribute('data-cut'); return; } // a language switch fades instead (below)
     if (u.pathname === location.pathname && u.search === location.search) a.removeAttribute('data-cut');
     else a.setAttribute('data-cut', '');
   });
-  H.init({ vignette: false });
+
+  // ================================================================ language switch
+  // The same page in other words: it opens at the same section, with the same project and tab, and what the
+  // reader has already seen is simply there. The note is read in each page's head (window.pfSwap).
+  var swap = window.pfSwap || null;
+  function sections() { return Array.prototype.slice.call(document.querySelectorAll('main > section, main > div, body > footer')); }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[hreflang]');
+    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var note = { to: new URL(a.href, location.href).pathname, at: Date.now(), i: 0, f: 0 };
+    if (window.scrollY > 4) sections().forEach(function (s, i) {
+      var b = s.getBoundingClientRect();
+      if (b.height && b.top <= 80) { note.i = i; note.f = (80 - b.top) / b.height; }
+    });
+    var on = document.querySelector('.cap:not([hidden])'), tab = document.querySelector('[role="tab"][aria-selected="true"]');
+    if (on) note.cap = +on.getAttribute('data-i');
+    if (tab) note.tab = tab.getAttribute('aria-controls');
+    try { sessionStorage.setItem('pf-swap', JSON.stringify(note)); } catch (err) { /* blocked */ }
+  });
+  // Pages are fetched ahead: the other languages once this page is idle, any other page when the pointer or
+  // the finger reaches its link. It only fills the browser's cache, so it can never hold a click back.
+  var ahead = {};
+  function fetchAhead(a) {
+    if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+    var u; try { u = new URL(a.href, location.href); } catch (e) { return; }
+    var key = u.origin + u.pathname + u.search, conn = navigator.connection || {};
+    if (u.origin !== location.origin || u.pathname === location.pathname || ahead[key] || conn.saveData || /\.(png|jpe?g|webp|pdf)$/i.test(u.pathname)) return;
+    ahead[key] = true;
+    var l = document.createElement('link'); l.rel = 'prefetch'; l.href = key;
+    document.head.appendChild(l);
+  }
+  ['pointerover', 'touchstart', 'focusin'].forEach(function (t) {
+    document.addEventListener(t, function (e) { fetchAhead(e.target.closest && e.target.closest('a[href]')); }, { passive: true });
+  });
+  window.addEventListener('load', function () { setTimeout(function () { Array.prototype.forEach.call(document.querySelectorAll('.nav a[hreflang]'), fetchAhead); }, 600); });
+  function keepPlace() {
+    if (!swap || (!swap.i && !swap.f)) return;
+    var s = sections()[swap.i]; if (!s) return;
+    var b = s.getBoundingClientRect();
+    window.scrollTo({ top: window.scrollY + b.top - 80 + swap.f * b.height, behavior: 'instant' });
+  }
+  // Arriving by a page cut, the first screen is already in place, so nothing moves twice: the page slides in
+  // whole, then the red pencil draws its circle. Entrances still play on a first visit and further down the page.
+  var nav0 = performance.getEntriesByType && performance.getEntriesByType('navigation')[0], byCut = false;
+  try { byCut = 'CSSViewTransitionRule' in window && !!document.referrer && new URL(document.referrer).origin === location.origin && (!nav0 || nav0.type === 'navigate'); } catch (e) { /* no referrer */ }
+  var cutting = !!swap || byCut;
+  function inPlace() {
+    Array.prototype.filter.call(document.querySelectorAll('[data-reveal], [data-reveal-group], [data-assemble], [data-frame-open]'), function (el) {
+      return !el.hasAttribute('data-revealed') && el.getBoundingClientRect().top < window.innerHeight * 1.1;
+    }).forEach(function (el) { el.setAttribute('data-revealed', ''); });
+  }
+  if (cutting) keepPlace();
+  // Work that can wait for the page change to end, then done one piece per frame. At once on a first visit.
+  var queue = [];
+  function afterCut(fn) { if (cutting) queue.push(fn); else fn(); }
+  function runQueue() {
+    if (!cutting) return;
+    cutting = false;
+    inPlace(); // whatever came on screen meanwhile stays there
+    (function next() { var fn = queue.shift(); if (!fn) return; fn(); requestAnimationFrame(function () { setTimeout(next, 0); }); })();
+  }
+  if (cutting) {
+    window.addEventListener('pagereveal', function (e) {
+      if (!e.viewTransition) { setTimeout(runQueue, 60); return; }
+      e.viewTransition.ready.catch(function () { /* the browser skipped the animation: the page is simply shown */ });
+      e.viewTransition.finished.then(runQueue, runQueue);
+    }, { once: true });
+    setTimeout(runQueue, 2500);
+  }
+  function seen(el) { return !!swap && el.getBoundingClientRect().top < window.innerHeight * 1.1; }
+
+  H.init({ vignette: false, after: cutting ? afterCut : null });
   var tier = H.tier, calm = tier === 'calm', full = tier === 'full';
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -186,16 +259,17 @@
       var inHero = !!el.closest('.hero');
       // marks inside something that develops in (a rising print, a frame) wait for it to settle, or they'd be measured mid-move
       var settling = el.closest('[data-reveal], [data-reveal-group]') && !inHero ? 1500 : 520;
-      var go = function () { setTimeout(function () { el._drawn = drawMark(el, true); }, inHero ? 950 : settling); };
-      if (calm || !ST) { el._drawn = drawMark(el, false); return; }
+      var go = function () { setTimeout(function () { el._drawn = drawMark(el, true); }, inHero ? (byCut ? 120 : 950) : settling); };
+      if (calm || !ST || el._svg) { el._drawn = drawMark(el, false); return; }
       ST.create({ trigger: el, start: 'top bottom-=48', once: true, onEnter: go });
     });
   }
   function redrawMarks() { marks.forEach(function (el) { if (el._drawn || el._svg) el._drawn = drawMark(el, false); }); }
   var rT = 0;
   window.addEventListener('resize', function () { clearTimeout(rT); rT = setTimeout(redrawMarks, 180); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { watchMarks(); redrawMarks(); });
-  else watchMarks();
+  if (swap) marks.filter(function (el) { return !el.closest('.cap, [role="tabpanel"]') && seen(el); }).forEach(function (el) { el._drawn = drawMark(el, false); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { afterCut(function () { watchMarks(); redrawMarks(); }); });
+  else afterCut(watchMarks);
   // hovering a circled word in a heading redraws it
   marks.forEach(function (el) {
     if (el.getAttribute('data-mark') !== 'circle' || !full || el.closest('.cap, .frame')) return;
@@ -205,9 +279,10 @@
   // ================================================================ light table (work carousel)
   var stage = $('[data-table]');
   if (stage) (function () {
-    var prints = $$('.print', stage), n = prints.length, cur = 0, rel = prints.map(function (_, i) { return i; });
+    var prints = $$('.print', stage), n = prints.length, cur = swap && swap.cap < n ? swap.cap : 0, rel = prints.map(function (_, i) { return i; });
     var caps = $$('.cap'), status = $('[data-table-status]'), titles = JSON.parse(stage.getAttribute('data-of') || '[]');
-    var base = [-1.6, 1.2, -0.9, 1.7], SIDE = 0.78;
+    if (cur) rel = prints.map(function (_, i) { return relOf(i); });
+    var base = [-1.6, 1.2, -0.9, 1.7], SIDE = 0.78, opening = true;
     stage.classList.add('is-live');
     function relOf(i) { var r = ((i - cur) % n + n) % n; return r > n / 2 ? r - n : r; }
     function geom() {
@@ -238,7 +313,7 @@
         c.hidden = !on;
         if (on) {
           var m = $('[data-mark]', c); if (m) setTimeout(function () { m._drawn = drawMark(m, true); }, calm ? 0 : 220);
-          if (gsap && !calm) gsap.fromTo(c, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power3.out', clearProps: 'transform,opacity,visibility' });
+          if (gsap && !calm && !opening) gsap.fromTo(c, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power3.out', clearProps: 'transform,opacity,visibility' });
         }
       });
       if (status && titles.length) status.textContent = { en: 'Project ', fr: 'Projet ', it: 'Progetto ' }[lang] + (cur + 1) + { en: ' of ', fr: ' sur ', it: ' di ' }[lang] + n + (lang === 'fr' ? ' : ' : ': ') + titles[cur];
@@ -288,10 +363,14 @@
       html.style.setProperty('--nav-h', navH + 'px');
       // room for the tallest caption, so the prints keep their size from one project to the next
       var shown = caps.filter(function (c) { return !c.hidden; })[0], capH = 0;
-      caps.forEach(function (c) { var was = c.hidden; c.hidden = false; capH = Math.max(capH, c.offsetHeight); c.hidden = was; });
+      // all shown at once and read together: one layout instead of one per caption
+      var shownH = shown ? shown.offsetHeight : 0, was = caps.map(function (c) { return c.hidden; });
+      caps.forEach(function (c) { c.style.position = 'absolute'; c.style.insetInline = '0'; c.hidden = false; });
+      caps.forEach(function (c) { capH = Math.max(capH, c.offsetHeight); });
+      caps.forEach(function (c, i) { c.style.position = ''; c.style.insetInline = ''; c.hidden = was[i]; });
       var px = function (el, prop) { return parseFloat(getComputedStyle(el)[prop]) || 0; };
       var chrome = navH + px(section, 'paddingTop') + px(section, 'paddingBottom') + head.offsetHeight + px(head, 'marginBottom')
-        + px(bar, 'marginTop') + bar.offsetHeight - (shown ? shown.offsetHeight : 0) + capH;
+        + px(bar, 'marginTop') + bar.offsetHeight - shownH + capH;
       // a print is a 16:10 screen plus its bar and mat: height = 0.625 × width + a constant; the stage adds 4%
       var p = prints[0], k = p.offsetHeight - 0.625 * p.offsetWidth;
       var w = ((vh - chrome) / 1.04 - k) / 0.625;
@@ -300,7 +379,7 @@
     }
     window.addEventListener('resize', function () { fit(false); place(false, 0); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(true); place(false, 0); });
-    fit(true); place(false, 0); caption();
+    fit(true); place(false, 0); caption(); opening = false;
     // the first caption's frame number is circled when the table comes into view
     var firstMark = $('.cap:not([hidden]) [data-mark]');
     if (firstMark) {
@@ -317,6 +396,12 @@
     $$('.card .art').forEach(function (a) { artIO.observe(a); });
   }
 
+  // the glows behind the sections drift only while their section is on screen
+  if ('IntersectionObserver' in window) {
+    var glowIO = new IntersectionObserver(function (entries) { entries.forEach(function (e) { e.target.classList.toggle('is-off', !e.isIntersecting); }); });
+    $$('.h-ambient').forEach(function (a) { glowIO.observe(a); });
+  }
+
   // ================================================================ counts
   // thousands separated the way the page's language writes them (1,250,000 / 1 250 000 / 1.250.000)
   var fmt = function (v) { return Math.round(v).toLocaleString({ en: 'en-US', fr: 'fr-FR', it: 'it-IT' }[lang]).replace(/\s/g, ' '); };
@@ -324,11 +409,14 @@
     var to = +el.getAttribute('data-count');
     el.textContent = fmt(to);
     if (calm || !gsap || !ST) return;
-    el.textContent = '0';
-    ST.create({ trigger: el, start: 'top 90%', once: true, onEnter: function () {
-      var o = { v: 0 };
-      gsap.to(o, { v: to, duration: 1.4, ease: 'power3.out', delay: 0.25, onUpdate: function () { el.textContent = fmt(o.v); } });
-    } });
+    afterCut(function () {
+      if ((swap || byCut) && el.getBoundingClientRect().top < window.innerHeight) return; // already read
+      el.textContent = '0';
+      ST.create({ trigger: el, start: 'top 90%', once: true, onEnter: function () {
+        var o = { v: 0 };
+        gsap.to(o, { v: to, duration: 1.4, ease: 'power3.out', delay: 0.25, onUpdate: function () { el.textContent = fmt(o.v); } });
+      } });
+    });
   });
 
   // ================================================================ price list toggle (services page)
@@ -377,7 +465,8 @@
       var id = (location.hash || '').slice(1), t = id && $('[role="tab"][aria-controls="' + id + '"]', tablist);
       if (t) { select(t, false, false); setTimeout(function () { tablist.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); }, 60); }
     }
-    fromHash();
+    var kept = swap && swap.tab && $('[role="tab"][aria-controls="' + swap.tab + '"]', tablist);
+    if (kept) select(kept, false, false); else fromHash();
     window.addEventListener('hashchange', fromHash);
   })();
 
@@ -402,4 +491,11 @@
       else window.open('https://wa.me/' + form.getAttribute('data-wa') + '?text=' + encodeURIComponent(body), '_blank', 'noopener');
     });
   });
+
+  if (swap) {
+    keepPlace();
+    var keptAt = window.scrollY; // once the reader has moved, the page never pulls them back
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (Math.abs(window.scrollY - keptAt) < 2) keepPlace(); });
+    setTimeout(function () { html.classList.remove('pf-swap'); }, 1500);
+  }
 })();

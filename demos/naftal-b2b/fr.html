@@ -13,15 +13,16 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <script>try{localStorage.setItem('naftal.lang','fr')}catch(e){}</script>
 <script>try{if(localStorage.getItem('pf-theme')==='dark'){var h=document.documentElement;h.dataset.theme='dark';h.removeAttribute('data-tint')}}catch(e){}</script>
+<script>/* page changes: the new page is shown once it is ready (#pf-ready, after the scripts), so the cut never runs over its set-up; on a slow machine it stops waiting after a moment. A language switch (assets/site.js leaves a note) is a soft fade that keeps the reader's place */(function(){try{var h=document.documentElement,n=JSON.parse(sessionStorage.getItem('pf-swap')||'null');sessionStorage.removeItem('pf-swap');if(n&&n.to===location.pathname&&Date.now()-n.at<8000){window.pfSwap=n;h.classList.add('pf-swap')}if(document.referrer&&new URL(document.referrer).origin===location.origin){var l=document.createElement('link');l.rel='expect';l.href='#pf-ready';l.setAttribute('blocking','render');document.head.appendChild(l);setTimeout(function(){l.remove()},window.pfSwap?1500:900)}}catch(e){}})()</script>
 <script>/* page cut safety net: when Chrome skips the cross-document transition (a slow first render), the page still opens out of black */try{if('CSSViewTransitionRule' in window&&document.referrer&&new URL(document.referrer).origin===location.origin)addEventListener('pagereveal',function(e){var n=performance.getEntriesByType('navigation')[0];if(!e.viewTransition&&(!n||n.type==='navigate'))document.documentElement.classList.add('pf-cut-in')},{once:true})}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ysabeau:wght@1..1000&family=Zalando+Sans:wght@200..900&family=Fragment+Mono&display=swap">
-<link rel="stylesheet" href="../../assets/halation/halation.css?v=13">
-<link rel="stylesheet" href="../../assets/halation/selmani.css?v=13">
-<link rel="stylesheet" href="../../assets/site.css?v=13">
-<link rel="stylesheet" href="../demo.css?v=13">
-<link rel="stylesheet" href="b2b.css?v=13">
+<link rel="stylesheet" href="../../assets/halation/halation.css?v=14">
+<link rel="stylesheet" href="../../assets/halation/selmani.css?v=14">
+<link rel="stylesheet" href="../../assets/site.css?v=14">
+<link rel="stylesheet" href="../demo.css?v=14">
+<link rel="stylesheet" href="b2b.css?v=14">
 </head>
 <body data-page="demo" id="top">
 
@@ -35,7 +36,7 @@
     <a href="../../fr/#contact" data-cut>Contact</a>
   </nav>
   <div class="nav__tools">
-    <span class="nav__langs"><a class="nav__lang" href="./?v=13" hreflang="en" lang="en" data-cut aria-label="English">EN</a><a class="nav__lang" href="it.html?v=13" hreflang="it" lang="it" data-cut aria-label="Italiano">IT</a></span>
+    <span class="nav__langs"><a class="nav__lang" href="./?v=14" hreflang="en" lang="en" data-cut aria-label="English">EN</a><a class="nav__lang" href="it.html?v=14" hreflang="it" lang="it" data-cut aria-label="Italiano">IT</a></span>
     <button class="icon-btn" type="button" data-theme-toggle data-to-dark="Allumer la lumière inactinique (mode sombre)" data-to-light="Rallumer la lumière (mode clair)" aria-label="Allumer la lumière inactinique (mode sombre)"><svg class="h-glyph" aria-hidden="true"><use href="#g-moon"></use></svg></button>
     <button class="icon-btn nav__menu" type="button" data-menu-open aria-haspopup="dialog" aria-controls="menu" aria-label="Ouvrir le menu"><svg class="h-glyph" aria-hidden="true"><use href="#g-menu"></use></svg></button>
   </div>
@@ -44,7 +45,7 @@
   <nav class="menu__links">
     <a href="../../fr/#work">Projets</a><a href="../../fr/services.html">Services</a><a href="../../fr/#about">À propos</a><a href="../../fr/#contact">Contact</a>
   </nav>
-  <div class="menu__foot"><span class="menu__langs"><a class="btn-ink btn-ink--sm" href="./?v=13" hreflang="en" lang="en">English</a><a class="btn-ink btn-ink--sm" href="it.html?v=13" hreflang="it" lang="it">Italiano</a></span><button class="h-btn h-btn--quiet h-btn--sm" type="button" data-menu-close><svg class="h-glyph" aria-hidden="true"><use href="#g-close"></use></svg>Fermer</button></div>
+  <div class="menu__foot"><span class="menu__langs"><a class="btn-ink btn-ink--sm" href="./?v=14" hreflang="en" lang="en">English</a><a class="btn-ink btn-ink--sm" href="it.html?v=14" hreflang="it" lang="it">Italiano</a></span><button class="h-btn h-btn--quiet h-btn--sm" type="button" data-menu-close><svg class="h-glyph" aria-hidden="true"><use href="#g-close"></use></svg>Fermer</button></div>
 </dialog>
 
 <main id="main">
@@ -213,9 +214,10 @@
 
 <script src="../../assets/vendor/gsap.min.js"></script>
 <script src="../../assets/vendor/ScrollTrigger.min.js"></script>
-<script src="../../assets/halation/glyphs.js?v=13"></script>
-<script src="../../assets/halation/halation-motion.js?v=13"></script>
-<script src="../../assets/site.js?v=13"></script>
+<script src="../../assets/halation/glyphs.js?v=14"></script>
+<script src="../../assets/halation/halation-motion.js?v=14"></script>
+<script src="../../assets/site.js?v=14"></script>
+<i id="pf-ready" hidden></i>
 <script>
 (function () {
   var app = document.getElementById('app');

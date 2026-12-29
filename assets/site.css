@@ -642,15 +642,27 @@ html[data-cur="dzd"] .cur-dzd { display: contents; }
 .nav.is-scrolled, [data-tier="touch"] .nav.is-scrolled, [data-tier="calm"] .nav.is-scrolled { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
 
 /* ------------------------------------------------------------------ page cut (portfolio, services, demos)
-   Cross-document view transition: the old page slides back into the dark, the new one wipes in from
-   the reading side. Browsers without view transitions get Halation's shutter cut through a[data-cut].
+   Cross-document view transition: the old page slides back into the dark, the new one slides in from
+   the reading side. Only transform and opacity move, so the graphics card does all of it. Browsers without view transitions get Halation's shutter cut through a[data-cut].
    Reduced motion: Halation's own rule turns this into a short fade. */
-:root[data-genre="thriller"]::view-transition-old(root) { animation: pf-cut-out 520ms var(--ease-exit) both; }
-:root[data-genre="thriller"]::view-transition-new(root) { animation: pf-cut-in 760ms var(--ease-cut) 90ms both; }
+:root[data-genre="thriller"]::view-transition-old(root) { animation: pf-cut-out 560ms var(--ease-cut) both; }
+:root[data-genre="thriller"]::view-transition-new(root) { animation: pf-cut-in 560ms var(--ease-cut) both; }
 :root[data-genre="thriller"][dir="rtl"]::view-transition-new(root) { animation-name: pf-cut-in-rtl; }
-@keyframes pf-cut-out { to { opacity: 0.2; transform: translate3d(-5%, 0, 0) scale(0.97); } }
-@keyframes pf-cut-in { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
-@keyframes pf-cut-in-rtl { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes pf-cut-out { to { opacity: 0.35; transform: translate3d(-8%, 0, 0); } }
+@keyframes pf-cut-in { from { transform: translate3d(100%, 0, 0); } to { transform: none; } }
+@keyframes pf-cut-in-rtl { from { transform: translate3d(-100%, 0, 0); } to { transform: none; } }
+/* a language switch: same page, same place, other words, so the two simply cross-fade */
+:root.pf-swap::view-transition { background: var(--bg); }
+:root.pf-swap[data-genre="thriller"]::view-transition-old(root) { animation: pf-fade-out 200ms linear both; }
+:root.pf-swap[data-genre="thriller"]::view-transition-new(root) { animation: pf-fade-in 200ms linear both; }
+@keyframes pf-fade-out { to { opacity: 0; } }
+@keyframes pf-fade-in { from { opacity: 0; } }
+
+/* ------------------------------------------------------------------ nothing moves that nobody can see
+   The grain keeps its look but stands still, and the glows drift only while their section is on screen (site.js). */
+.h-grain { animation: none; will-change: auto; }
+.h-ambient.is-off .h-drift { animation-play-state: paused; }
+:root:active-view-transition .h-drift { animation-play-state: paused; }
 
 /* page cut safety net (see the inline script in each page's head) */
 html.pf-cut-in body::after {

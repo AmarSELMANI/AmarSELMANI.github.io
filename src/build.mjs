@@ -87,6 +87,7 @@ ${alternates(Object.fromEntries(Object.keys(LANGS).map((l) => [l, urlOf(l, L.pat
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${p}favicon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem('pf-theme')==='dark'){var h=document.documentElement;h.dataset.theme='dark';h.removeAttribute('data-tint')}}catch(e){}</script>
+<script>/* page changes: the new page is shown once it is ready (#pf-ready, after the scripts), so the cut never runs over its set-up; on a slow machine it stops waiting after a moment. A language switch (assets/site.js leaves a note) is a soft fade that keeps the reader's place */(function(){try{var h=document.documentElement,n=JSON.parse(sessionStorage.getItem('pf-swap')||'null');sessionStorage.removeItem('pf-swap');if(n&&n.to===location.pathname&&Date.now()-n.at<8000){window.pfSwap=n;h.classList.add('pf-swap')}if(document.referrer&&new URL(document.referrer).origin===location.origin){var l=document.createElement('link');l.rel='expect';l.href='#pf-ready';l.setAttribute('blocking','render');document.head.appendChild(l);setTimeout(function(){l.remove()},window.pfSwap?1500:900)}}catch(e){}})()</script>
 <script>/* page cut safety net: when Chrome skips the cross-document transition (a slow first render), the page still opens out of black */try{if('CSSViewTransitionRule' in window&&document.referrer&&new URL(document.referrer).origin===location.origin)addEventListener('pagereveal',function(e){var n=performance.getEntriesByType('navigation')[0];if(!e.viewTransition&&(!n||n.type==='navigate'))document.documentElement.classList.add('pf-cut-in')},{once:true})}catch(e){}</script>
 <script>/* price list: the visitor's choice, else dinars for visitors in Algeria, else euros */(function(){var c='eur';try{c=localStorage.getItem('pf-cur')||((Intl.DateTimeFormat().resolvedOptions().timeZone||'')==='Africa/Algiers'?'dzd':'eur')}catch(e){}document.documentElement.dataset.cur=c})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -194,6 +195,7 @@ const scripts = (L) => {
 <script src="${p}assets/halation/glyphs.js"></script>
 <script src="${p}assets/halation/halation-motion.js"></script>
 <script src="${p}assets/site.js"></script>
+<i id="pf-ready" hidden></i>
 </body>
 </html>
 `;
@@ -607,7 +609,7 @@ ${scripts(L)}`;
 
 // ------------------------------------------------------------------------ write
 // Cache version: bump when the demo pages or the stylesheets/scripts change, so no browser keeps a stale copy.
-const V = '13';
+const V = '14';
 // Pages open the edition of a demo in their own language where there is one (fr.html, it.html next to
 // index.html); the Marine Bot demo has no Italian edition, so Italian pages open the English one.
 const DEMOS = { en: [], fr: ['naftal-b2b', 'marine-bot'], it: ['naftal-b2b'] };

@@ -91,11 +91,12 @@
   // ------------------------------------------------------------------ triggers
   // Plays `play` once when `el` nears the viewport. Content already on screen plays immediately,
   // so nothing waits hidden for a scroll. Keyboard focus inside also plays it, so tabbing never lands on invisible content.
-  function whenSeen(el, play) {
+  // `top` is the position read before any style was written: measuring here again would lay the page out per block.
+  function whenSeen(el, play, top) {
     var done = false;
     var fire = function () { if (done) return; done = true; el.setAttribute('data-revealed', ''); play(); };
-    var rect = el.getBoundingClientRect();
-    if (rect.top < innerHeight * 0.9) { requestAnimationFrame(fire); return; }
+    if (top == null) top = el.getBoundingClientRect().top;
+    if (top < innerHeight * 0.9) { requestAnimationFrame(fire); return; }
     on(el, 'focusin', fire);
     if (state.ST) {
       var st = state.ST.create({ trigger: el, start: 'top 90%', once: true, onEnter: fire });
@@ -119,9 +120,11 @@
       if (!groups.has(host)) groups.set(host, []);
       groups.get(host).push(el);
     });
+    var tops = new Map(), looks = new Map(), large = new Map();
+    groups.forEach(function (items, host) { tops.set(host, host.getBoundingClientRect().top); looks.set(host, genre(host)); large.set(host, items.some(isLarge)); });
     groups.forEach(function (items, host) {
-      var c = genre(host), calm = state.tier === 'calm';
-      var useBlur = c.blur > 0 && !items.some(isLarge) && host.getAttribute('data-reveal') !== 'rise';
+      var c = looks.get(host), calm = state.tier === 'calm';
+      var useBlur = c.blur > 0 && !large.get(host) && host.getAttribute('data-reveal') !== 'rise';
       var from = calm ? { opacity: 0 } : { opacity: 0, y: c.distance, scale: c.scale };
       if (useBlur && !calm) from.filter = 'blur(' + c.blur + 'px)';
       gs.set(items, from);
@@ -134,7 +137,7 @@
         };
         if (from.filter) to.filter = 'blur(0px)';
         gs.to(items, to);
-      });
+      }, tops.get(host));
       later(function () { if (!host.hasAttribute('data-revealed')) gs.set(items, { clearProps: 'all' }); });
     });
   }
@@ -142,10 +145,11 @@
   // ------------------------------------------------------------------ assembly
   function bindAssemble() {
     var gs = state.gsap; if (!gs) return;
-    $$('[data-assemble]').forEach(function (box) {
-      if (box.hasAttribute('data-revealed')) return;
-      var parts = $$('[data-part]', box); if (!parts.length) return;
-      var c = genre(box), calm = state.tier === 'calm';
+    var boxes = $$('[data-assemble]').filter(function (box) { return !box.hasAttribute('data-revealed') && box.querySelector('[data-part]'); })
+      .map(function (box) { return { el: box, top: box.getBoundingClientRect().top, look: genre(box) }; });
+    boxes.forEach(function (b) {
+      var box = b.el, parts = $$('[data-part]', box);
+      var c = b.look, calm = state.tier === 'calm';
       var d = c.distance * 1.8, s = c.rtl ? -1 : 1;
       var vec = { 'from-start': [-d * s, 0], 'from-end': [d * s, 0], 'from-top': [0, -d], 'from-bottom': [0, d], scale: [0, 0], develop: [0, 0] };
       var fromOf = function (p) {
@@ -163,7 +167,7 @@
           if (fromOf(p).filter) to.filter = 'blur(0px)';
           tl.to(p, to, calm ? 0 : i * c.stagger * 1.4);
         });
-      });
+      }, b.top);
       later(function () { if (!box.hasAttribute('data-revealed')) gs.set(parts, { clearProps: 'all' }); });
     });
   }
@@ -480,18 +484,23 @@
   }
 
   // ------------------------------------------------------------------ lifecycle
-  function bindAll() {
+  // What the first screen needs, and what can wait until a page change is over (opts.after, see init).
+  function bindFirst() {
+    bindAmbient();
+    bindReadouts();
+    bindCutLinks();
+  }
+  function bindRest() {
+    state.rest = true;
     bindScenes();   // pins first, so triggers below measure the pinned layout
     bindReveal();
     bindAssemble();
     bindFrames();
     bindLight();
     bindMagnetic();
-    bindAmbient();
-    bindReadouts();
-    bindCutLinks();
     if (state.ST) state.ST.refresh();
   }
+  function bindAll() { bindRest(); bindFirst(); }
   function unbindAll() { var c = state.cleanups; state.cleanups = []; c.reverse().forEach(function (fn) { try { fn(); } catch (e) { /* already gone */ } }); }
   function rebind() { unbindAll(); bindAll(); }
   function setTier(t) { state.forced = t || null; applyTier(); rebind(); return state.tier; }
@@ -511,7 +520,8 @@
       if (m.addEventListener) m.addEventListener('change', function () { if (state.forced) return; var before = state.tier; applyTier(); if (before !== state.tier) rebind(); });
     });
     ambientLayers();
-    bindAll();
+    // opts.after(fn): the page calls fn when its page change is over; everything off the first screen waits for it
+    if (state.opts.after) { bindFirst(); state.opts.after(function () { if (!state.rest) bindRest(); }); } else bindAll();
     resumeIncomingCut();
     if (doc.fonts && doc.fonts.ready && state.ST) doc.fonts.ready.then(function () { state.ST.refresh(); });
     if (state.opts.intro) intro(state.opts.intro);

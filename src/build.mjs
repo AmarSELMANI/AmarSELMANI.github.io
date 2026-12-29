@@ -600,7 +600,7 @@ ${scripts(L)}`;
 
 // ------------------------------------------------------------------------ write
 // Cache version: bump when the demo pages or the stylesheets/scripts change, so no browser keeps a stale copy.
-const V = '11';
+const V = '12';
 // French pages open the French editions of the demos that have one (fr.html next to index.html).
 const frDemos = (html) => html.replace(/(demos\/(?:naftal-b2b|marine-bot)\/)"/g, '$1fr.html"');
 const bust = (html) => html

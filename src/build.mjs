@@ -1,6 +1,6 @@
 // Renders the portfolio from src/content.mjs:
 //   node src/build.mjs  ->  index.html, services.html, work/<slug>/index.html (one description page per
-//                           project), and the same under fr/; then 404.html, sitemap.xml and robots.txt
+//                           project), and the same under fr/ and it/; then 404.html, sitemap.xml and robots.txt
 // Design: "Clean Sheet", the simpler edition of "Contact Sheet" (kept at archive/contact-sheet/ and the
 // git tag design-contact-sheet). Halation 1.0.0 motion and colours (Thriller · intensity 1 · light first,
 // tint "selmani"), set in Zalando Sans, with the headline font chosen in assets/site.css.
@@ -28,9 +28,18 @@ const label = (text, extra = '') => `<p class="label h-eyebrow"${extra}>${text}<
 // home ('' at the top of a language) and `path` is the page under that home, for its URL. Home and services
 // are at the top (depth 0); description pages are two folders down (work/<slug>/).
 const loc = (t, path = '', depth = 0) => ({ root: '../'.repeat(depth) + (t.lang === 'en' ? '' : '../'), home: '../'.repeat(depth), path });
+// The site's languages: the folder each one lives in, and how the switcher names it.
+const LANGS = {
+  en: { dir: '', label: 'EN', name: 'English' },
+  fr: { dir: 'fr/', label: 'FR', name: 'Français' },
+  it: { dir: 'it/', label: 'IT', name: 'Italiano' },
+};
 const homeHref = (L) => L.home || './';
-const urlOf = (lang, path) => site.url + (lang === 'en' ? '' : 'fr/') + path;
-const otherHref = (t, L) => L.root + (t.other === 'fr' ? 'fr/' : '') + (L.path ?? '');
+const urlOf = (lang, path) => site.url + LANGS[lang].dir + path;
+const alternates = (urls) => [...Object.entries(urls), ['x-default', urls.en]];
+// the same page in each of the other languages
+const langLinks = (t, L, cls, text, extra = '') => Object.entries(LANGS).filter(([lang]) => lang !== t.lang)
+  .map(([lang, l]) => `<a class="${cls}" href="${L.root}${l.dir}${L.path ?? ''}" hreflang="${lang}" lang="${lang}"${extra}${text === 'label' ? ` aria-label="${l.name}"` : ''}>${l[text]}</a>`).join('');
 // a project's page: its description page under the language home, or the B2B demo's own page
 const projectHref = (L, pr) => (pr.page.startsWith('work/') ? L.home + pr.page : L.root + pr.page);
 const byId = Object.fromEntries(projects.map((pr) => [pr.id, pr]));
@@ -65,14 +74,12 @@ function head(t, L, c) {
 <meta name="description" content="${esc(c.description)}">
 <meta name="author" content="${site.name}">
 ${address ?? `<link rel="canonical" href="${urlOf(t.lang, L.path)}">
-<link rel="alternate" hreflang="en" href="${urlOf('en', L.path)}">
-<link rel="alternate" hreflang="fr" href="${urlOf('fr', L.path)}">
-<link rel="alternate" hreflang="x-default" href="${urlOf('en', L.path)}">`}
+${alternates(Object.fromEntries(Object.keys(LANGS).map((l) => [l, urlOf(l, L.path)]))).map(([l, href]) => `<link rel="alternate" hreflang="${l}" href="${href}">`).join('\n')}`}
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(c.title)}">
 <meta property="og:description" content="${esc(c.description)}">
 <meta property="og:url" content="${urlOf(t.lang, L.path ?? '')}">
-<meta property="og:image" content="${site.url}img/og${t.lang === 'fr' ? '-fr' : ''}.jpg?v=${V}">
+<meta property="og:image" content="${site.url}img/og${t.lang === 'en' ? '' : `-${t.lang}`}.jpg?v=${V}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(`${site.name} · ${t.home.hero.kicker}`)}">
@@ -107,7 +114,7 @@ function nav(t, L, page) {
   <nav class="nav__links" aria-label="${t.nav.main}">${links}
   </nav>
   <div class="nav__tools">
-    <a class="nav__lang" href="${otherHref(t, L)}" hreflang="${t.other}" lang="${t.other}" data-cut aria-label="${t.otherName}">${t.otherLabel}</a>
+    <span class="nav__langs">${langLinks(t, L, 'nav__lang', 'label', ' data-cut')}</span>
     <button class="icon-btn" type="button" data-theme-toggle data-to-dark="${t.theme.toDark}" data-to-light="${t.theme.toLight}" aria-label="${t.theme.toDark}">${g('moon')}</button>
     <button class="icon-btn nav__menu" type="button" data-menu-open aria-haspopup="dialog" aria-controls="menu" aria-label="${t.nav.menu}">${g('menu')}</button>
   </div>
@@ -116,7 +123,7 @@ function nav(t, L, page) {
   <nav class="menu__links">${links}
   </nav>
   <div class="menu__foot">
-    <a class="btn-ink btn-ink--sm" href="${otherHref(t, L)}" hreflang="${t.other}" lang="${t.other}">${t.otherName}</a>
+    <span class="menu__langs">${langLinks(t, L, 'btn-ink btn-ink--sm', 'name')}</span>
     <button class="h-btn h-btn--quiet h-btn--sm" type="button" data-menu-close>${g('close')}${t.nav.close}</button>
   </div>
 </dialog>`;
@@ -327,7 +334,7 @@ ${nav(t, L, 'home')}
   </section>
 
   <!-- Numbers -->
-  <section class="counts" aria-label="${t.lang === 'fr' ? 'En chiffres' : 'In numbers'}">
+  <section class="counts" aria-label="${t.work.facts}">
     <div class="h-wrap counts__row" data-assemble>
       ${h.counts.map((c, i) => `<div class="count" data-part="${i % 2 ? 'from-top' : 'from-bottom'}"><span class="count__n">${c.text ? c.text : `<span data-count="${c.n}">${c.n}</span>${c.suffix}`}</span><span class="count__l">${c.label}</span></div>`).join('\n      ')}
     </div>
@@ -600,18 +607,20 @@ ${scripts(L)}`;
 
 // ------------------------------------------------------------------------ write
 // Cache version: bump when the demo pages or the stylesheets/scripts change, so no browser keeps a stale copy.
-const V = '12';
-// French pages open the French editions of the demos that have one (fr.html next to index.html).
-const frDemos = (html) => html.replace(/(demos\/(?:naftal-b2b|marine-bot)\/)"/g, '$1fr.html"');
+const V = '13';
+// Pages open the edition of a demo in their own language where there is one (fr.html, it.html next to
+// index.html); the Marine Bot demo has no Italian edition, so Italian pages open the English one.
+const DEMOS = { en: [], fr: ['naftal-b2b', 'marine-bot'], it: ['naftal-b2b'] };
+const ownDemos = (lang) => (html) => DEMOS[lang].reduce((h, d) => h.replaceAll(`demos/${d}/"`, `demos/${d}/${lang}.html"`), html);
 const bust = (html) => html
-  .replace(/(demos\/(?:naftal-b2b|marine-bot)\/(?:fr\.html)?)"/g, `$1?v=${V}"`)
+  .replace(/(demos\/(?:naftal-b2b|marine-bot)\/(?:(?:fr|it)\.html)?)"/g, `$1?v=${V}"`)
   .replace(/(assets\/[\w\/.-]+\.(?:css|js))"/g, `$1?v=${V}"`);
 
-for (const lang of ['en', 'fr']) {
+for (const lang of Object.keys(LANGS)) {
   const t = T[lang];
-  const dir = lang === 'en' ? root : join(root, 'fr');
+  const dir = join(root, LANGS[lang].dir);
   await mkdir(dir, { recursive: true });
-  const localise = lang === 'fr' ? frDemos : (html) => html;
+  const localise = ownDemos(lang);
   await writeFile(join(dir, 'index.html'), bust(localise(home(t))));
   await writeFile(join(dir, 'services.html'), bust(localise(services(t))));
   const pages = projects.filter((pr) => pr.page.startsWith('work/'));
@@ -624,17 +633,20 @@ for (const lang of ['en', 'fr']) {
 
 await writeFile(join(root, '404.html'), bust(missingPage(T.en)));
 
-// Every page in both languages, each naming its translation; then the B2B and Marine Bot pages, which are
-// written by hand and keep their French edition beside the English one.
+// Every page in every language, each naming its translations; then the B2B and Marine Bot pages, which are
+// written by hand and keep their other editions beside the English one.
 const paths = ['', 'services.html', ...projects.filter((pr) => pr.page.startsWith('work/')).map((pr) => pr.page)];
-const pairs = [
-  ...paths.map((path) => [urlOf('en', path), urlOf('fr', path)]),
-  ...['naftal-b2b', 'marine-bot'].map((d) => [`${site.url}demos/${d}/`, `${site.url}demos/${d}/fr.html`]),
+const demoUrls = (d) => Object.fromEntries(Object.keys(LANGS).filter((l) => l === 'en' || DEMOS[l].includes(d))
+  .map((l) => [l, `${site.url}demos/${d}/${l === 'en' ? '' : `${l}.html`}`]));
+const groups = [
+  ...paths.map((path) => Object.fromEntries(Object.keys(LANGS).map((l) => [l, urlOf(l, path)]))),
+  ...['naftal-b2b', 'marine-bot'].map(demoUrls),
 ];
-const entry = (loc, [en, fr]) => `  <url><loc>${loc}</loc><xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="fr" href="${fr}"/></url>`;
+const entry = (loc, urls) => `  <url><loc>${loc}</loc>${Object.entries(urls).map(([l, href]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${href}"/>`).join('')}</url>`;
+const entries = groups.flatMap((urls) => Object.values(urls).map((loc) => entry(loc, urls)));
 await writeFile(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${pairs.flatMap((pair) => pair.map((loc) => entry(loc, pair))).join('\n')}
+${entries.join('\n')}
 </urlset>
 `);
 await writeFile(join(root, 'robots.txt'), `User-agent: *
@@ -642,4 +654,4 @@ Disallow: /archive/
 
 Sitemap: ${site.url}sitemap.xml
 `);
-console.log(`404.html, robots.txt, sitemap.xml (${pairs.length * 2} pages)`);
+console.log(`404.html, robots.txt, sitemap.xml (${entries.length} pages)`);

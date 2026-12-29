@@ -145,6 +145,10 @@ body, .h-num, .h-eyebrow, .h-caption, .h-chip, .h-btn { font-variant-numeric: li
 .nav__tools { display: flex; align-items: center; gap: var(--space-2); }
 .nav__lang { padding: 0.5rem; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; text-decoration: none; color: var(--fg); }
 .nav__lang:hover { color: var(--key-ink); }
+.nav__langs, .menu__langs { display: flex; align-items: center; }
+.menu__langs { gap: var(--space-2); }
+.menu__langs .btn-ink { padding-inline: 0.75rem; white-space: nowrap; }
+.menu__foot .h-btn { padding-inline: 0.5rem; }
 .icon-btn {
   display: inline-grid;
   place-items: center;
@@ -344,6 +348,7 @@ body, .h-num, .h-eyebrow, .h-caption, .h-chip, .h-btn { font-variant-numeric: li
 .card:hover, .card:focus-within { rotate: 0deg; translate: 0 -0.35rem; box-shadow: var(--raise-3); }
 .card__link { display: flex; flex-direction: column; block-size: 100%; text-align: center; text-decoration: none; color: inherit; }
 .card__art { display: block; aspect-ratio: 16 / 10; padding: 0.75rem 1rem; border-block-end: var(--ink-rule); background: var(--sunk); color: var(--fg-strong); }
+.card__tag, .card__tag .mark { hyphens: manual; }
 .card__tag { margin: var(--space-5) var(--space-5) 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-strong); }
 .card__pitch { margin: var(--space-4) var(--space-5) 0; font-family: var(--font-accent); font-weight: var(--head-weight); font-size: calc(1.4rem * var(--head-size)); line-height: 1.18; letter-spacing: var(--head-track); color: var(--fg-strong); text-wrap: balance; }
 .card__body { margin: var(--space-3) var(--space-5) var(--space-6); font-size: var(--fs-small); color: var(--fg); text-wrap: pretty; }
@@ -493,7 +498,9 @@ body, .h-num, .h-eyebrow, .h-caption, .h-chip, .h-btn { font-variant-numeric: li
 .foot { position: relative; padding-block: var(--space-9) var(--space-6); border-block-start: 3px solid var(--key); background: var(--bg); color: var(--fg); }
 .foot__grid { display: grid; gap: var(--space-7); }
 .foot__brand p { max-inline-size: 44ch; margin-block-start: var(--space-4); color: var(--fg-mute); text-wrap: pretty; }
-.foot__brand .brand { color: var(--fg-strong); }
+/* the name shrinks to its own column, so it never touches the next one */
+.foot__brand { container-type: inline-size; }
+.foot__brand .brand { font-size: min(clamp(1.75rem, 1.2rem + 2vw, 2.75rem), 8.4cqi); color: var(--fg-strong); }
 .foot__col { display: grid; align-content: start; gap: 0.35rem; }
 .foot__col .h-eyebrow { margin-block-end: 0.4rem; }
 /* the same drawn rule as "Let's talk" (Halation's .h-link): short at rest, drawn out on hover, in red */

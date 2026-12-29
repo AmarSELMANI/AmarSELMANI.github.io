@@ -15,11 +15,11 @@
 
   var html = document.documentElement;
   var H = window.Halation, gsap = window.gsap, ST = window.ScrollTrigger;
-  var fr = html.lang === 'fr';
+  var lang = { fr: 'fr', it: 'it' }[html.lang] || 'en';
 
   window.HalationGlyphs.mount();
   // remembered so pages without a language of their own (the Naftal AI app) can link back to the right portfolio
-  try { localStorage.setItem('pf-lang', fr ? 'fr' : 'en'); } catch (e) { /* private mode */ }
+  try { localStorage.setItem('pf-lang', lang); } catch (e) { /* private mode */ }
   // Links to another page of the site get Halation's film cut (a[data-cut]; browsers without
   // cross-document view transitions use it). Links to a section of this same page never do:
   // the shutter would cover the page and wait for a page load that never comes. Those are cut below.
@@ -241,7 +241,7 @@
           if (gsap && !calm) gsap.fromTo(c, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power3.out', clearProps: 'transform,opacity,visibility' });
         }
       });
-      if (status && titles.length) status.textContent = (fr ? 'Projet ' : 'Project ') + (cur + 1) + (fr ? ' sur ' : ' of ') + n + (fr ? ' : ' : ': ') + titles[cur];
+      if (status && titles.length) status.textContent = { en: 'Project ', fr: 'Projet ', it: 'Progetto ' }[lang] + (cur + 1) + { en: ' of ', fr: ' sur ', it: ' di ' }[lang] + n + (lang === 'fr' ? ' : ' : ': ') + titles[cur];
     }
     function go(to, dir) { cur = (to % n + n) % n; place(true, dir); caption(); }
     function step(d) { go(cur + d, d); }
@@ -318,8 +318,8 @@
   }
 
   // ================================================================ counts
-  // thousands separated the way the page's language writes them (1,250,000 / 1 250 000)
-  var fmt = function (v) { return Math.round(v).toLocaleString(fr ? 'fr-FR' : 'en-US').replace(/\s/g, ' '); };
+  // thousands separated the way the page's language writes them (1,250,000 / 1 250 000 / 1.250.000)
+  var fmt = function (v) { return Math.round(v).toLocaleString({ en: 'en-US', fr: 'fr-FR', it: 'it-IT' }[lang]).replace(/\s/g, ' '); };
   $$('[data-count]').forEach(function (el) {
     var to = +el.getAttribute('data-count');
     el.textContent = fmt(to);

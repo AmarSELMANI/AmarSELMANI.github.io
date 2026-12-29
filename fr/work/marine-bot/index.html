@@ -5,17 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Algerian Coast Marine Bot · Mohamed Amar Selmani</title>
-<meta name="description" content="Un bot Telegram qui note la mer chaque jour pour six villes de la côte algérienne. Le code décide des notes ; un modèle de langage ne fait que reformuler. Démo en ligne sur la prévision du jour.">
+<meta name="description" content="Un bot Telegram qui note la mer chaque jour pour six villes de la côte algérienne. Le code décide des notes, et un modèle de langage ne fait que reformuler le texte. Démo en ligne avec la prévision du jour.">
 <meta name="author" content="Mohamed Amar Selmani">
 <link rel="canonical" href="https://amarselmani.github.io/fr/work/marine-bot/">
 <link rel="alternate" hreflang="en" href="https://amarselmani.github.io/work/marine-bot/">
 <link rel="alternate" hreflang="fr" href="https://amarselmani.github.io/fr/work/marine-bot/">
+<link rel="alternate" hreflang="it" href="https://amarselmani.github.io/it/work/marine-bot/">
 <link rel="alternate" hreflang="x-default" href="https://amarselmani.github.io/work/marine-bot/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Algerian Coast Marine Bot · Mohamed Amar Selmani">
-<meta property="og:description" content="Un bot Telegram qui note la mer chaque jour pour six villes de la côte algérienne. Le code décide des notes ; un modèle de langage ne fait que reformuler. Démo en ligne sur la prévision du jour.">
+<meta property="og:description" content="Un bot Telegram qui note la mer chaque jour pour six villes de la côte algérienne. Le code décide des notes, et un modèle de langage ne fait que reformuler le texte. Démo en ligne avec la prévision du jour.">
 <meta property="og:url" content="https://amarselmani.github.io/fr/work/marine-bot/">
-<meta property="og:image" content="https://amarselmani.github.io/img/og-fr.jpg?v=12">
+<meta property="og:image" content="https://amarselmani.github.io/img/og-fr.jpg?v=13">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mohamed Amar Selmani · Ingénieur full-stack et IA · Blida, Algérie">
@@ -28,9 +29,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ysabeau:wght@1..1000&family=Zalando+Sans:wght@200..900&family=Fragment+Mono&display=swap">
-<link rel="stylesheet" href="../../../assets/halation/halation.css?v=12">
-<link rel="stylesheet" href="../../../assets/halation/selmani.css?v=12">
-<link rel="stylesheet" href="../../../assets/site.css?v=12">
+<link rel="stylesheet" href="../../../assets/halation/halation.css?v=13">
+<link rel="stylesheet" href="../../../assets/halation/selmani.css?v=13">
+<link rel="stylesheet" href="../../../assets/site.css?v=13">
 </head>
 <body data-page="work" id="top">
 
@@ -44,7 +45,7 @@
       <a href="#contact">Contact</a>
   </nav>
   <div class="nav__tools">
-    <a class="nav__lang" href="../../../work/marine-bot/" hreflang="en" lang="en" data-cut aria-label="English">EN</a>
+    <span class="nav__langs"><a class="nav__lang" href="../../../work/marine-bot/" hreflang="en" lang="en" data-cut aria-label="English">EN</a><a class="nav__lang" href="../../../it/work/marine-bot/" hreflang="it" lang="it" data-cut aria-label="Italiano">IT</a></span>
     <button class="icon-btn" type="button" data-theme-toggle data-to-dark="Allumer la lumière inactinique (mode sombre)" data-to-light="Rallumer la lumière (mode clair)" aria-label="Allumer la lumière inactinique (mode sombre)"><svg class="h-glyph" aria-hidden="true"><use href="#g-moon"></use></svg></button>
     <button class="icon-btn nav__menu" type="button" data-menu-open aria-haspopup="dialog" aria-controls="menu" aria-label="Ouvrir le menu"><svg class="h-glyph" aria-hidden="true"><use href="#g-menu"></use></svg></button>
   </div>
@@ -57,7 +58,7 @@
       <a href="#contact">Contact</a>
   </nav>
   <div class="menu__foot">
-    <a class="btn-ink btn-ink--sm" href="../../../work/marine-bot/" hreflang="en" lang="en">English</a>
+    <span class="menu__langs"><a class="btn-ink btn-ink--sm" href="../../../work/marine-bot/" hreflang="en" lang="en">English</a><a class="btn-ink btn-ink--sm" href="../../../it/work/marine-bot/" hreflang="it" lang="it">Italiano</a></span>
     <button class="h-btn h-btn--quiet h-btn--sm" type="button" data-menu-close><svg class="h-glyph" aria-hidden="true"><use href="#g-close"></use></svg>Fermer</button>
   </div>
 </dialog>
@@ -69,11 +70,11 @@
       <p class="hero__kicker h-eyebrow" data-reveal>Bot Telegram · IA · 2026</p>
       <h1 class="hero__title">
         <span class="hero__l1" data-reveal>Algerian Coast Marine Bot</span>
-        <span class="hero__l2" data-reveal>Le code <span class="mark" data-mark="circle">décide</span>, le modèle rédige.</span>
+        <span class="hero__l2" data-reveal>Le code <span class="mark" data-mark="circle">décide</span>, l’IA ne fait qu’écrire.</span>
       </h1>
-      <p class="hero__sub" data-reveal>Un bot Telegram qui envoie chaque jour une note de sécurité en mer pour six villes de la côte algérienne. Son moteur note la mer à partir de vraies prévisions ; un modèle de langage ne fait que reformuler, jamais une note.</p>
+      <p class="hero__sub" data-reveal>Un bot Telegram qui envoie chaque jour une note de sécurité en mer pour six villes de la côte algérienne. Les notes sont calculées à partir de vraies prévisions. Un modèle de langage ne fait que reformuler le texte et ne touche jamais à une note.</p>
       <div class="hero__cta" data-reveal>
-        <a class="h-btn h-btn--primary h-btn--lg" href="../../../demos/marine-bot/fr.html?v=12" data-cut><span>Ouvrir la démo en ligne</span><svg class="h-glyph" aria-hidden="true"><use href="#g-arrow-right"></use></svg></a>
+        <a class="h-btn h-btn--primary h-btn--lg" href="../../../demos/marine-bot/fr.html?v=13" data-cut><span>Ouvrir la démo en ligne</span><svg class="h-glyph" aria-hidden="true"><use href="#g-arrow-right"></use></svg></a>
         <a class="btn-ink" href="../../#work" data-cut>Tous les projets</a>
       </div>
     </div>
@@ -92,8 +93,8 @@
   <section class="counts" aria-label="En chiffres">
     <div class="h-wrap counts__row" data-assemble>
       <div class="count" data-part="from-bottom"><span class="count__n"><span data-count="6">6</span></span><span class="count__l">Points sur la côte, chacun à quelques kilomètres au large</span></div>
-      <div class="count" data-part="from-top"><span class="count__n"><span data-count="4">4</span></span><span class="count__l">Activités notées : voile, deux pêches, baignade</span></div>
-      <div class="count" data-part="from-bottom"><span class="count__n"><span data-count="4">4</span></span><span class="count__l">Contrôles que la réponse du modèle doit passer, sinon le message simple part</span></div>
+      <div class="count" data-part="from-top"><span class="count__n"><span data-count="4">4</span></span><span class="count__l">Activités notées : voile, deux types de pêche, baignade</span></div>
+      <div class="count" data-part="from-bottom"><span class="count__n"><span data-count="4">4</span></span><span class="count__l">Contrôles que le texte de l’IA doit passer, sinon c’est le message simple qui part</span></div>
     </div>
   </section>
 
@@ -108,30 +109,30 @@
         
         <article class="card" data-assemble>
           <div class="card__link">
-            <span class="card__tag" data-part="from-start"><span class="mark mark--u" data-mark="underline">La prévision</span></span>
-            <span class="card__pitch" data-part="from-bottom">Plusieurs modèles météo, la lecture prudente retenue.</span>
-            <span class="card__body" data-part="from-bottom">Pour chaque point, le moteur interroge plusieurs modèles sur les mêmes heures et garde les vagues les plus hautes, la période la plus courte et les rafales les plus fortes. Quand ils divergent, la note reste à prudence.</span>
+            <span class="card__tag" data-part="from-start"><span class="mark mark--u" data-mark="underline">Prévisions</span></span>
+            <span class="card__pitch" data-part="from-bottom">Plusieurs modèles météo, et c’est la lecture la plus prudente qui l’emporte.</span>
+            <span class="card__body" data-part="from-bottom">Pour chaque point, le moteur compare plusieurs modèles sur les mêmes heures et garde les vagues les plus hautes, la période de vague la plus courte et les rafales les plus fortes. Quand ils divergent, la note reste à prudence.</span>
           </div>
         </article>
         <article class="card" data-assemble>
           <div class="card__link">
-            <span class="card__tag" data-part="from-start"><span class="mark mark--u" data-mark="underline">Les notes</span></span>
-            <span class="card__pitch" data-part="from-bottom">Quatre activités, un verdict clair pour chacune.</span>
-            <span class="card__body" data-part="from-bottom">La voile, la pêche du bord, la pêche en petit bateau et la baignade, chacune notée avec ses raisons écrites.</span>
+            <span class="card__tag" data-part="from-start"><span class="mark mark--u" data-mark="underline">Notes</span></span>
+            <span class="card__pitch" data-part="from-bottom">Une note claire pour chacune des quatre activités.</span>
+            <span class="card__body" data-part="from-bottom">La voile, la pêche du bord, la pêche en petit bateau et la baignade reçoivent chacune une note, avec les raisons écrites.</span>
           </div>
         </article>
         <article class="card" data-assemble>
           <div class="card__link">
-            <span class="card__tag" data-part="from-start"><span class="mark mark--u" data-mark="underline">Les garde-fous</span></span>
-            <span class="card__pitch" data-part="from-bottom">Le modèle reformule ; le code remet les notes.</span>
-            <span class="card__body" data-part="from-bottom">Un modèle transforme les raisons en phrases plus lisibles. Les notes sont recopiées depuis le moteur, et le message simple part dès que la réponse du modèle échoue à un contrôle.</span>
+            <span class="card__tag" data-part="from-start"><span class="mark mark--u" data-mark="underline">Garde-fous</span></span>
+            <span class="card__pitch" data-part="from-bottom">L’IA ne peut jamais changer une note.</span>
+            <span class="card__body" data-part="from-bottom">Un modèle transforme les raisons en phrases plus agréables à lire, puis les notes sont recopiées depuis le moteur. Si la réponse du modèle échoue à un contrôle, le message simple est envoyé à la place.</span>
           </div>
         </article>
         <article class="card" data-assemble>
           <div class="card__link">
-            <span class="card__tag" data-part="from-start"><span class="mark mark--u" data-mark="underline">L’honnêteté</span></span>
-            <span class="card__pitch" data-part="from-bottom">Il dit ce qu’il n’a pas vérifié.</span>
-            <span class="card__body" data-part="from-bottom">L’Algérie ne publie aucun bulletin marin lisible par machine : les alertes officielles sont signalées comme non vérifiées, jamais comme absentes.</span>
+            <span class="card__tag" data-part="from-start"><span class="mark mark--u" data-mark="underline">Honnêteté</span></span>
+            <span class="card__pitch" data-part="from-bottom">Il vous dit ce qu’il n’a pas vérifié.</span>
+            <span class="card__body" data-part="from-bottom">L’Algérie ne publie pas d’alertes marines qu’un logiciel puisse lire : le bot signale donc les alertes officielles comme non vérifiées, jamais comme absentes.</span>
           </div>
         </article>
       </div>
@@ -159,16 +160,16 @@
     <div class="h-wrap pj-try__grid">
       <div data-reveal-group>
         <h2 class="sheet-h" id="try-title" data-reveal>Essayez vous-même</h2>
-        <ol class="pj-steps" role="list" data-reveal><li><span>Ouvrez la démo : la houle en haut de page est dessinée d’après la prévision du jour au large d’Alger.</span></li><li><span>Choisissez un point de la côte et un niveau d’expérience.</span></li><li><span>Lisez les quatre notes et leurs raisons, puis le message exactement comme le bot l’envoie.</span></li><li><span>Descendez jusqu’aux modèles : voyez où ils divergent, et comment cela retient une note.</span></li></ol>
-        <p class="pj-try__go" data-reveal><a class="h-link h-link--key" href="../../../demos/marine-bot/fr.html?v=12" data-cut>Ouvrir la démo en ligne</a></p>
+        <ol class="pj-steps" role="list" data-reveal><li><span>Ouvrez la démo. La houle en haut de page est dessinée d’après la prévision du jour au large d’Alger.</span></li><li><span>Choisissez un point de la côte et un niveau d’expérience.</span></li><li><span>Lisez les quatre notes et les raisons qui les expliquent, puis le message exactement comme le bot l’envoie.</span></li><li><span>Descendez jusqu’aux modèles pour voir où ils divergent, et comment cela maintient une note à prudence.</span></li></ol>
+        <p class="pj-try__go" data-reveal><a class="h-link h-link--key" href="../../../demos/marine-bot/fr.html?v=13" data-cut>Ouvrir la démo en ligne</a></p>
       </div>
       <div class="pj-role" data-reveal-group>
-        <h3 data-reveal>Ma part</h3>
-        <p data-reveal>J’ai écrit le moteur, ses seuils et le bot. En production, il tourne sur n8n avec les prévisions d’Open-Meteo, vérifiées contre les observations météo des aéroports (METAR).</p>
-        <p data-reveal>La démo en ligne exécute le même moteur dans votre navigateur, sur la prévision du jour.</p>
+        <h3 data-reveal>Mon rôle</h3>
+        <p data-reveal>J’ai écrit le moteur, ses seuils et le bot. En production, il tourne sur n8n avec les prévisions d’Open-Meteo, comparées aux observations météo des aéroports (METAR).</p>
+        <p data-reveal>La démo en ligne fait tourner le même moteur dans votre navigateur, avec la prévision du jour.</p>
         <h3 data-reveal>Réalisé avec</h3>
         <ul class="chips chips--static" role="list" data-reveal><li class="h-chip">JavaScript</li><li class="h-chip">n8n</li><li class="h-chip">Open-Meteo</li><li class="h-chip">API Telegram</li><li class="h-chip">LLM, rédaction seulement</li></ul>
-        <p class="pj-note" data-reveal>Une prévision, pas un état de mer observé, et pas une autorité de sécurité.</p>
+        <p class="pj-note" data-reveal>Ceci est une prévision, pas une observation de la mer, et le bot n’est pas une autorité de sécurité.</p>
       </div>
     </div>
   </section>
@@ -176,7 +177,7 @@
   <!-- The way in again, or on to the next project -->
   <nav class="pj-next" aria-label="Projet suivant">
     <div class="h-wrap pj-next__in">
-      <a class="pj-next__go" href="../../../demos/marine-bot/fr.html?v=12" data-cut><span class="h-eyebrow">Algerian Coast Marine Bot</span><span class="pj-next__t">Ouvrir la démo en ligne<svg class="h-glyph" aria-hidden="true"><use href="#g-arrow-right"></use></svg></span></a>
+      <a class="pj-next__go" href="../../../demos/marine-bot/fr.html?v=13" data-cut><span class="h-eyebrow">Algerian Coast Marine Bot</span><span class="pj-next__t">Ouvrir la démo en ligne<svg class="h-glyph" aria-hidden="true"><use href="#g-arrow-right"></use></svg></span></a>
       <a class="pj-next__go" href="../../work/bn-signature/" data-cut><span class="h-eyebrow">Projet suivant</span><span class="pj-next__t">BN Signature<svg class="h-glyph" aria-hidden="true"><use href="#g-arrow-right"></use></svg></span></a>
     </div>
   </nav>
@@ -186,7 +187,7 @@
       <div class="contact__copy" data-reveal-group>
         <div data-reveal><p class="label h-eyebrow">Contact</p></div>
         <h2 class="sheet-h" id="contact-title" data-reveal>Un projet ? <span class="mark" data-mark="circle">Parlons</span>-en.</h2>
-        <p class="lead" data-reveal>Dites-moi ce dont vous avez besoin, je vous réponds sur WhatsApp ou par e-mail. Également ouvert aux postes d’ingénieur, aux stages et aux collaborations.</p>
+        <p class="lead" data-reveal>Dites-moi ce dont vous avez besoin et je vous répondrai sur WhatsApp ou par e-mail. Je suis aussi ouvert aux postes d’ingénieur, aux stages et aux collaborations.</p>
         <ul class="direct" role="list" data-reveal>
           <li><a href="mailto:selmanim183@gmail.com"><svg class="h-glyph" aria-hidden="true"><use href="#g-mail"></use></svg><span>selmanim183@gmail.com</span></a></li>
           <li><a href="https://wa.me/213552602642" rel="noopener"><svg class="h-glyph" aria-hidden="true"><use href="#g-device"></use></svg><span>WhatsApp · <span class="h-num">+213 552 60 26 42</span></span></a></li>
@@ -202,12 +203,12 @@
           <div class="chips"><button type="button" class="h-chip" aria-pressed="false" data-need="Un site">Un site</button><button type="button" class="h-chip" aria-pressed="false" data-need="Une application web">Une application web</button><button type="button" class="h-chip" aria-pressed="false" data-need="Une application mobile">Une application mobile</button><button type="button" class="h-chip" aria-pressed="false" data-need="Un assistant IA ou un bot">Un assistant IA ou un bot</button><button type="button" class="h-chip" aria-pressed="false" data-need="Un poste ou un stage">Un poste ou un stage</button><button type="button" class="h-chip" aria-pressed="false" data-need="Autre chose">Autre chose</button></div>
         </fieldset>
         <label class="h-field"><span class="h-field__label">Votre message</span><textarea class="h-input" name="message" rows="4" placeholder="Exemple : un site de réservation pour mon restaurant, en français et en arabe." aria-describedby="inquiry-error"></textarea>
-          <span class="h-field__error" id="inquiry-error" hidden><svg class="h-glyph" aria-hidden="true"><use href="#g-alert"></use></svg>Écrivez quelques mots sur votre projet pour que je puisse bien vous répondre.</span></label>
+          <span class="h-field__error" id="inquiry-error" hidden><svg class="h-glyph" aria-hidden="true"><use href="#g-alert"></use></svg>Parlez-moi un peu de votre projet pour que je puisse vous répondre utilement.</span></label>
         <div class="inquiry__send">
           <button type="submit" class="h-btn h-btn--primary h-btn--lg" data-send="wa"><span>Envoyer sur WhatsApp</span><svg class="h-glyph" aria-hidden="true"><use href="#g-arrow-right"></use></svg></button>
           <button type="submit" class="h-link" data-send="mail">Envoyer par e-mail</button>
         </div>
-        <p class="h-caption">Cela ouvre WhatsApp ou votre messagerie avec votre message prêt. Rien n’est enregistré sur ce site.</p>
+        <p class="h-caption">Cela ouvre WhatsApp ou votre messagerie avec votre message prêt à envoyer. Rien n’est enregistré sur ce site.</p>
       </form>
     </div>
   </section>
@@ -218,12 +219,12 @@
     <div class="foot__grid">
       <div class="foot__brand">
         <a class="brand brand--lg" href="../../"><span class="brand__first">Mohamed Amar</span><span class="brand__last">Selmani</span></a>
-        <p>Ingénieur full-stack et IA à Blida, en Algérie. Des sites, des applications mobiles et des outils d’IA qui tiennent quand ça compte.</p>
+        <p>Ingénieur full-stack et IA à Blida, en Algérie. Je développe des sites, des applications mobiles et des outils d’IA qui tiennent la route quand ça compte.</p>
       </div>
       <nav class="foot__col" aria-label="Pages"><p class="h-eyebrow">Pages</p>
         <a class="h-link" href="../../#work">Projets</a><a class="h-link" href="../../services.html">Services</a><a class="h-link" href="../../#about">À propos</a><a class="h-link" href="#contact">Contact</a></nav>
       <nav class="foot__col" aria-label="Projets"><p class="h-eyebrow">Projets</p>
-        <a class="h-link" href="../../work/aksat/" data-cut>Aksat</a><a class="h-link" href="../../work/hypertech/" data-cut>HyperTech</a><a class="h-link" href="../../work/naftal-ai/" data-cut>Naftal AI Platform</a><a class="h-link" href="../../../demos/naftal-b2b/fr.html?v=12" data-cut>Naftal B2B</a><a class="h-link" href="../../work/marine-bot/" data-cut>Marine Bot</a><a class="h-link" href="../../work/bn-signature/" data-cut>BN Signature</a></nav>
+        <a class="h-link" href="../../work/aksat/" data-cut>Aksat</a><a class="h-link" href="../../work/hypertech/" data-cut>HyperTech</a><a class="h-link" href="../../work/naftal-ai/" data-cut>Naftal AI Platform</a><a class="h-link" href="../../../demos/naftal-b2b/fr.html?v=13" data-cut>Naftal B2B</a><a class="h-link" href="../../work/marine-bot/" data-cut>Marine Bot</a><a class="h-link" href="../../work/bn-signature/" data-cut>BN Signature</a></nav>
       <nav class="foot__col" aria-label="Ailleurs"><p class="h-eyebrow">Ailleurs</p>
         <a class="h-link" href="mailto:selmanim183@gmail.com">E-mail</a><a class="h-link" href="https://wa.me/213552602642" rel="noopener">WhatsApp</a><a class="h-link" href="https://github.com/AmarSELMANI" rel="noopener">GitHub</a></nav>
     </div>
@@ -231,10 +232,10 @@
   </div>
 </footer>
 
-<script src="../../../assets/vendor/gsap.min.js?v=12"></script>
-<script src="../../../assets/vendor/ScrollTrigger.min.js?v=12"></script>
-<script src="../../../assets/halation/glyphs.js?v=12"></script>
-<script src="../../../assets/halation/halation-motion.js?v=12"></script>
-<script src="../../../assets/site.js?v=12"></script>
+<script src="../../../assets/vendor/gsap.min.js?v=13"></script>
+<script src="../../../assets/vendor/ScrollTrigger.min.js?v=13"></script>
+<script src="../../../assets/halation/glyphs.js?v=13"></script>
+<script src="../../../assets/halation/halation-motion.js?v=13"></script>
+<script src="../../../assets/site.js?v=13"></script>
 </body>
 </html>

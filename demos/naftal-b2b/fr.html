@@ -6,9 +6,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Naftal B2B · Démo en ligne · Mohamed Amar Selmani</title>
-<meta name="description" content="L’application mobile et la console agent Naftal B2B, dans votre navigateur, servies par un portage du vrai back-end. Plafonds de crédit, vérification des documents et validations en direct, sans rien envoyer.">
+<meta name="description" content="L’application mobile et la console agent Naftal B2B, entièrement dans votre navigateur, avec un portage de la vraie API. Essayez les plafonds de crédit, la vérification des documents et les validations en direct. Rien n’est envoyé nulle part.">
 <link rel="alternate" hreflang="en" href="https://amarselmani.github.io/demos/naftal-b2b/">
 <link rel="alternate" hreflang="fr" href="https://amarselmani.github.io/demos/naftal-b2b/fr.html">
+<link rel="alternate" hreflang="it" href="https://amarselmani.github.io/demos/naftal-b2b/it.html">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <script>try{localStorage.setItem('naftal.lang','fr')}catch(e){}</script>
 <script>try{if(localStorage.getItem('pf-theme')==='dark'){var h=document.documentElement;h.dataset.theme='dark';h.removeAttribute('data-tint')}}catch(e){}</script>
@@ -16,11 +17,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ysabeau:wght@1..1000&family=Zalando+Sans:wght@200..900&family=Fragment+Mono&display=swap">
-<link rel="stylesheet" href="../../assets/halation/halation.css?v=12">
-<link rel="stylesheet" href="../../assets/halation/selmani.css?v=12">
-<link rel="stylesheet" href="../../assets/site.css?v=12">
-<link rel="stylesheet" href="../demo.css?v=12">
-<link rel="stylesheet" href="b2b.css?v=12">
+<link rel="stylesheet" href="../../assets/halation/halation.css?v=13">
+<link rel="stylesheet" href="../../assets/halation/selmani.css?v=13">
+<link rel="stylesheet" href="../../assets/site.css?v=13">
+<link rel="stylesheet" href="../demo.css?v=13">
+<link rel="stylesheet" href="b2b.css?v=13">
 </head>
 <body data-page="demo" id="top">
 
@@ -34,7 +35,7 @@
     <a href="../../fr/#contact" data-cut>Contact</a>
   </nav>
   <div class="nav__tools">
-    <a class="nav__lang" href="./?v=12" hreflang="en" lang="en" data-cut aria-label="English">EN</a>
+    <span class="nav__langs"><a class="nav__lang" href="./?v=13" hreflang="en" lang="en" data-cut aria-label="English">EN</a><a class="nav__lang" href="it.html?v=13" hreflang="it" lang="it" data-cut aria-label="Italiano">IT</a></span>
     <button class="icon-btn" type="button" data-theme-toggle data-to-dark="Allumer la lumière inactinique (mode sombre)" data-to-light="Rallumer la lumière (mode clair)" aria-label="Allumer la lumière inactinique (mode sombre)"><svg class="h-glyph" aria-hidden="true"><use href="#g-moon"></use></svg></button>
     <button class="icon-btn nav__menu" type="button" data-menu-open aria-haspopup="dialog" aria-controls="menu" aria-label="Ouvrir le menu"><svg class="h-glyph" aria-hidden="true"><use href="#g-menu"></use></svg></button>
   </div>
@@ -43,7 +44,7 @@
   <nav class="menu__links">
     <a href="../../fr/#work">Projets</a><a href="../../fr/services.html">Services</a><a href="../../fr/#about">À propos</a><a href="../../fr/#contact">Contact</a>
   </nav>
-  <div class="menu__foot"><a class="btn-ink btn-ink--sm" href="./?v=12" hreflang="en" lang="en">English</a><button class="h-btn h-btn--quiet h-btn--sm" type="button" data-menu-close><svg class="h-glyph" aria-hidden="true"><use href="#g-close"></use></svg>Fermer</button></div>
+  <div class="menu__foot"><span class="menu__langs"><a class="btn-ink btn-ink--sm" href="./?v=13" hreflang="en" lang="en">English</a><a class="btn-ink btn-ink--sm" href="it.html?v=13" hreflang="it" lang="it">Italiano</a></span><button class="h-btn h-btn--quiet h-btn--sm" type="button" data-menu-close><svg class="h-glyph" aria-hidden="true"><use href="#g-close"></use></svg>Fermer</button></div>
 </dialog>
 
 <main id="main">
@@ -54,14 +55,14 @@
       <p class="hero__kicker h-eyebrow" data-reveal>Démo en ligne · 15 · Application mobile et console agent</p>
       <h1 class="hero__title">
         <span class="hero__l1" data-reveal>Naftal B2B</span>
-        <span class="hero__l2" data-reveal>un crédit qui <span class="mark" data-mark="circle">tient</span> quand les commandes se croisent.</span>
+        <span class="hero__l2" data-reveal>des plafonds de crédit qui <span class="mark" data-mark="circle">tiennent</span> quand les commandes se bousculent.</span>
       </h1>
-      <p class="hero__sub" data-reveal>La vraie application et la vraie console agent, <span class="kw">servies par le back-end qui tourne dans votre navigateur.</span> Rien de ce que vous saisissez ou envoyez ne quitte cette page.</p>
+      <p class="hero__sub" data-reveal>Essayez la vraie application et la vraie console agent. <span class="kw">Le back-end tourne dans votre navigateur,</span> donc rien de ce que vous saisissez ou envoyez ne quitte cette page.</p>
       <div class="hero__cta" data-reveal>
         <a class="h-btn h-btn--primary h-btn--lg" href="console/" target="_blank" rel="noopener"><span data-magnetic-inner>Ouvrir la console agent</span><svg class="h-glyph" aria-hidden="true"><use href="#g-arrow-up-right"></use></svg></a>
         <a class="btn-ink" href="#app-stage">Essayer l’application</a>
       </div>
-      <p class="hero__place h-eyebrow" data-reveal><svg class="h-glyph" aria-hidden="true"><use href="#g-lock"></use></svg>Connexion avec <code>demo</code> / <code>demo1234</code></p>
+      <p class="hero__place h-eyebrow" data-reveal><svg class="h-glyph" aria-hidden="true"><use href="#g-lock"></use></svg>Connectez-vous avec <code>demo</code> / <code>demo1234</code></p>
     </div>
   </section>
 
@@ -82,14 +83,14 @@
         <div class="device"><div class="device__screen"><iframe id="app" src="app/" title="Application mobile Naftal B2B"></iframe></div></div>
         <p class="lt__edge"><b><span class="mark" data-mark="circle">15</span></b>→ Application en direct · touchez pour l’utiliser</p>
         <div class="lt__under">
-          <button class="btn-ink btn-ink--sm" type="button" id="reload"><svg class="h-glyph" aria-hidden="true"><use href="#g-play"></use></svg>Recharger</button>
+          <button class="btn-ink btn-ink--sm" type="button" id="reload"><svg class="h-glyph" aria-hidden="true"><use href="#g-play"></use></svg>Recharger l’application</button>
           <a class="btn-ink btn-ink--sm" href="app/" target="_blank" rel="noopener">Plein écran<svg class="h-glyph" aria-hidden="true"><use href="#g-expand"></use></svg></a>
         </div>
       </div>
 
       <div class="lt__side lt__side--r" data-reveal="rise">
-        <figure class="lt__print"><img src="media/specimens/business_registration.png" alt="Un registre du commerce spécimen, l’un des documents qu’une entreprise envoie" width="900" height="1273" loading="lazy" decoding="async"></figure>
-        <p class="lt__edge"><b>15B</b>→ Document spécimen</p>
+        <figure class="lt__print"><img src="media/specimens/business_registration.png" alt="Un exemple de registre du commerce, l’un des documents qu’une entreprise envoie" width="900" height="1273" loading="lazy" decoding="async"></figure>
+        <p class="lt__edge"><b>15B</b>→ Document d’exemple</p>
       </div>
     </div>
   </section>
@@ -98,8 +99,8 @@
   <section class="counts counts--long" aria-label="Le scénario en chiffres">
     <div class="h-wrap counts__row" data-assemble>
       <div class="count" data-part="from-bottom"><span class="count__n"><span data-count="1250000">1 250 000</span><span class="count__unit">DA</span></span><span class="count__l">Le plafond de crédit d’Atlas Transport</span></div>
-      <div class="count" data-part="from-top"><span class="count__n"><span data-count="150000">150 000</span><span class="count__unit">DA</span></span><span class="count__l">Disponibles avant la commande</span></div>
-      <div class="count" data-part="from-bottom"><span class="count__n"><span data-count="162000">162 000</span><span class="count__unit">DA</span></span><span class="count__l">La commande qui reste bloquée</span></div>
+      <div class="count" data-part="from-top"><span class="count__n"><span data-count="150000">150 000</span><span class="count__unit">DA</span></span><span class="count__l">Crédit restant avant la commande</span></div>
+      <div class="count" data-part="from-bottom"><span class="count__n"><span data-count="162000">162 000</span><span class="count__unit">DA</span></span><span class="count__l">La commande qui est bloquée</span></div>
       <div class="count" data-part="from-top"><span class="count__n">0</span><span class="count__l">Requête qui quitte votre navigateur</span></div>
     </div>
   </section>
@@ -117,7 +118,7 @@
             <span class="card__no" data-part="from-top"><span class="mark" data-mark="circle">1</span></span>
             <span class="card__tag" data-part="from-start"><span class="mark mark--u" data-mark="underline">Dans l’application</span></span>
             <span class="card__pitch" data-part="from-bottom">Atteindre le plafond de crédit</span>
-            <span class="card__body" data-part="from-bottom">Connectez-vous avec <code>demo</code> / <code>demo1234</code>. Ouvrez Pneus → Pneus tourisme → Continental → ULTRACONTACT et demandez-en 12&nbsp;: à 162&#8239;000 DA, «&nbsp;Acheter à crédit&nbsp;» reste bloqué.</span>
+            <span class="card__body" data-part="from-bottom">Connectez-vous avec <code>demo</code> / <code>demo1234</code>. Ouvrez Pneus → Pneus tourisme → Continental → ULTRACONTACT et demandez-en 12. À 162 000 DA, « Acheter à crédit » reste désactivé.</span>
             <span class="card__foot" data-part="scale">Ouvrir l’application<svg class="h-glyph" aria-hidden="true"><use href="#g-arrow-up"></use></svg></span>
           </a>
         </article>
@@ -126,7 +127,7 @@
             <span class="card__no" data-part="from-top"><span class="mark" data-mark="circle">2</span></span>
             <span class="card__tag" data-part="from-start"><span class="mark mark--u" data-mark="underline">Dans la console</span></span>
             <span class="card__pitch" data-part="from-bottom">Libérer le crédit</span>
-            <span class="card__body" data-part="from-bottom">Connectez-vous avec <code>admin</code> / <code>demo1234</code> et, dans Commandes, confirmez la réception du chèque de 156&#8239;000 DA déclaré par Atlas. Un paiement déclaré ne libère rien tant qu’un agent ne l’a pas confirmé.</span>
+            <span class="card__body" data-part="from-bottom">Connectez-vous avec <code>admin</code> / <code>demo1234</code>. Dans Commandes, confirmez le chèque de 156 000 DA déclaré par Atlas. Un paiement déclaré ne libère aucun crédit tant qu’un agent ne l’a pas confirmé.</span>
             <span class="card__foot" data-part="scale">Ouvrir la console<svg class="h-glyph" aria-hidden="true"><use href="#g-arrow-up-right"></use></svg></span>
           </a>
         </article>
@@ -135,7 +136,7 @@
             <span class="card__no" data-part="from-top"><span class="mark" data-mark="circle">3</span></span>
             <span class="card__tag" data-part="from-start"><span class="mark mark--u" data-mark="underline">Dans l’application</span></span>
             <span class="card__pitch" data-part="from-bottom">Commander à nouveau</span>
-            <span class="card__body" data-part="from-bottom">Rechargez l’application&nbsp;: 306&#8239;000 DA sont maintenant disponibles, et la même commande passe, avec une échéance de 30 jours qui défile dans Mes commandes.</span>
+            <span class="card__body" data-part="from-bottom">Rechargez l’application. 306 000 DA sont maintenant disponibles, et la même commande passe, avec une échéance de 30 jours qui défile dans Mes commandes.</span>
             <span class="card__foot" data-part="scale">Retour à l’application<svg class="h-glyph" aria-hidden="true"><use href="#g-arrow-up"></use></svg></span>
           </a>
         </article>
@@ -144,8 +145,8 @@
             <span class="card__no" data-part="from-top"><span class="mark" data-mark="circle">4</span></span>
             <span class="card__tag" data-part="from-start"><span class="mark mark--u" data-mark="underline">Les deux</span></span>
             <span class="card__pitch" data-part="from-bottom">Ouvrir un nouveau compte</span>
-            <span class="card__body" data-part="from-bottom">Déconnectez-vous et demandez l’ouverture d’un compte pour une nouvelle entreprise, avec les documents spécimens ci-dessous. Validez-la dans la console et regardez le téléphone avancer dès que vous cliquez.</span>
-            <span class="card__foot" data-part="scale">Voir les documents<svg class="h-glyph" aria-hidden="true"><use href="#g-arrow-down"></use></svg></span>
+            <span class="card__body" data-part="from-bottom">Déconnectez-vous et faites une demande pour une nouvelle entreprise, avec les documents d’exemple ci-dessous. Validez-la dans la console et regardez le téléphone se mettre à jour dès que vous cliquez.</span>
+            <span class="card__foot" data-part="scale">Obtenir les documents<svg class="h-glyph" aria-hidden="true"><use href="#g-arrow-down"></use></svg></span>
           </a>
         </article>
       </div>
@@ -156,8 +157,8 @@
   <section class="statement" data-ambient="light">
     <div class="h-wrap statement__inner" data-reveal-group>
       <span class="crop" aria-hidden="true" data-reveal></span>
-      <p class="statement__line" data-reveal="rise">Un paiement déclaré ne libère rien <span class="mark mark--u" data-mark="underline">tant qu’un agent ne l’a pas confirmé.</span></p>
-      <p class="statement__body" data-reveal>Les deux clients sont les builds du projet. Leurs requêtes passent par un portage de l’API dans le navigateur&nbsp;: mêmes routes, mêmes codes d’erreur, mêmes règles, dont la vérification transactionnelle du crédit, les paiements déclarés puis confirmés et les jetons de rafraîchissement à usage unique.</p>
+      <p class="statement__line" data-reveal="rise">Un paiement déclaré ne libère aucun crédit <span class="mark mark--u" data-mark="underline">tant qu’un agent ne l’a pas confirmé.</span></p>
+      <p class="statement__body" data-reveal>L’application et la console sont les versions réelles du projet. Leurs requêtes passent par un portage de l’API qui tourne dans votre navigateur, avec les mêmes routes, les mêmes codes d’erreur et les mêmes règles. Cela comprend la vérification transactionnelle du crédit, les paiements déclarés puis confirmés et les jetons de rafraîchissement à usage unique.</p>
       <p data-reveal><a class="btn-ink" href="console/" target="_blank" rel="noopener">Ouvrir la console agent</a></p>
     </div>
   </section>
@@ -176,11 +177,11 @@
         </table>
         <div class="docs__reset" data-reveal>
           <button class="btn-ink btn-ink--sm" type="button" id="reset">Réinitialiser la démo</button>
-          <span class="h-caption">Les données restent dans ce navigateur, partagées par l’application et la console.</span>
+          <span class="h-caption">Vos données restent dans ce navigateur et sont partagées par l’application et la console.</span>
         </div>
       </div>
       <div data-reveal="rise">
-        <p class="label h-eyebrow">Documents spécimens · touchez pour télécharger</p>
+        <p class="label h-eyebrow">Documents d’exemple · touchez pour télécharger</p>
         <ul class="sheet">
           <li class="is-card"><a href="media/specimens/id_card.png" download><img src="media/specimens/id_card.png" alt="" width="1012" height="640" loading="lazy" decoding="async"><span>Carte d’identité <b>D1</b></span></a></li>
           <li class="is-card"><a href="media/specimens/tin.png" download><img src="media/specimens/tin.png" alt="" width="1012" height="640" loading="lazy" decoding="async"><span>N° fiscal <b>D2</b></span></a></li>
@@ -212,9 +213,9 @@
 
 <script src="../../assets/vendor/gsap.min.js"></script>
 <script src="../../assets/vendor/ScrollTrigger.min.js"></script>
-<script src="../../assets/halation/glyphs.js?v=12"></script>
-<script src="../../assets/halation/halation-motion.js?v=12"></script>
-<script src="../../assets/site.js?v=12"></script>
+<script src="../../assets/halation/glyphs.js?v=13"></script>
+<script src="../../assets/halation/halation-motion.js?v=13"></script>
+<script src="../../assets/site.js?v=13"></script>
 <script>
 (function () {
   var app = document.getElementById('app');

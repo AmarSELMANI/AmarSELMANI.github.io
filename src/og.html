@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Link preview image (img/og.jpg, img/og-fr.jpg), 1200 × 630, in the site's own design ("Clean Sheet").
+<!-- Link preview image (img/og.jpg, img/og-fr.jpg, img/og-it.jpg), 1200 × 630, in the site's own design ("Clean Sheet").
      Render: serve the repo (python -m http.server 8000), open src/og.html (English) or src/og.html?fr
      (French) in a 1200 × 630 window, wait for body[data-ready], save a JPEG screenshot over img/og.jpg or
      img/og-fr.jpg. Not linked from the site. -->
@@ -60,10 +60,14 @@
   </div>
 </div>
 <script>
-  // French: src/og.html?fr
+  // French: src/og.html?fr, Italian: src/og.html?it
   if (/[?&]fr\b/.test(location.search)) {
     document.documentElement.lang = 'fr';
-    document.querySelector('[data-t="title"]').innerHTML = 'Construisons un<br>logiciel qui <span class="mark">tient</span><br>quand ça compte.';
+    document.querySelector('[data-t="title"]').innerHTML = 'Construisons un<br>logiciel qui <span class="mark">tient la route</span><br>quand ça compte.';
+  }
+  if (/[?&]it\b/.test(location.search)) {
+    document.documentElement.lang = 'it';
+    document.querySelector('[data-t="title"]').innerHTML = 'Costruiamo un<br>software che <span class="mark">regge</span><br>quando conta.';
   }
   // the red pencil loop around the key word, drawn the way assets/site.js draws it
   function smooth(p) {

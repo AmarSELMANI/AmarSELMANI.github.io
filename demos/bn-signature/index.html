@@ -3395,9 +3395,9 @@ body { background: var(--void); }
   var exitEl = document.getElementById('exit');
   var EXIT = html.getAttribute('data-exit');
   if (exitEl && EXIT) {
-    var frSite = false;
-    try { frSite = localStorage.getItem('pf-lang') === 'fr'; } catch (e) { /* private mode */ }
-    exitEl.href = EXIT + (frSite ? 'fr/' : '') + '#work';
+    var site = '';
+    try { site = { fr: 'fr/', it: 'it/' }[localStorage.getItem('pf-lang')] || ''; } catch (e) { /* private mode */ }
+    exitEl.href = EXIT + site + '#work';
     exitEl.hidden = false;
   }
   function exit() { if (exitEl && !exitEl.hidden) exitEl.click(); }

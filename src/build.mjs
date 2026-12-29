@@ -3,7 +3,7 @@
 //                           project), and the same under fr/; then 404.html, sitemap.xml and robots.txt
 // Design: "Clean Sheet", the simpler edition of "Contact Sheet" (kept at archive/contact-sheet/ and the
 // git tag design-contact-sheet). Halation 1.0.0 motion and colours (Thriller · intensity 1 · light first,
-// tint "selmani"), set in Plus Jakarta Sans with Instrument Serif italic for the accent words.
+// tint "selmani"), set in Zalando Sans, with the headline font chosen in assets/site.css.
 import { writeFile, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,11 +11,11 @@ import { site, projects, shots, T } from './content.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 // The demo pages load the same fonts: keep their <link> in step when this changes.
-const FONTS = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Instrument+Serif:ital@0;1&family=Fragment+Mono&display=swap';
+const FONTS = 'https://fonts.googleapis.com/css2?family=Ysabeau:wght@1..1000&family=Zalando+Sans:wght@200..900&family=Fragment+Mono&display=swap';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const g = (name, cls = '') => `<svg class="h-glyph${cls ? ' ' + cls : ''}" aria-hidden="true"><use href="#g-${name}"></use></svg>`;
-// {c:x} circled · {u:x} underlined · {k:x} key red · {em:x} italic voice (Instrument Serif) · {code:x} code
+// {c:x} circled · {u:x} underlined · {k:x} key red · {em:x} the end of a headline · {code:x} code
 const rich = (s) => esc(s)
   .replace(/\{c:([^}]+)\}/g, '<span class="mark" data-mark="circle">$1</span>')
   .replace(/\{u:([^}]+)\}/g, '<span class="mark mark--u" data-mark="underline">$1</span>')
@@ -109,7 +109,6 @@ function nav(t, L, page) {
   <div class="nav__tools">
     <a class="nav__lang" href="${otherHref(t, L)}" hreflang="${t.other}" lang="${t.other}" data-cut aria-label="${t.otherName}">${t.otherLabel}</a>
     <button class="icon-btn" type="button" data-theme-toggle data-to-dark="${t.theme.toDark}" data-to-light="${t.theme.toLight}" aria-label="${t.theme.toDark}">${g('moon')}</button>
-    <a class="h-btn h-btn--primary h-btn--sm nav__talk" href="#contact">${t.nav.talk}</a>
     <button class="icon-btn nav__menu" type="button" data-menu-open aria-haspopup="dialog" aria-controls="menu" aria-label="${t.nav.menu}">${g('menu')}</button>
   </div>
 </header>
@@ -297,7 +296,6 @@ ${nav(t, L, 'home')}
   <!-- Hero: one sentence, one word circled -->
   <section class="hero" data-ambient="light">
     <div class="h-wrap hero__inner" data-reveal-group>
-      <p class="hero__kicker h-eyebrow" data-reveal>${h.hero.kicker}</p>
       <h1 class="hero__title">
         <span class="hero__l1" data-reveal>${esc(h.hero.l1)}</span>
         <span class="hero__l2" data-reveal>${rich(h.hero.l2)}</span>
@@ -602,7 +600,7 @@ ${scripts(L)}`;
 
 // ------------------------------------------------------------------------ write
 // Cache version: bump when the demo pages or the stylesheets/scripts change, so no browser keeps a stale copy.
-const V = '10';
+const V = '11';
 // French pages open the French editions of the demos that have one (fr.html next to index.html).
 const frDemos = (html) => html.replace(/(demos\/(?:naftal-b2b|marine-bot)\/)"/g, '$1fr.html"');
 const bust = (html) => html

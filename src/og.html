@@ -8,7 +8,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <title>Link preview</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Instrument+Serif:ital@0;1&family=Fragment+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ysabeau:wght@1..1000&family=Zalando+Sans:wght@200..900&family=Fragment+Mono&display=swap">
 <link rel="stylesheet" href="../assets/halation/halation.css">
 <link rel="stylesheet" href="../assets/halation/selmani.css">
 <link rel="stylesheet" href="../assets/site.css">
@@ -23,10 +23,8 @@
   }
   .og { position: absolute; inset: 0; display: grid; grid-template-columns: 640px 1fr; }
   .og__copy { display: flex; flex-direction: column; padding: 70px 0 58px 72px; }
-  .og .hero__kicker { align-self: flex-start; margin: 0 0 30px; padding: 9px 18px; gap: 11px; font-size: 19px; }
-  .og .hero__kicker::before { inline-size: 9px; block-size: 9px; }
-  .og__title { margin: 0; font-size: 58px; font-weight: 700; line-height: 1.06; letter-spacing: -0.032em; word-spacing: 0.06em; color: var(--fg-strong); }
-  .og__title .mark { position: relative; margin-inline: 0.1em 0.03em; font-family: var(--font-accent); font-style: italic; font-weight: 400; font-size: 1.12em; letter-spacing: -0.005em; }
+  .og__title { margin: 0; font-family: var(--font-display); font-size: calc(54px * var(--head-size)); font-weight: var(--head-weight); line-height: 1.12; letter-spacing: var(--head-track); color: var(--fg-strong); }
+  .og__title .mark { position: relative; margin-inline: 0.26em 0.18em; }
   .og__who { display: flex; flex-direction: column; gap: 10px; margin-block-start: auto; }
   .og .brand { font-size: 32px; letter-spacing: -0.025em; }
   .og__url { font-size: 20px; font-weight: 500; color: var(--fg-mute); }
@@ -43,7 +41,6 @@
 <body>
 <div class="og">
   <div class="og__copy">
-    <p class="hero__kicker" data-t="kicker">Full-stack &amp; AI engineer · Blida, Algeria</p>
     <h1 class="og__title" data-t="title">Let’s build software<br>that <span class="mark">holds</span><br>when it counts.</h1>
     <div class="og__who">
       <span class="brand"><span class="brand__first">Mohamed Amar</span><span class="brand__last">Selmani</span></span>
@@ -66,7 +63,6 @@
   // French: src/og.html?fr
   if (/[?&]fr\b/.test(location.search)) {
     document.documentElement.lang = 'fr';
-    document.querySelector('[data-t="kicker"]').textContent = 'Ingénieur full-stack et IA · Blida, Algérie';
     document.querySelector('[data-t="title"]').innerHTML = 'Construisons un<br>logiciel qui <span class="mark">tient</span><br>quand ça compte.';
   }
   // the red pencil loop around the key word, drawn the way assets/site.js draws it

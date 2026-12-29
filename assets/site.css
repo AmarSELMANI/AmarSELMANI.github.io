@@ -175,7 +175,7 @@ body, .h-num, .h-eyebrow, .h-caption, .h-chip, .h-btn { font-variant-numeric: li
 .menu__foot { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); margin-block-start: var(--space-6); padding-block-start: var(--space-5); border-block-start: 1px solid var(--line); }
 
 /* ------------------------------------------------------------------ hero: one sentence, one word circled */
-.hero { position: relative; overflow: clip; padding-block: clamp(4rem, 2rem + 8vh, 8rem) clamp(2.5rem, 1rem + 4vw, 4.5rem); text-align: center; }
+.hero { position: relative; overflow-x: clip; padding-block: clamp(4rem, 2rem + 8vh, 8rem) clamp(2.5rem, 1rem + 4vw, 4.5rem); text-align: center; }
 .hero__inner { display: grid; justify-items: center; }
 .hero__kicker {
   display: inline-flex;
@@ -466,7 +466,7 @@ body, .h-num, .h-eyebrow, .h-caption, .h-chip, .h-btn { font-variant-numeric: li
 @keyframes art-ai-cite { 0%, 70% { transform: scale(0); } 75% { transform: scale(1.15); } 78%, 90% { transform: scale(1); opacity: 1; } 97%, 100% { transform: scale(1); opacity: 0; } }
 
 /* ------------------------------------------------------------------ about */
-.about { position: relative; isolation: isolate; overflow: clip; padding-block: var(--sec); }
+.about { position: relative; isolation: isolate; overflow-x: clip; padding-block: var(--sec); }
 .about__grid { display: grid; gap: var(--space-8); align-items: center; }
 .about__printwrap { justify-self: center; inline-size: min(100%, 24rem); }
 .about__print { position: relative; margin: 0; padding: 0.75rem; background: var(--surface); box-shadow: var(--raise-3); rotate: -2deg; }
@@ -480,7 +480,7 @@ body, .h-num, .h-eyebrow, .h-caption, .h-chip, .h-btn { font-variant-numeric: li
 @media (min-width: 60rem) { .about__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-10); } }
 
 /* ------------------------------------------------------------------ contact */
-.contact { position: relative; isolation: isolate; padding-block: var(--sec); border-block-start: 1px solid var(--line); }
+.contact { position: relative; isolation: isolate; padding-block: var(--sec); }
 .contact__grid { display: grid; gap: var(--space-8); align-items: start; }
 .direct { display: grid; gap: var(--space-3); margin: var(--space-7) 0 0; padding: 0; list-style: none; }
 .direct a { display: inline-flex; align-items: center; gap: 0.75rem; font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem); font-weight: 600; letter-spacing: -0.01em; text-decoration: none; color: var(--fg-strong); }
@@ -493,6 +493,22 @@ body, .h-num, .h-eyebrow, .h-caption, .h-chip, .h-btn { font-variant-numeric: li
 .inquiry__send { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); }
 .inquiry__send .h-link { border: 0; background: none; padding-inline: 0; font-size: 0.9375rem; cursor: pointer; }
 @media (min-width: 60rem) { .contact__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-9); } }
+
+/* the glow gets room above and below its section and fades out by itself there, so no section ends in a straight
+   line. No mask: one would be redrawn on every frame while the glow drifts. .h-drift keeps its place and size */
+.h-ambient { inset-block: -14%; }
+.h-drift { inset-block: -3.1%; }
+[data-tier="touch"] .h-drift { inset-block: 4.7%; }
+.h-ambient-host + * { position: relative; }
+/* on a computer the right-hand glow stays clear of the scrollbar, which would cut it */
+@media (min-width: 60rem) and (pointer: fine) {
+  .h-drift { background: radial-gradient(38% 34% at 30% 32%, var(--glow), transparent 70%), radial-gradient(28% 30% at 66% 68%, var(--glow-fill), transparent 70%); }
+}
+/* on a computer, About and Contact each fill the screen, from behind the menu to the bottom edge */
+@media (min-width: 60rem) {
+  :is(.about, .contact) { --pad: clamp(2rem, 7svh, var(--sec)); min-block-size: 100svh; align-content: center; padding-block: calc(var(--nav-h, 4.25rem) + var(--pad)) var(--pad); }
+  :is(.about, .contact)[id] { scroll-margin-top: 0; }
+}
 
 /* ------------------------------------------------------------------ footer band (always the darkroom) */
 .foot { position: relative; padding-block: var(--space-9) var(--space-6); border-block-start: 3px solid var(--key); background: var(--bg); color: var(--fg); }
@@ -511,7 +527,7 @@ body, .h-num, .h-eyebrow, .h-caption, .h-chip, .h-btn { font-variant-numeric: li
 @media (min-width: 56rem) { .foot__grid { grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, 1fr)); } }
 
 /* ------------------------------------------------------------------ services page · split hero */
-.svhero { position: relative; overflow: clip; padding-block: clamp(3rem, 2rem + 5vh, 6rem) var(--sec); }
+.svhero { position: relative; overflow-x: clip; padding-block: clamp(3rem, 2rem + 5vh, 6rem) var(--sec); }
 .svhero__grid { display: grid; gap: var(--space-8); align-items: center; }
 .svhero .lead { max-inline-size: 46ch; }
 .fan { position: relative; block-size: clamp(22rem, 16rem + 18vw, 34rem); }

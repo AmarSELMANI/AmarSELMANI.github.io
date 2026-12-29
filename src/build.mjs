@@ -609,7 +609,7 @@ ${scripts(L)}`;
 
 // ------------------------------------------------------------------------ write
 // Cache version: bump when the demo pages or the stylesheets/scripts change, so no browser keeps a stale copy.
-const V = '14';
+const V = '15';
 // Pages open the edition of a demo in their own language where there is one (fr.html, it.html next to
 // index.html); the Marine Bot demo has no Italian edition, so Italian pages open the English one.
 const DEMOS = { en: [], fr: ['naftal-b2b', 'marine-bot'], it: ['naftal-b2b'] };

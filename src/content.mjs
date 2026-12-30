@@ -35,7 +35,7 @@ const AKSAT = 'https://aksat.netlify.app/';
 export const projects = [
   { id: 'aksat', slug: 'aksat', page: 'work/aksat/', url: 'aksat.netlify.app',
     live: { en: AKSAT, fr: AKSAT, it: AKSAT },
-    mock: { kind: 'browser', src: 'img/aksat.webp', w: 1600, h: 1000, pos: '0 0', phone: { src: 'img/aksat-phone.webp', w: 780, h: 1688 } } },
+    mock: { kind: 'browser', src: 'img/aksat-home.webp', w: 1600, h: 1000, pos: '0 0', phone: { src: 'img/aksat-home-phone.webp', w: 780, h: 1688 } } },
   { id: 'hypertech', slug: 'hypertech', page: 'work/hypertech/', url: 'HyperTech · store',
     live: { en: 'https://hypertech-dz.netlify.app/en', fr: 'https://hypertech-dz.netlify.app/', it: 'https://hypertech-dz.netlify.app/en' },
     mock: { kind: 'browser', src: 'img/hypertech-home.webp', fr: 'img/hypertech-home-fr.webp', w: 1600, h: 1000, pos: '0 0', phone: { src: 'img/hypertech-home-phone.webp', fr: 'img/hypertech-home-phone-fr.webp', w: 780, h: 1410 } } },
@@ -53,8 +53,8 @@ export const projects = [
 // Extra captures shown on each description page, after the main print.
 export const shots = {
   aksat: [
-    { src: 'img/aksat-dashboard.webp', w: 1600, h: 1000, url: 'Aksat · admin' },
-    { src: 'img/aksat-contract.webp', w: 1600, h: 1000, url: 'Aksat · admin' },
+    { src: 'img/aksat-collections.webp', w: 1600, h: 1000, url: 'Aksat · admin' },
+    { src: 'img/aksat-schedule.webp', w: 1600, h: 1000, url: 'Aksat · admin' },
   ],
   hypertech: [
     { src: 'img/hypertech-pc-complete.webp', fr: 'img/hypertech-pc-complete-fr.webp', w: 1600, h: 1000, url: 'HyperTech · PC builder' },

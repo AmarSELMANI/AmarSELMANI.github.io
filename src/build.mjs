@@ -45,8 +45,8 @@ const projectHref = (L, pr) => (pr.page.startsWith('work/') ? L.home + pr.page :
 const byId = Object.fromEntries(projects.map((pr) => [pr.id, pr]));
 
 // ------------------------------------------------------------------------ device mockups (real captures)
-function mock(m, p, { alt = '', eager = false } = {}) {
-  const img = (s, a = '') => `<img src="${p}${s.src}" alt="${esc(a)}" width="${s.w}" height="${s.h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${s.pos ? ` style="object-position:${s.pos}"` : ''}>`;
+function mock(m, p, { alt = '', eager = false, lang } = {}) {
+  const img = (s, a = '') => `<img src="${p}${s[lang] || s.src}" alt="${esc(a)}" width="${s.w}" height="${s.h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${s.pos ? ` style="object-position:${s.pos}"` : ''}>`;
   // each phone frame takes the shape of its own screenshot, so a phone layout is never cropped
   const phone = (s, cls = '') => `<div class="mock mock--phone${cls}" style="--ar:${s.w} / ${s.h}"><div class="mock__screen">${img(s)}</div></div>`;
   if (m.kind === 'phones') {
@@ -54,7 +54,7 @@ function mock(m, p, { alt = '', eager = false } = {}) {
   }
   return `<div class="mock mock--browser" role="img" aria-label="${esc(alt)}">
           <div class="mock__bar" aria-hidden="true"><i></i><i></i><i></i><span class="mock__url">${esc(m.url || '')}</span></div>
-          <div class="mock__screen">${img({ src: m.src, w: m.w, h: m.h, pos: m.pos })}</div>
+          <div class="mock__screen">${img(m)}</div>
           ${m.phone ? phone(m.phone, ' mock--over') : ''}${m.phones ? `<div class="mock__phones">${m.phones.map((ph) => phone(ph)).join('')}</div>` : ''}
         </div>`;
 }
@@ -283,7 +283,7 @@ function home(t) {
     const c = h.projects[pr.id];
     return `
         <a class="print" href="${projectHref(L, pr)}" data-cut data-i="${i}" aria-label="${esc(c.title)}">
-          <span class="print__mat">${mock({ ...pr.mock, url: pr.url }, p, { alt: c.alt, eager: i === 0 })}</span>
+          <span class="print__mat">${mock({ ...pr.mock, url: pr.url }, p, { lang: t.lang, alt: c.alt, eager: i === 0 })}</span>
         </a>`;
   }).join('');
   const captions = projects.map((pr, i) => {
@@ -390,10 +390,10 @@ ${scripts(L)}`;
 function services(t) {
   const s = t.services, L = loc(t, 'services.html'), p = L.root;
   const panelMock = {
-    websites: mock({ ...byId.hypertech.mock, url: byId.hypertech.url }, p),
-    webapps: mock({ ...byId.naftal.mock, url: byId.naftal.url }, p),
-    mobile: mock(byId.b2b.mock, p),
-    ai: mock({ ...byId.marine.mock, url: byId.marine.url }, p),
+    websites: mock({ ...byId.hypertech.mock, url: byId.hypertech.url }, p, { lang: t.lang }),
+    webapps: mock({ ...byId.naftal.mock, url: byId.naftal.url }, p, { lang: t.lang }),
+    mobile: mock(byId.b2b.mock, p, { lang: t.lang }),
+    ai: mock({ ...byId.marine.mock, url: byId.marine.url }, p, { lang: t.lang }),
   };
   const price = (id) => site.prices[id] == null
     ? `<span class="price__v price__v--ask">${s.onRequest}</span>`
@@ -504,7 +504,7 @@ ${nav(t, L, 'work')}
 
   <!-- The print on the light table -->
   <section class="pj-print">
-    <div class="h-wrap"><div class="pj-print__mat" data-reveal="rise"><span class="print__mat">${mock({ ...pr.mock, url: pr.url }, p, { alt: h.alt, eager: true })}</span></div></div>
+    <div class="h-wrap"><div class="pj-print__mat" data-reveal="rise"><span class="print__mat">${mock({ ...pr.mock, url: pr.url }, p, { lang: t.lang, alt: h.alt, eager: true })}</span></div></div>
   </section>
 
   <!-- Numbers -->
@@ -537,7 +537,7 @@ ${extra.length ? `
   <!-- More screens -->
   <section class="pj-shots" aria-label="${w.shots}">
     <div class="h-wrap pj-shots__grid">
-      ${extra.map((s, i) => `<figure class="pj-shot" data-reveal="rise"><span class="print__mat">${mock({ kind: 'browser', src: s.src, w: s.w, h: s.h, pos: '0 0', url: s.url }, p, { alt: c.shotAlts[i] })}</span><figcaption class="h-caption">${c.shotAlts[i]}</figcaption></figure>`).join('\n      ')}
+      ${extra.map((s, i) => `<figure class="pj-shot" data-reveal="rise"><span class="print__mat">${mock({ kind: 'browser', pos: '0 0', ...s }, p, { lang: t.lang, alt: c.shotAlts[i] })}</span><figcaption class="h-caption">${c.shotAlts[i]}</figcaption></figure>`).join('\n      ')}
     </div>
   </section>` : ''}
 

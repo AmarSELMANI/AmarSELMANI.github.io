@@ -43,7 +43,7 @@ The contact form sends nothing itself: it opens WhatsApp or the visitor's e-mail
 | `assets/site.js` | Red pencil marks, light table, service drawings, counters, tabs, form, theme and motion toggles. |
 | `assets/halation/` | Copied from Halation 1.0.0 (`Documents\Motion design`), including `selmani.css` (the paper tint). Re-copy to update; don't edit here. |
 | `assets/vendor/` | GSAP 3.13 + ScrollTrigger. |
-| `img/` | Real captures of the demos (October 2026: `aksat*.webp`, `naftal-ai-v2*.webp` and `naftal-ai-assistant.webp`, and `marine-chart*.webp`, December 2026; the older captures stay for the archived design), the portrait (`portrait-halation.webp`), BN Signature stills in `bn/`, link previews `og.jpg` / `og-fr.jpg`. Desktop captures are 1600 × 1000, phone captures 780 × 1410 (390 wide at 2×), without the browser's scrollbar. |
+| `img/` | Real captures of the demos (October 2026: `aksat*.webp`, `naftal-ai-v2*.webp` and `naftal-ai-assistant.webp`, `marine-chart*.webp` and `hypertech-*.webp`, December 2026, HyperTech in English and in French (`-fr`); the older captures stay for the archived design), the portrait (`portrait-halation.webp`), BN Signature stills in `bn/`, link previews `og.jpg` / `og-fr.jpg`. Desktop captures are 1600 × 1000, phone captures 780 × 1410 (390 wide at 2×), without the browser's scrollbar. |
 | `demos/` | The live demos. `bn-signature/` is the presentation deck (speaker notes removed). |
 | `demos/cut.css` | The portfolio's page cut for the demos that keep their own styles (Naftal AI, Marine Bot): the cross-document opt-in, the same wipe as `assets/site.css`, and the safety net. |
 

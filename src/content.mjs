@@ -38,7 +38,7 @@ export const projects = [
     mock: { kind: 'browser', src: 'img/aksat.webp', w: 1600, h: 1000, pos: '0 0', phone: { src: 'img/aksat-phone.webp', w: 780, h: 1688 } } },
   { id: 'hypertech', slug: 'hypertech', page: 'work/hypertech/', url: 'HyperTech · store',
     live: { en: 'https://hypertech-dz.netlify.app/en', fr: 'https://hypertech-dz.netlify.app/', it: 'https://hypertech-dz.netlify.app/en' },
-    mock: { kind: 'browser', src: 'img/hypertech.webp', w: 1600, h: 1000, pos: '0 0', phone: { src: 'img/hypertech-phone.webp', w: 780, h: 1410 } } },
+    mock: { kind: 'browser', src: 'img/hypertech-home.webp', fr: 'img/hypertech-home-fr.webp', w: 1600, h: 1000, pos: '0 0', phone: { src: 'img/hypertech-home-phone.webp', fr: 'img/hypertech-home-phone-fr.webp', w: 780, h: 1410 } } },
   { id: 'naftal', slug: 'naftal-ai', page: 'work/naftal-ai/', demo: 'demos/naftal/', url: 'amarselmani.github.io/demos/naftal',
     mock: { kind: 'browser', src: 'img/naftal-ai-v2.webp', w: 1600, h: 1000, pos: '0 0', phone: { src: 'img/naftal-ai-phone-v2.webp', w: 780, h: 1410 } } },
   { id: 'b2b', slug: 'naftal-b2b', page: 'demos/naftal-b2b/', demo: 'demos/naftal-b2b/', url: 'amarselmani.github.io/demos/naftal-b2b',
@@ -57,9 +57,9 @@ export const shots = {
     { src: 'img/aksat-contract.webp', w: 1600, h: 1000, url: 'Aksat · admin' },
   ],
   hypertech: [
-    { src: 'img/hypertech-builder.webp', w: 1600, h: 1000, url: 'HyperTech · PC builder' },
-    { src: 'img/hypertech-rules.webp', w: 1600, h: 1000, url: 'HyperTech · PC builder' },
-    { src: 'img/hypertech-shop.webp', w: 1600, h: 1000, url: 'HyperTech · shop' },
+    { src: 'img/hypertech-pc-complete.webp', fr: 'img/hypertech-pc-complete-fr.webp', w: 1600, h: 1000, url: 'HyperTech · PC builder' },
+    { src: 'img/hypertech-pc-check.webp', fr: 'img/hypertech-pc-check-fr.webp', w: 1600, h: 1000, url: 'HyperTech · PC builder' },
+    { src: 'img/hypertech-catalog.webp', fr: 'img/hypertech-catalog-fr.webp', w: 1600, h: 1000, url: 'HyperTech · shop' },
   ],
   naftal: [{ src: 'img/naftal-ai-assistant.webp', w: 1600, h: 1000, url: 'amarselmani.github.io/demos/naftal/#/assistant' }],
   marine: [

@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Naftal B2B · Live demo · Mohamed Amar Selmani</title>
-<meta name="description" content="The Naftal B2B mobile app and agent console, running entirely in your browser with a port of the real API. Try credit limits, document review and live approvals. Nothing is sent anywhere.">
+<meta name="description" content="A mobile ordering app and an approval console for suppliers who sell to other businesses on credit. Try the credit limits, document review and live approvals in your browser. Nothing is sent anywhere.">
 <link rel="alternate" hreflang="en" href="https://amarselmani.github.io/demos/naftal-b2b/">
 <link rel="alternate" hreflang="fr" href="https://amarselmani.github.io/demos/naftal-b2b/fr.html">
 <link rel="alternate" hreflang="it" href="https://amarselmani.github.io/demos/naftal-b2b/it.html">
@@ -18,11 +18,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ysabeau:wght@1..1000&family=Zalando+Sans:wght@200..900&family=Fragment+Mono&display=swap">
-<link rel="stylesheet" href="../../assets/halation/halation.css?v=15">
-<link rel="stylesheet" href="../../assets/halation/selmani.css?v=15">
-<link rel="stylesheet" href="../../assets/site.css?v=15">
-<link rel="stylesheet" href="../demo.css?v=15">
-<link rel="stylesheet" href="b2b.css?v=15">
+<link rel="stylesheet" href="../../assets/halation/halation.css?v=17">
+<link rel="stylesheet" href="../../assets/halation/selmani.css?v=17">
+<link rel="stylesheet" href="../../assets/site.css?v=17">
+<link rel="stylesheet" href="../demo.css?v=17">
+<link rel="stylesheet" href="b2b.css?v=17">
 </head>
 <body data-page="demo" id="top">
 
@@ -36,7 +36,7 @@
     <a href="../../#contact" data-cut>Contact</a>
   </nav>
   <div class="nav__tools">
-    <span class="nav__langs"><a class="nav__lang" href="fr.html?v=15" hreflang="fr" lang="fr" data-cut aria-label="Français">FR</a><a class="nav__lang" href="it.html?v=15" hreflang="it" lang="it" data-cut aria-label="Italiano">IT</a></span>
+    <span class="nav__langs"><a class="nav__lang" href="fr.html?v=17" hreflang="fr" lang="fr" data-cut aria-label="Français">FR</a><a class="nav__lang" href="it.html?v=17" hreflang="it" lang="it" data-cut aria-label="Italiano">IT</a></span>
     <button class="icon-btn" type="button" data-theme-toggle data-to-dark="Turn on the safelight (dark mode)" data-to-light="Turn the lights on (light mode)" aria-label="Turn on the safelight (dark mode)"><svg class="h-glyph" aria-hidden="true"><use href="#g-moon"></use></svg></button>
     <button class="icon-btn nav__menu" type="button" data-menu-open aria-haspopup="dialog" aria-controls="menu" aria-label="Open menu"><svg class="h-glyph" aria-hidden="true"><use href="#g-menu"></use></svg></button>
   </div>
@@ -45,7 +45,7 @@
   <nav class="menu__links">
     <a href="../../#work">Work</a><a href="../../services.html">Services</a><a href="../../#about">About</a><a href="../../#contact">Contact</a>
   </nav>
-  <div class="menu__foot"><span class="menu__langs"><a class="btn-ink btn-ink--sm" href="fr.html?v=15" hreflang="fr" lang="fr">Français</a><a class="btn-ink btn-ink--sm" href="it.html?v=15" hreflang="it" lang="it">Italiano</a></span><button class="h-btn h-btn--quiet h-btn--sm" type="button" data-menu-close><svg class="h-glyph" aria-hidden="true"><use href="#g-close"></use></svg>Close</button></div>
+  <div class="menu__foot"><span class="menu__langs"><a class="btn-ink btn-ink--sm" href="fr.html?v=17" hreflang="fr" lang="fr">Français</a><a class="btn-ink btn-ink--sm" href="it.html?v=17" hreflang="it" lang="it">Italiano</a></span><button class="h-btn h-btn--quiet h-btn--sm" type="button" data-menu-close><svg class="h-glyph" aria-hidden="true"><use href="#g-close"></use></svg>Close</button></div>
 </dialog>
 
 <main id="main">
@@ -58,7 +58,7 @@
         <span class="hero__l1" data-reveal>Naftal B2B</span>
         <span class="hero__l2" data-reveal>credit limits that <span class="mark" data-mark="circle">hold</span> when orders race in.</span>
       </h1>
-      <p class="hero__sub" data-reveal>Try the real app and the real agent console. <span class="kw">The backend runs in your browser,</span> so nothing you type or upload leaves this page.</p>
+      <p class="hero__sub" data-reveal>For suppliers who sell to other businesses on credit. Customers order from their phones, and your team approves accounts and payments in a web console. Try both here. <span class="kw">The backend runs in your browser,</span> so nothing you type or upload leaves this page.</p>
       <div class="hero__cta" data-reveal>
         <a class="h-btn h-btn--primary h-btn--lg" href="console/" target="_blank" rel="noopener"><span data-magnetic-inner>Open the agent console</span><svg class="h-glyph" aria-hidden="true"><use href="#g-arrow-up-right"></use></svg></a>
         <a class="btn-ink" href="#app-stage">Try the app</a>
@@ -74,7 +74,7 @@
         <figure class="lt__print">
           <div class="mock mock--browser">
             <div class="mock__bar" aria-hidden="true"><i></i><i></i><i></i><span class="mock__url">naftal-b2b / console / orders</span></div>
-            <div class="mock__screen"><img src="../../img/b2b-console.webp" alt="The agent console: Atlas Transport's 156,000 DA cheque waiting to be confirmed" width="1600" height="1001" loading="lazy" decoding="async" style="object-position:0 0"></div>
+            <div class="mock__screen"><img src="../../img/b2b-console.webp" alt="The agent console: a customer's cheque waiting to be confirmed" width="1600" height="1001" loading="lazy" decoding="async" style="object-position:0 0"></div>
           </div>
         </figure>
         <p class="lt__edge"><b>15A</b>→ Agent console · Orders</p>
@@ -99,9 +99,9 @@
   <!-- Numbers -->
   <section class="counts counts--long" aria-label="The scenario in numbers">
     <div class="h-wrap counts__row" data-assemble>
-      <div class="count" data-part="from-bottom"><span class="count__n"><span data-count="1250000">1,250,000</span><span class="count__unit">DA</span></span><span class="count__l">Atlas Transport’s credit limit</span></div>
-      <div class="count" data-part="from-top"><span class="count__n"><span data-count="150000">150,000</span><span class="count__unit">DA</span></span><span class="count__l">Credit left before the order</span></div>
-      <div class="count" data-part="from-bottom"><span class="count__n"><span data-count="162000">162,000</span><span class="count__unit">DA</span></span><span class="count__l">The order that gets blocked</span></div>
+      <div class="count" data-part="from-bottom"><span class="count__n"><span data-count="1250000">1,250,000</span></span><span class="count__l">Atlas Transport’s credit limit</span></div>
+      <div class="count" data-part="from-top"><span class="count__n"><span data-count="150000">150,000</span></span><span class="count__l">Credit left before the order</span></div>
+      <div class="count" data-part="from-bottom"><span class="count__n"><span data-count="162000">162,000</span></span><span class="count__l">The order that gets blocked</span></div>
       <div class="count" data-part="from-top"><span class="count__n">0</span><span class="count__l">Requests that leave your browser</span></div>
     </div>
   </section>
@@ -119,7 +119,7 @@
             <span class="card__no" data-part="from-top"><span class="mark" data-mark="circle">1</span></span>
             <span class="card__tag" data-part="from-start"><span class="mark mark--u" data-mark="underline">In the app</span></span>
             <span class="card__pitch" data-part="from-bottom">Hit the credit limit</span>
-            <span class="card__body" data-part="from-bottom">Sign in as <code>demo</code> / <code>demo1234</code>. Open Tires → Light Tires → Continental → ULTRACONTACT and ask for 12. At 162,000 DA, “Buy on credit” stays disabled.</span>
+            <span class="card__body" data-part="from-bottom">Sign in as <code>demo</code> / <code>demo1234</code>. Open Tires → Light Tires → Continental → ULTRACONTACT and ask for 12. At 162,000, “Buy on credit” stays disabled.</span>
             <span class="card__foot" data-part="scale">Open the app<svg class="h-glyph" aria-hidden="true"><use href="#g-arrow-up"></use></svg></span>
           </a>
         </article>
@@ -128,7 +128,7 @@
             <span class="card__no" data-part="from-top"><span class="mark" data-mark="circle">2</span></span>
             <span class="card__tag" data-part="from-start"><span class="mark mark--u" data-mark="underline">In the console</span></span>
             <span class="card__pitch" data-part="from-bottom">Free the credit</span>
-            <span class="card__body" data-part="from-bottom">Sign in as <code>admin</code> / <code>demo1234</code>. Under Orders, confirm the 156,000 DA cheque Atlas declared. A declared payment doesn’t free up any credit until an agent confirms it.</span>
+            <span class="card__body" data-part="from-bottom">Sign in as <code>admin</code> / <code>demo1234</code>. Under Orders, confirm the cheque for 156,000 that Atlas declared. A declared payment doesn’t free up any credit until an agent confirms it.</span>
             <span class="card__foot" data-part="scale">Open the console<svg class="h-glyph" aria-hidden="true"><use href="#g-arrow-up-right"></use></svg></span>
           </a>
         </article>
@@ -137,7 +137,7 @@
             <span class="card__no" data-part="from-top"><span class="mark" data-mark="circle">3</span></span>
             <span class="card__tag" data-part="from-start"><span class="mark mark--u" data-mark="underline">In the app</span></span>
             <span class="card__pitch" data-part="from-bottom">Order again</span>
-            <span class="card__body" data-part="from-bottom">Reload the app. 306,000 DA is now available, and the same order goes through with a 30-day deadline counting down under My orders.</span>
+            <span class="card__body" data-part="from-bottom">Reload the app. The available credit is now 306,000, and the same order goes through with a 30-day deadline counting down under My orders.</span>
             <span class="card__foot" data-part="scale">Back to the app<svg class="h-glyph" aria-hidden="true"><use href="#g-arrow-up"></use></svg></span>
           </a>
         </article>
@@ -159,7 +159,7 @@
     <div class="h-wrap statement__inner" data-reveal-group>
       <span class="crop" aria-hidden="true" data-reveal></span>
       <p class="statement__line" data-reveal="rise">A declared payment frees no credit <span class="mark mark--u" data-mark="underline">until an agent confirms it.</span></p>
-      <p class="statement__body" data-reveal>The app and the console are the project’s own builds. Their requests go to a port of the API that runs in your browser, with the same routes, error codes and rules. That includes the transactional credit check, payments that are declared and then confirmed, and single-use refresh tokens.</p>
+      <p class="statement__body" data-reveal>Customers can’t order against money you haven’t received. The credit check runs again with every order, even when several arrive at once. You’re trying the project’s own app and console, with a copy of its API running in your browser under the same rules.</p>
       <p data-reveal><a class="btn-ink" href="console/" target="_blank" rel="noopener">Open the agent console</a></p>
     </div>
   </section>
@@ -171,8 +171,8 @@
         <div data-reveal><p class="label h-eyebrow">Accounts · password <code>demo1234</code></p></div>
         <h2 class="sheet-h" id="docs-title" data-reveal>Sign in as <em>anyone.</em></h2>
         <table class="accounts" data-reveal>
-          <tr><td><code>demo</code></td><td>SARL Atlas Transport: approved, ordering on credit</td></tr>
-          <tr><td><code>hodna</code></td><td>EURL Hodna Pneus: still pending, 3 of 5 documents sent</td></tr>
+          <tr><td><code>demo</code></td><td>Atlas Transport: approved, ordering on credit</td></tr>
+          <tr><td><code>hodna</code></td><td>Hodna Pneus: still pending, 3 of 5 documents sent</td></tr>
           <tr><td><code>admin</code></td><td>Naftal administrator: approvals, payments and the catalog</td></tr>
           <tr><td><code>agent</code></td><td>Naftal agent: approvals and payments; the catalog is read-only</td></tr>
         </table>
@@ -214,9 +214,9 @@
 
 <script src="../../assets/vendor/gsap.min.js"></script>
 <script src="../../assets/vendor/ScrollTrigger.min.js"></script>
-<script src="../../assets/halation/glyphs.js?v=15"></script>
-<script src="../../assets/halation/halation-motion.js?v=15"></script>
-<script src="../../assets/site.js?v=15"></script>
+<script src="../../assets/halation/glyphs.js?v=17"></script>
+<script src="../../assets/halation/halation-motion.js?v=17"></script>
+<script src="../../assets/site.js?v=17"></script>
 <i id="pf-ready" hidden></i>
 <script>
 (function () {

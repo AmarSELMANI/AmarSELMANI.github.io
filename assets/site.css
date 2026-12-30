@@ -539,19 +539,11 @@ body, .h-num, .h-eyebrow, .h-caption, .h-chip, .h-btn { font-variant-numeric: li
 .fan__2 { margin-inline-start: 30%; rotate: 9deg; block-size: 76%; }
 @media (min-width: 60rem) { .svhero__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
 
-/* price list toggle (international € / Algeria DA) */
-.cur-dzd { display: none; }
-html[data-cur="dzd"] .cur-eur { display: none; }
-html[data-cur="dzd"] .cur-dzd { display: contents; }
-.cur-eur { display: contents; }
+/* prices: one line above the tabs */
 .curbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5); margin-block-end: var(--space-5); }
 .curbar__label { margin: 0; }
-.curseg { display: inline-flex; padding: 3px; border: 1px solid var(--line-strong); border-radius: var(--r-control); }
-.curseg button { min-height: 2.5rem; padding-inline: 1.1rem; border: 0; border-radius: var(--r-control); background: transparent; color: var(--fg-strong); font-size: 0.875rem; font-weight: 600; transition: background-color var(--dur-quick) var(--ease-snap), color var(--dur-quick) var(--ease-snap); }
-.curseg button:hover { background: color-mix(in oklch, var(--fg-strong) 8%, transparent); }
-.curseg button[aria-pressed="true"] { background: var(--fg-strong); color: var(--bg); }
 .curbar__note { flex-basis: 100%; margin: 0; }
-@media (min-width: 64rem) { .curbar__note { flex-basis: auto; order: 3; max-inline-size: 48ch; text-align: end; } .curbar__label { order: 1; } .curseg { order: 2; margin-inline-end: auto; } }
+@media (min-width: 64rem) { .curbar__note { flex-basis: auto; text-align: end; } }
 
 /* tabs: a segmented bar, the selected one filled */
 .tabs-sec { padding-block: 0 var(--sec); }

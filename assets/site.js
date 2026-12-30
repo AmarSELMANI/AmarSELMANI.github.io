@@ -419,23 +419,6 @@
     });
   });
 
-  // ================================================================ price list toggle (services page)
-  var curBox = $('[data-currency]');
-  if (curBox) (function () {
-    var btns = $$('button[data-cur]', curBox);
-    function set(cur, save, animate) {
-      html.setAttribute('data-cur', cur);
-      btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-cur') === cur)); });
-      if (save) { try { localStorage.setItem('pf-cur', cur); } catch (e) { /* private mode */ } }
-      if (animate && gsap && !calm) {
-        var shown = $$('.panel:not([hidden]) .cur-' + cur + ' .price__v');
-        gsap.fromTo(shown, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power3.out', clearProps: 'all' });
-      }
-    }
-    set(html.getAttribute('data-cur') === 'dzd' ? 'dzd' : 'eur', false, false);
-    btns.forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-cur'), true, true); }); });
-  })();
-
   // ================================================================ tabs (services page)
   var tablist = $('[data-tabs]');
   if (tablist) (function () {

@@ -2,30 +2,24 @@
 // French typography: `typo` puts NB (no-break space) before ":" and NN (narrow no-break space) before "? ! ;".
 // Marks: {c:word} is circled in red pencil, {u:words} underlined, {k:words} set in the key red, {em:words} the italic voice.
 // Keep the home page short and in plain words: who, what, proof, price and contact in one scroll.
-// Starting prices, set 2026-10-15 from market research (French freelance medians, the Onyxlab Algeria
-// barometer, Maghreb rates): above Algerian freelancers, below French seniors. Prices are set in euros;
-// the dinar list is the same prices converted at `dzdPerEur` (1 € = 275 DA, the rate Mohamed uses),
-// rounded to the nearest 5,000 DA. null shows "On request" / "Sur demande".
+// Starting prices in euros, set 2026-12-30 from published freelance prices (Italy, France, UK, Upwork): near the
+// low end of what freelancers ask for a first version, above template work. null shows "On request" / "Sur demande".
 
 export const site = {
   url: 'https://amarselmani.github.io/',
   name: 'Mohamed Amar Selmani',
   email: 'selmanim183@gmail.com',
-  phone: '+213 552 60 26 42',
-  wa: '213552602642',
+  phone: '+39 344 764 8986',
+  wa: '393447648986',
   github: 'https://github.com/AmarSELMANI',
   year: 2026,
-  dzdPerEur: 275,
-  prices: { eur: { websites: 1200, webapps: 4500, mobile: 5000, ai: 900 } },
+  prices: { websites: 800, webapps: 3000, mobile: 3500, ai: 700 },
 };
-
-site.prices.dzd = Object.fromEntries(Object.entries(site.prices.eur)
-  .map(([k, v]) => [k, v == null ? null : Math.round((v * site.dzdPerEur) / 5000) * 5000]));
 
 const NB = '\u00a0', NN = '\u202f';
 // Applies the French spacing to every string of the French block, so its text is written with plain spaces.
 const typo = (v) => {
-  if (typeof v === 'string') return v.replace(/ ([:»%€])/g, `${NB}$1`).replace(/« /g, `«${NB}`).replace(/ ([?!;])/g, `${NN}$1`).replace(/(\d) (?=DA|mm)/g, `$1${NB}`);
+  if (typeof v === 'string') return v.replace(/ ([:»%€])/g, `${NB}$1`).replace(/« /g, `«${NB}`).replace(/ ([?!;])/g, `${NN}$1`).replace(/(\d) (?=mm)/g, `$1${NB}`);
   if (typeof v === 'function') return (...a) => typo(v(...a));
   if (Array.isArray(v)) return v.map(typo);
   return v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, typo(x)])) : v;
@@ -42,7 +36,7 @@ export const projects = [
   { id: 'aksat', slug: 'aksat', page: 'work/aksat/', url: 'aksat.netlify.app',
     live: { en: AKSAT, fr: AKSAT, it: AKSAT },
     mock: { kind: 'browser', src: 'img/aksat.webp', w: 1600, h: 1000, pos: '0 0', phone: { src: 'img/aksat-phone.webp', w: 780, h: 1688 } } },
-  { id: 'hypertech', slug: 'hypertech', page: 'work/hypertech/', url: 'hypertech-dz.netlify.app',
+  { id: 'hypertech', slug: 'hypertech', page: 'work/hypertech/', url: 'HyperTech · store',
     live: { en: 'https://hypertech-dz.netlify.app/en', fr: 'https://hypertech-dz.netlify.app/', it: 'https://hypertech-dz.netlify.app/en' },
     mock: { kind: 'browser', src: 'img/hypertech.webp', w: 1600, h: 1000, pos: '0 0', phone: { src: 'img/hypertech-phone.webp', w: 780, h: 1410 } } },
   { id: 'naftal', slug: 'naftal-ai', page: 'work/naftal-ai/', demo: 'demos/naftal/', url: 'amarselmani.github.io/demos/naftal',
@@ -63,9 +57,9 @@ export const shots = {
     { src: 'img/aksat-contract.webp', w: 1600, h: 1000, url: 'Aksat · admin' },
   ],
   hypertech: [
-    { src: 'img/hypertech-builder.webp', w: 1600, h: 1000, url: 'hypertech-dz.netlify.app/monter-mon-pc' },
-    { src: 'img/hypertech-rules.webp', w: 1600, h: 1000, url: 'hypertech-dz.netlify.app/monter-mon-pc' },
-    { src: 'img/hypertech-shop.webp', w: 1600, h: 1000, url: 'hypertech-dz.netlify.app/boutique' },
+    { src: 'img/hypertech-builder.webp', w: 1600, h: 1000, url: 'HyperTech · PC builder' },
+    { src: 'img/hypertech-rules.webp', w: 1600, h: 1000, url: 'HyperTech · PC builder' },
+    { src: 'img/hypertech-shop.webp', w: 1600, h: 1000, url: 'HyperTech · shop' },
   ],
   naftal: [{ src: 'img/naftal-ai-assistant.webp', w: 1600, h: 1000, url: 'amarselmani.github.io/demos/naftal/#/assistant' }],
   marine: [
@@ -87,9 +81,9 @@ export const T = {
     theme: { toDark: 'Turn on the safelight (dark mode)', toLight: 'Turn the lights on (light mode)' },
     home: {
       title: 'Mohamed Amar Selmani · Full-stack & AI engineer',
-      description: 'Full-stack and AI engineer in Blida, Algeria. I build web platforms, mobile apps and AI tools that hold up when it counts, each with a live demo.',
+      description: 'Full-stack and AI engineer in Messina, Italy. I build web platforms, mobile apps and AI tools that hold up when it counts, each with a live demo.',
       hero: {
-        kicker: 'Full-stack & AI engineer · Blida, Algeria',
+        kicker: 'Full-stack & AI engineer · Messina, Italy',
         l1: 'Let’s build software',
         l2: 'that {c:holds up} when it counts.',
         sub: 'I design and build websites, mobile apps and AI tools for businesses that can’t afford mistakes.',
@@ -107,11 +101,11 @@ export const T = {
       },
       projects: {
         aksat: { title: 'Aksat', kind: 'Store & back office · 2026', line: 'For shops that sell in monthly installments: an online store that shows every price per month, and a back office that tracks each contract until the last payment.', alt: 'The Aksat store on a computer and a phone: “Équipez la maison. Payez au mois.”' },
-        hypertech: { title: 'HyperTech', kind: 'E-commerce platform · 2026', line: 'An online store for PC parts in Algeria, with a PC builder that checks every part fits and an admin panel where the owner can edit everything.', alt: 'The HyperTech store on a computer and a phone, with the animated graphics card of its home page' },
-        naftal: { title: 'Naftal AI Platform', kind: 'AI web platform', line: 'An AI assistant that writes reports from company data. It runs on the company’s own servers, and each team sees only its own district.', alt: 'The Naftal AI dashboard for District Tébessa, on a computer and a phone' },
+        hypertech: { title: 'HyperTech', kind: 'E-commerce platform · 2026', line: 'For stores whose products have to work together: an online PC parts store with a builder that checks every part fits, and an admin panel where the owner can edit everything.', alt: 'The HyperTech store on a computer and a phone, with the animated graphics card of its home page' },
+        naftal: { title: 'Naftal AI Platform', kind: 'AI web platform', line: 'An AI assistant that writes reports from company data. It runs on the company’s own servers, and each team sees only its own district.', alt: 'The Naftal AI dashboard for one district, on a computer and a phone' },
         b2b: { title: 'Naftal B2B', kind: 'Mobile app · iOS & Android', line: 'Business customers order tires and lubricants on credit from their phones, and Naftal’s agents approve accounts and payments in a web console.', alt: 'The Naftal B2B app: the tire catalog and the orders screen with the available credit' },
         marine: { title: 'Algerian Coast Marine Bot', kind: 'Telegram bot · AI', line: 'A daily sea-safety rating for the Algerian coast, based on real weather forecasts and sent on Telegram.', alt: 'The chart of the bay of Algiers with the day’s answer, on a computer and on a phone' },
-        bn: { title: 'BN Signature', kind: 'Concept & pitch deck · BN Hotel, Blida', line: 'A way for hotel guests to book evenings and celebrations online, with the animated presentation that pitches the idea.', alt: 'The BN Signature presentation opening on the BN Hotel tower at golden hour' },
+        bn: { title: 'BN Signature', kind: 'Concept & pitch deck · Hotels', line: 'A way for hotel guests to book evenings and celebrations online, with the animated presentation that pitches the idea.', alt: 'The BN Signature presentation opening on the BN Hotel tower at golden hour' },
       },
       counts: [
         { n: 6, suffix: '', label: 'Live projects you can try' },
@@ -123,7 +117,7 @@ export const T = {
         title: 'Four ways {em:I can help.}',
         more: 'Details & prices',
         cards: [
-          { id: 'websites', tag: 'Websites & landing pages', pitch: 'A website designed around your brand and animated with care.', body: 'Designed for you, smooth on phones, in English, French or Arabic.' },
+          { id: 'websites', tag: 'Websites & landing pages', pitch: 'A website designed around your brand and animated with care.', body: 'Designed for you, smooth on phones, in the languages your customers speak.' },
           { id: 'webapps', tag: 'Web apps & dashboards', pitch: 'The software your team uses every day, built around your rules.', body: 'User accounts and roles, a database and an API, dashboards and reports.' },
           { id: 'mobile', tag: 'Mobile apps', pitch: 'One app for iPhone and Android, connected to your business.', body: 'Built with React Native and Expo, and tested on real phones.' },
           { id: 'ai', tag: 'AI assistants & bots', pitch: 'Answers from your own documents, and bots that handle the repetitive work.', body: 'Telegram bots, website assistants, and local models when your data has to stay in-house.' },
@@ -134,7 +128,7 @@ export const T = {
         title: 'Hey, I’m {c:Mohamed}.',
         role: 'Full-stack & AI engineer',
         body: [
-          'I’m a Master’s student in Artificial Intelligence at Saad Dahlab University, Blida 1. I build software for businesses where a mistake costs money, such as orders on credit, reports people act on, and bookings.',
+          'I’m a Master’s student in Data Science at the University of Messina, Italy. I build software for businesses where a mistake costs money, such as orders on credit, reports people act on, and bookings.',
           'I write automated tests for the rules that handle money, stock and access, and every project comes with an honest note about what it doesn’t do yet.',
         ],
         stack: ['React', 'React Native', 'TypeScript', 'Node.js', 'Python', 'PostgreSQL', 'AI & LLMs'],
@@ -153,14 +147,14 @@ export const T = {
       },
       tablist: 'Services',
       from: 'From', onRequest: 'On request', price: 'Starting price',
-      currency: { label: 'Prices for', eur: 'International · €', dzd: 'Algeria · DA', note: '1 € = 275 DA. You get a written quote for every project.' },
+      currency: { label: 'Starting prices in euros', note: 'The final price depends on what you need. You get a written quote before any work starts.' },
       includes: 'Included', seen: 'Examples',
       cta: 'Message me on WhatsApp', email: 'Or by email',
       waText: (s) => `Hi Mohamed, I’d like to talk about a project: ${s}.`,
       items: [
         { id: 'websites', tab: 'Websites', tag: 'Websites & landing pages', pitch: 'A website designed around your brand and animated with care.',
           body: 'For businesses, hotels, restaurants and brands that want to be remembered. I design each site from scratch and make sure it’s fast on a phone, even on mobile data.',
-          list: ['Custom design with light and dark modes', 'Animation that stays smooth on phones', 'English, French and Arabic', 'Contact or booking form', 'Basic SEO and visitor statistics'],
+          list: ['Custom design with light and dark modes', 'Animation that stays smooth on phones', 'Several languages, right-to-left included', 'Contact or booking form', 'Basic SEO and visitor statistics'],
           proof: [['HyperTech', 'hypertech'], ['BN Signature', 'bn'], ['this portfolio', null]] },
         { id: 'webapps', tab: 'Web apps', tag: 'Web apps & dashboards', pitch: 'The software your team uses every day, built around your rules.',
           body: 'Client portals, back offices and internal tools. Your business rules run on the server and are covered by tests, so the numbers on the dashboard match the numbers in the database.',
@@ -191,10 +185,10 @@ export const T = {
       title: 'Have a project? Let’s {c:talk}.',
       lead: 'Tell me what you need and I’ll reply on WhatsApp or by email. I’m also open to engineering jobs, internships and collaborations.',
       form: {
-        name: 'Your name', namePh: 'Example: Nadia K.',
+        name: 'Your name', namePh: 'Example: Anna R.',
         need: 'What do you need?',
         needs: ['A website', 'A web app', 'A mobile app', 'An AI assistant or bot', 'A job or internship', 'Something else'],
-        message: 'Your message', messagePh: 'Example: a booking site for my restaurant, in French and Arabic.',
+        message: 'Your message', messagePh: 'Example: a booking site for my restaurant, in English and Italian.',
         error: 'Tell me a little about your project so I can send you a useful reply.',
         wa: 'Send on WhatsApp', mail: 'Send by email',
         note: 'This opens WhatsApp or your email app with your message ready to send. Nothing is stored on this site.',
@@ -214,8 +208,8 @@ export const T = {
         description: 'Aksat is for shops that sell in monthly installments. I designed and built the store, in French and Arabic, and the back office that tracks every contract, payment and late month.',
         kicker: 'Store & back office · 2026',
         l1: 'Aksat',
-        l2: 'Every month {c:counted}, down to the dinar.',
-        sub: 'Many Algerian shops sell appliances and phones in monthly installments and keep track of them on paper. Aksat gives them an online store that shows every price per month, and a back office that works out the schedules, records the payments and shows who is late.',
+        l2: 'Know who paid, and who’s {c:late}.',
+        sub: 'When you sell appliances or phones in monthly installments, every sale leaves you with months of payments to follow. Aksat gives your shop an online store that shows every price per month, and a back office that works out the schedules, records the payments and shows who is late.',
         facts: [
           { n: 28, suffix: '', label: 'Automated database tests covering money, roles and limits' },
           { n: 4, suffix: '', label: 'Staff roles, enforced by the database itself' },
@@ -223,9 +217,9 @@ export const T = {
         ],
         does: [
           { tag: 'Online store', pitch: 'The monthly price comes first.', body: 'Customers browse a catalog priced by the month, set the term and down payment in a simulator, and send a request in a few taps. The server checks the prices again.' },
-          { tag: 'Tracking', pitch: 'A code and a phone number, no account needed.', body: 'Customers can see where their request stands, then which months are paid, when the next one is due and how much is left.' },
+          { tag: 'Tracking', pitch: 'Customers check their own balance, no account needed.', body: 'With a code and their phone number, they can see where their request stands, which months are paid, when the next one is due and how much is left.' },
           { tag: 'Contracts', pitch: 'Schedules that always add up.', body: 'Rounding goes into the last month, and each payment goes to the oldest open month first. A returned check is reversed with its reason, and nothing is ever erased.' },
-          { tag: 'Back office', pitch: 'See what came in, what’s due and who’s late.', body: 'Live requests, printable receipts, a daily cash report, WhatsApp reminders, a dashboard for any period, and a log of who did what.' },
+          { tag: 'Back office', pitch: 'Start the day knowing what’s due.', body: 'Live requests, printable receipts, a daily cash report, WhatsApp reminders, a dashboard for any period, and a log of who did what.' },
         ],
         tryTitle: 'try',
         try: [
@@ -241,28 +235,28 @@ export const T = {
       },
       hypertech: {
         title: 'HyperTech · Online store and PC builder · Mohamed Amar Selmani',
-        description: 'HyperTech is an online store for PC parts in Algeria. I designed the brand and built the whole store, including a PC builder that checks every part fits and an admin panel.',
+        description: 'HyperTech is an online store for PC parts and electronics. I designed the brand and built the whole store, including a PC builder that checks every part fits and an admin panel.',
         kicker: 'E-commerce platform · 2026',
         l1: 'HyperTech',
         l2: 'Know it {c:fits} before you order.',
-        sub: 'HyperTech sells PC parts and electronics in Algeria. I designed its brand and built the whole store: a catalog in French, Arabic and English, a PC builder that checks every part fits, cash on delivery with a price for each wilaya, and an admin panel to edit everything.',
+        sub: 'A PC part that doesn’t fit usually comes back as a return. HyperTech checks every part while the customer is still choosing. I designed the brand and built the whole store: a catalog in three languages, a PC builder, delivery priced by region, and an admin panel to edit everything.',
         facts: [
           { n: 3, suffix: '', label: 'Languages: French, Arabic (right to left) and English' },
           { n: 7, suffix: '', label: 'Compatibility rules checked as you build: socket, memory, sizes, power' },
           { n: 13, suffix: '', label: 'Categories, each with its own animated drawing' },
         ],
         does: [
-          { tag: 'PC builder', pitch: 'Pick a case and start building.', body: 'The case turns to show its open side, and each part drops into place. If a part doesn’t fit, it’s grayed out with the reason, like a 360 mm radiator in a compact case or DDR4 on a DDR5 board.' },
+          { tag: 'PC builder', pitch: 'Parts that don’t fit are ruled out on the spot.', body: 'Customers pick a case and start building. The case turns to show its open side, and each part drops into place. If a part doesn’t fit, it’s grayed out with the reason, like a 360 mm radiator in a compact case or DDR4 on a DDR5 board.' },
           { tag: 'Online store', pitch: 'Real photos, filters and a cart that double-checks.', body: 'Every category can be filtered by brand and specification, and search is instant. Before an order is placed, the server checks the cart’s prices and stock again.' },
-          { tag: 'Animation', pitch: 'Drawings that move when you hover over them.', body: 'Each category has its own engraved drawing: fans spin up, keys light up, sound comes out of the headset. Every screen comes in piece by piece, and pages change behind a ribbon.' },
-          { tag: 'Admin panel', pitch: 'The owner can edit everything.', body: 'Products and their photos, the home page, the delivery price for each of the 58 wilayas, and every order from received to delivered, all in one panel.' },
+          { tag: 'Animation', pitch: 'Drawings made for this store only.', body: 'Each category has its own engraved drawing: fans spin up, keys light up, sound comes out of the headset. Every screen comes in piece by piece, and pages change behind a ribbon.' },
+          { tag: 'Admin panel', pitch: 'The owner runs the store without a developer.', body: 'Products and their photos, the home page, the delivery price for each region, and every order from received to delivered, all in one panel.' },
         ],
         tryTitle: 'try',
         try: [
           'Open the home page and move your pointer over the graphics card. Both fans spin up and its lights start running.',
           'Scroll down and watch each new screen come in while the one you leave sinks back.',
           'Press the sun icon and the other theme spreads out from the button.',
-          'Open the shop, filter a category, add a product and place an order. Delivery is priced by wilaya, and you pay on delivery.',
+          'Open the shop, filter a category, add a product and place an order. Delivery is priced by region, and you pay on delivery.',
           'Switch to Arabic and the whole store reads right to left.',
         ],
         role: ['I designed the brand and built the whole platform: the logo, the store, the PC builder, the animation and the admin panel. The store runs on example products until its database is connected.'],
@@ -272,18 +266,18 @@ export const T = {
       },
       naftal: {
         title: 'Naftal AI Platform · Mohamed Amar Selmani',
-        description: 'An internal AI platform for Naftal. A local AI writes reports from the company’s sales data and cites its sources, and each employee sees only their own district or center. Live demo with synthetic data.',
+        description: 'An internal AI platform for Naftal, a fuel distributor. A local AI writes reports from the company’s sales data and cites its sources, and each employee sees only their own district or center. Live demo with synthetic data.',
         kicker: 'AI web platform · Internship project · 2026',
         l1: 'Naftal AI Platform',
         l2: 'Every answer {c:cites} its source.',
-        sub: 'An internal platform for Naftal, Algeria’s fuel distributor. Employees sign in, and a local AI writes reports from the company’s sales data. It runs on Naftal’s own machine, and each employee sees only their own district or center.',
+        sub: 'For companies whose data has to stay in-house. Employees sign in, and an AI running on the company’s own machine writes reports from its sales data. I built it for Naftal, a fuel distributor, where each employee sees only their own district or center.',
         facts: [
           { text: '100%', label: 'Local AI, so no data leaves the machine' },
           { n: 80, suffix: '', label: 'Automated tests, including a security suite' },
-          { n: 3, suffix: '', label: 'Demo accounts, from one center to the whole country' },
+          { n: 3, suffix: '', label: 'Demo accounts, from one center to the whole company' },
         ],
         does: [
-          { tag: 'AI assistant', pitch: 'Ask in French and get an answer with the figures.', body: 'The assistant runs the right queries, answers with the real numbers, and lists the data it read to get there.' },
+          { tag: 'AI assistant', pitch: 'Ask a question and get the figures.', body: 'The assistant runs the right queries, answers in French with the real numbers, and lists the data it read to get there.' },
           { tag: 'Data access', pitch: 'Employees see only what they’re allowed to see.', body: 'A district manager sees one district, and a center manager sees one center. A test suite checks this on every change, including attempts to trick the AI.' },
           { tag: 'Sign-in', pitch: 'A second code, and accounts approved by an admin.', body: 'Employees enter a one-time code after their password, and five wrong attempts lock them out. New accounts only work once an administrator sets what they can see.' },
           { tag: 'Reports', pitch: 'Dashboards, analytics and PDF exports.', body: 'Monthly deliveries, the service rate for each center, a knowledge base you can search by meaning, and reports to download.' },
@@ -293,7 +287,7 @@ export const T = {
           'Sign in as {code:com212} with any password, then enter the code {code:482913} shown on screen.',
           'Ask the assistant “Résume les livraisons de juin 2026 et explique la variation” (summarize the June 2026 deliveries and explain the change). On the right, you’ll see the data it read, and the centers outside your access that it didn’t.',
           'Sign out, then sign in as {code:cdd208g}. The figures shrink to a single center.',
-          'Sign in as {code:Admin} to see the whole country and the admin panel.',
+          'Sign in as {code:Admin} to see the whole company and the admin panel.',
         ],
         role: ['I built the platform as an internship project: the FastAPI backend, the permission model, the document search running on local models, and the React interface.', 'In the public demo, synthetic data running in your browser replaces the backend.'],
         stack: ['React', 'TypeScript', 'FastAPI', 'SQL Server, read-only', 'Ollama · Qwen 2.5', 'Qdrant', 'Python'],
@@ -332,19 +326,19 @@ export const T = {
       },
       bn: {
         title: 'BN Signature · Mohamed Amar Selmani',
-        description: 'BN Signature is a concept for BN Hotel in Blida. It turns the hotel’s evenings into experiences guests can book, and comes with the animated deck that pitches it.',
-        kicker: 'Concept & pitch deck · BN Hotel, Blida · 2026',
+        description: 'BN Signature is a concept for BN Hotel. It turns the hotel’s evenings into experiences guests can book, and comes with the animated deck that pitches it.',
+        kicker: 'Concept & pitch deck · BN Hotel · 2026',
         l1: 'BN Signature',
         l2: 'Hotel evenings guests can {c:book}.',
-        sub: 'A concept for BN Hotel in Blida that turns its rooms, restaurant and private tables into experiences guests can ask for. It comes with an animated deck, in French, that pitches the idea to the hotel.',
+        sub: 'A hotel already has the rooms, the restaurant and the quiet tables. BN Signature turns them into evenings guests can ask for online. It’s a concept for BN Hotel, with an animated deck, in French, that pitches the idea to the hotel.',
         facts: [
           { n: 15, suffix: '', label: 'Animated slides, in French' },
           { n: 3, suffix: '', label: 'Experiences: a night, a gourmet escape, a private table' },
           { n: 4, suffix: '', label: 'Steps from an idea to a request' },
         ],
         does: [
-          { tag: 'Idea', pitch: 'Each service becomes an experience.', body: '“Une nuit à retenir”, “L’Escapade gourmande” and “La Table privée” give the hotel’s evenings a name and bring them together.' },
-          { tag: 'Request', pitch: 'Plan a celebration in four steps.', body: 'Guests put together a request for a celebration, and nothing is confirmed without the hotel’s team.' },
+          { tag: 'Idea', pitch: 'Rooms, dinners and tables become evenings with a name.', body: '“Une nuit à retenir”, “L’Escapade gourmande” and “La Table privée” each bring several of the hotel’s services together in one offer.' },
+          { tag: 'Request', pitch: 'Guests plan a celebration in four steps.', body: 'They put together their request online, and nothing is confirmed without the hotel’s team.' },
           { tag: 'Deck', pitch: 'A pitch that plays like a film.', body: 'Fifteen slides that unfold one after another, made for a meeting with the hotel’s management.' },
           { tag: 'Launch plan', pitch: 'Validate, show, build, launch.', body: 'A launch in four stages, with the numbers that show whether it’s working.' },
         ],
@@ -362,13 +356,13 @@ export const T = {
     },
     missing: { title: 'Page not found · Mohamed Amar Selmani', kicker: 'Error 404', l1: 'This page', l2: 'isn’t {c:here}.', sub: 'It may have moved, or there’s a typo in the address.', home: 'Back to the home page' },
     footer: {
-      bio: 'Full-stack and AI engineer in Blida, Algeria. I build websites, mobile apps and AI tools that hold up when it counts.',
+      bio: 'Full-stack and AI engineer in Messina, Italy. I build websites, mobile apps and AI tools that hold up when it counts.',
       pages: 'Pages', demos: 'Projects', elsewhere: 'Elsewhere',
       demoNames: ['Aksat', 'HyperTech', 'Naftal AI Platform', 'Naftal B2B', 'Marine Bot', 'BN Signature'],
       made: 'Designed and built by me',
       top: 'Back to top',
     },
-    money: { eur: (n) => '€' + n.toLocaleString('en-US'), dzd: (n) => n.toLocaleString('en-US') + NB + 'DA' },
+    money: { eur: (n) => '€' + n.toLocaleString('en-US') },
   },
 
   // ======================================================================== Français
@@ -379,9 +373,9 @@ export const T = {
     theme: { toDark: 'Allumer la lumière inactinique (mode sombre)', toLight: 'Rallumer la lumière (mode clair)' },
     home: {
       title: 'Mohamed Amar Selmani · Ingénieur full-stack et IA',
-      description: 'Ingénieur full-stack et IA à Blida, en Algérie. Je développe des plateformes web, des applications mobiles et des outils d’IA qui tiennent la route quand ça compte, chacun avec une démo en ligne.',
+      description: 'Ingénieur full-stack et IA à Messine, en Italie. Je développe des plateformes web, des applications mobiles et des outils d’IA qui tiennent la route quand ça compte, chacun avec une démo en ligne.',
       hero: {
-        kicker: 'Ingénieur full-stack et IA · Blida, Algérie',
+        kicker: 'Ingénieur full-stack et IA · Messine, Italie',
         l1: 'Construisons un logiciel',
         l2: 'qui {c:tient la route} quand ça compte.',
         sub: 'Je conçois et développe des sites, des applications mobiles et des outils d’IA pour les entreprises qui n’ont pas droit à l’erreur.',
@@ -398,12 +392,12 @@ export const T = {
         selected: 'Choisi',
       },
       projects: {
-        aksat: { title: 'Aksat', kind: 'Boutique et gestion · 2026', line: 'Pour les magasins qui vendent par facilité : une boutique en ligne qui affiche chaque prix par mois, et un espace de gestion qui suit chaque contrat jusqu’au dernier versement.', alt: 'La boutique Aksat sur ordinateur et sur téléphone : « Équipez la maison. Payez au mois. »' },
-        hypertech: { title: 'HyperTech', kind: 'Plateforme e-commerce · 2026', line: 'Une boutique en ligne de composants PC en Algérie, avec un configurateur qui vérifie que chaque pièce est compatible et un espace d’administration où le propriétaire peut tout modifier.', alt: 'La boutique HyperTech sur ordinateur et sur téléphone, avec la carte graphique animée de son accueil' },
-        naftal: { title: 'Naftal AI Platform', kind: 'Plateforme web IA', line: 'Un assistant IA qui rédige des rapports à partir des données de l’entreprise. Il tourne sur les serveurs de l’entreprise, et chaque équipe ne voit que son propre district.', alt: 'Le tableau de bord Naftal AI du district de Tébessa, sur ordinateur et sur téléphone' },
+        aksat: { title: 'Aksat', kind: 'Boutique et gestion · 2026', line: 'Pour les magasins qui vendent en plusieurs mensualités : une boutique en ligne qui affiche chaque prix par mois, et un espace de gestion qui suit chaque contrat jusqu’au dernier versement.', alt: 'La boutique Aksat sur ordinateur et sur téléphone : « Équipez la maison. Payez au mois. »' },
+        hypertech: { title: 'HyperTech', kind: 'Plateforme e-commerce · 2026', line: 'Pour les boutiques dont les produits doivent aller ensemble : un site de composants PC avec un configurateur qui vérifie que chaque pièce est compatible, et un espace d’administration où le propriétaire peut tout modifier.', alt: 'La boutique HyperTech sur ordinateur et sur téléphone, avec la carte graphique animée de son accueil' },
+        naftal: { title: 'Naftal AI Platform', kind: 'Plateforme web IA', line: 'Un assistant IA qui rédige des rapports à partir des données de l’entreprise. Il tourne sur les serveurs de l’entreprise, et chaque équipe ne voit que son propre district.', alt: 'Le tableau de bord Naftal AI d’un district, sur ordinateur et sur téléphone' },
         b2b: { title: 'Naftal B2B', kind: 'Application mobile · iOS et Android', line: 'Les clients professionnels commandent des pneus et des lubrifiants à crédit depuis leur téléphone, et les agents de Naftal valident les comptes et les paiements dans une console web.', alt: 'L’application Naftal B2B : le catalogue de pneus et l’écran des commandes avec le crédit disponible' },
         marine: { title: 'Algerian Coast Marine Bot', kind: 'Bot Telegram · IA', line: 'Chaque jour, une note de sécurité en mer pour la côte algérienne, basée sur de vraies prévisions météo et envoyée sur Telegram.', alt: 'La carte de la baie d’Alger avec la réponse du jour, sur ordinateur et sur téléphone' },
-        bn: { title: 'BN Signature', kind: 'Concept et présentation · BN Hotel, Blida', line: 'Un moyen pour les clients de l’hôtel de réserver en ligne des soirées et des célébrations, avec la présentation animée qui défend l’idée.', alt: 'La présentation BN Signature s’ouvre sur la tour du BN Hotel au coucher du soleil' },
+        bn: { title: 'BN Signature', kind: 'Concept et présentation · Hôtellerie', line: 'Un moyen pour les clients de l’hôtel de réserver en ligne des soirées et des célébrations, avec la présentation animée qui défend l’idée.', alt: 'La présentation BN Signature s’ouvre sur la tour du BN Hotel au coucher du soleil' },
       },
       counts: [
         { n: 6, suffix: '', label: 'Projets en ligne à essayer' },
@@ -415,7 +409,7 @@ export const T = {
         title: 'Quatre façons de {em:vous aider.}',
         more: 'Détails et tarifs',
         cards: [
-          { id: 'websites', tag: 'Sites vitrines et landing pages', pitch: 'Un site conçu autour de votre marque et animé avec soin.', body: 'Pensé pour vous, fluide sur téléphone, en français, en anglais ou en arabe.' },
+          { id: 'websites', tag: 'Sites vitrines et landing pages', pitch: 'Un site conçu autour de votre marque et animé avec soin.', body: 'Pensé pour vous, fluide sur téléphone, dans les langues de vos clients.' },
           { id: 'webapps', tag: 'Applications web et tableaux de bord', pitch: 'Le logiciel que votre équipe utilise chaque jour, construit autour de vos règles.', body: 'Comptes utilisateurs et rôles, base de données et API, tableaux de bord et rapports.' },
           { id: 'mobile', tag: 'Applications mobiles', pitch: 'Une seule application pour iPhone et Android, reliée à votre activité.', body: 'Développée avec React Native et Expo, et testée sur de vrais téléphones.' },
           { id: 'ai', tag: 'Assistants IA et bots', pitch: 'Des réponses tirées de vos propres documents, et des bots qui se chargent du travail répétitif.', body: 'Bots Telegram, assistants pour votre site, et modèles locaux quand vos données doivent rester chez vous.' },
@@ -426,7 +420,7 @@ export const T = {
         title: 'Bonjour, moi c’est {c:Mohamed}.',
         role: 'Ingénieur full-stack et IA',
         body: [
-          'Je suis étudiant en master d’Intelligence artificielle à l’Université Saad Dahlab, Blida 1. Je développe des logiciels pour les entreprises où une erreur coûte de l’argent, comme les commandes à crédit, les rapports sur lesquels on s’appuie pour agir et les réservations.',
+          'Je suis étudiant en master de Data Science à l’Université de Messine, en Italie. Je développe des logiciels pour les entreprises où une erreur coûte de l’argent, comme les commandes à crédit, les rapports sur lesquels on s’appuie pour agir et les réservations.',
           'J’écris des tests automatisés pour les règles qui touchent à l’argent, au stock et aux accès, et chaque projet est accompagné d’une note honnête sur ce qu’il ne fait pas encore.',
         ],
         stack: ['React', 'React Native', 'TypeScript', 'Node.js', 'Python', 'PostgreSQL', 'IA et LLM'],
@@ -445,14 +439,14 @@ export const T = {
       },
       tablist: 'Services',
       from: 'À partir de', onRequest: 'Sur demande', price: 'Prix de départ',
-      currency: { label: 'Tarifs pour', eur: 'International · €', dzd: 'Algérie · DA', note: '1 € = 275 DA. Vous recevez un devis écrit pour chaque projet.' },
+      currency: { label: 'Prix de départ en euros', note: 'Le prix final dépend de vos besoins. Vous recevez un devis écrit avant le début du travail.' },
       includes: 'Inclus', seen: 'Exemples',
       cta: 'Écrivez-moi sur WhatsApp', email: 'Ou par e-mail',
       waText: (s) => `Bonjour Mohamed, j’aimerais parler d’un projet : ${s}.`,
       items: [
         { id: 'websites', tab: 'Sites', tag: 'Sites vitrines et landing pages', pitch: 'Un site conçu autour de votre marque et animé avec soin.',
           body: 'Pour les entreprises, les hôtels, les restaurants et les marques qui veulent marquer les esprits. Je conçois chaque site de zéro et je veille à ce qu’il soit rapide sur téléphone, même en données mobiles.',
-          list: ['Design sur mesure, avec modes clair et sombre', 'Des animations qui restent fluides sur téléphone', 'Français, anglais et arabe', 'Formulaire de contact ou de réservation', 'Référencement de base et statistiques de visite'],
+          list: ['Design sur mesure, avec modes clair et sombre', 'Des animations qui restent fluides sur téléphone', 'Plusieurs langues, y compris de droite à gauche', 'Formulaire de contact ou de réservation', 'Référencement de base et statistiques de visite'],
           proof: [['HyperTech', 'hypertech'], ['BN Signature', 'bn'], ['ce portfolio', null]] },
         { id: 'webapps', tab: 'Applications web', tag: 'Applications web et tableaux de bord', pitch: 'Le logiciel que votre équipe utilise chaque jour, construit autour de vos règles.',
           body: 'Portails clients, espaces de gestion et outils internes. Vos règles métier tournent sur le serveur et sont couvertes par des tests : les chiffres du tableau de bord correspondent donc à ceux de la base de données.',
@@ -483,10 +477,10 @@ export const T = {
       title: 'Un projet ? {c:Parlons}-en.',
       lead: 'Dites-moi ce dont vous avez besoin et je vous répondrai sur WhatsApp ou par e-mail. Je suis aussi ouvert aux postes d’ingénieur, aux stages et aux collaborations.',
       form: {
-        name: 'Votre nom', namePh: 'Exemple : Nadia K.',
+        name: 'Votre nom', namePh: 'Exemple : Camille R.',
         need: 'De quoi avez-vous besoin ?',
         needs: ['Un site', 'Une application web', 'Une application mobile', 'Un assistant IA ou un bot', 'Un poste ou un stage', 'Autre chose'],
-        message: 'Votre message', messagePh: 'Exemple : un site de réservation pour mon restaurant, en français et en arabe.',
+        message: 'Votre message', messagePh: 'Exemple : un site de réservation pour mon restaurant, en français et en anglais.',
         error: 'Parlez-moi un peu de votre projet pour que je puisse vous répondre utilement.',
         wa: 'Envoyer sur WhatsApp', mail: 'Envoyer par e-mail',
         note: 'Cela ouvre WhatsApp ou votre messagerie avec votre message prêt à envoyer. Rien n’est enregistré sur ce site.',
@@ -501,12 +495,12 @@ export const T = {
     },
     pages: {
       aksat: {
-        title: 'Aksat · Vente par facilité, boutique et gestion · Mohamed Amar Selmani',
-        description: 'Aksat s’adresse aux magasins qui vendent par facilité. J’ai conçu et développé la boutique, en français et en arabe, et l’espace de gestion qui suit chaque contrat, chaque paiement et chaque mois en retard.',
+        title: 'Aksat · Vente en mensualités, boutique et gestion · Mohamed Amar Selmani',
+        description: 'Aksat s’adresse aux magasins qui vendent en plusieurs mensualités. J’ai conçu et développé la boutique, en français et en arabe, et l’espace de gestion qui suit chaque contrat, chaque paiement et chaque mois en retard.',
         kicker: 'Boutique et gestion · 2026',
         l1: 'Aksat',
-        l2: 'Chaque mois {c:compté}, au dinar près.',
-        sub: 'Beaucoup de magasins algériens vendent de l’électroménager et des téléphones par facilité, et tiennent le suivi sur papier. Aksat leur donne une boutique en ligne qui affiche chaque prix par mois, et un espace de gestion qui calcule les échéanciers, enregistre les paiements et montre qui est en retard.',
+        l2: 'Sachez qui a payé, et qui est {c:en retard}.',
+        sub: 'Quand vous vendez de l’électroménager ou des téléphones en plusieurs mensualités, chaque vente vous laisse des mois de paiements à suivre. Aksat donne à votre magasin une boutique en ligne qui affiche chaque prix par mois, et un espace de gestion qui calcule les échéanciers, enregistre les paiements et montre qui est en retard.',
         facts: [
           { n: 28, suffix: '', label: 'Tests automatisés de la base de données : argent, rôles et limites' },
           { n: 4, suffix: '', label: 'Rôles pour l’équipe, imposés par la base de données elle-même' },
@@ -514,9 +508,9 @@ export const T = {
         ],
         does: [
           { tag: 'Boutique en ligne', pitch: 'Le prix par mois vient en premier.', body: 'Les clients parcourent un catalogue aux prix par mois, règlent la durée et l’apport dans un simulateur, et envoient une demande en quelques gestes. Le serveur vérifie les prix à nouveau.' },
-          { tag: 'Suivi', pitch: 'Un code et un numéro de téléphone, sans compte.', body: 'Les clients voient où en est leur demande, puis quels mois sont payés, quand tombe le prochain et combien il reste.' },
+          { tag: 'Suivi', pitch: 'Vos clients suivent leur solde eux-mêmes, sans créer de compte.', body: 'Avec un code et leur numéro de téléphone, ils voient où en est leur demande, quels mois sont payés, quand tombe le prochain et combien il reste.' },
           { tag: 'Contrats', pitch: 'Des échéanciers qui tombent toujours juste.', body: 'L’arrondi va sur le dernier mois, et chaque paiement va d’abord au plus ancien mois ouvert. Un chèque impayé est annulé avec son motif, et rien n’est jamais effacé.' },
-          { tag: 'Espace de gestion', pitch: 'Voyez ce qui est rentré, ce qui est dû et qui est en retard.', body: 'Demandes en direct, reçus à imprimer, rapport de caisse du jour, relances WhatsApp, tableau de bord pour n’importe quelle période et journal de qui a fait quoi.' },
+          { tag: 'Espace de gestion', pitch: 'Commencez la journée en sachant ce qui est dû.', body: 'Demandes en direct, reçus à imprimer, rapport de caisse du jour, relances WhatsApp, tableau de bord pour n’importe quelle période et journal de qui a fait quoi.' },
         ],
         tryTitle: 'try',
         try: [
@@ -532,28 +526,28 @@ export const T = {
       },
       hypertech: {
         title: 'HyperTech · Boutique et configurateur PC · Mohamed Amar Selmani',
-        description: 'HyperTech est une boutique en ligne de composants PC en Algérie. J’ai conçu la marque et développé toute la boutique, avec un configurateur PC qui vérifie que chaque pièce est compatible et un espace d’administration.',
+        description: 'HyperTech est une boutique en ligne de composants PC et d’électronique. J’ai conçu la marque et développé toute la boutique, avec un configurateur PC qui vérifie que chaque pièce est compatible et un espace d’administration.',
         kicker: 'Plateforme e-commerce · 2026',
         l1: 'HyperTech',
         l2: 'Compatibilité {c:vérifiée} avant la commande.',
-        sub: 'HyperTech vend des composants PC et de l’électronique en Algérie. J’ai conçu sa marque et développé toute la boutique : un catalogue en français, en arabe et en anglais, un configurateur PC qui vérifie que chaque pièce est compatible, le paiement à la livraison avec un tarif pour chaque wilaya, et un espace d’administration pour tout modifier.',
+        sub: 'Une pièce de PC incompatible finit souvent en retour. HyperTech vérifie chaque pièce pendant que le client choisit encore. J’ai conçu la marque et développé toute la boutique : un catalogue en trois langues, un configurateur PC, une livraison tarifée par région et un espace d’administration pour tout modifier.',
         facts: [
           { n: 3, suffix: '', label: 'Langues : français, arabe (de droite à gauche) et anglais' },
           { n: 7, suffix: '', label: 'Règles de compatibilité vérifiées pendant le montage : socket, mémoire, tailles, alimentation' },
           { n: 13, suffix: '', label: 'Catégories, chacune avec son dessin animé' },
         ],
         does: [
-          { tag: 'Configurateur PC', pitch: 'Choisissez un boîtier et commencez le montage.', body: 'Le boîtier tourne pour montrer son côté ouvert, et chaque pièce se met en place. Si une pièce n’est pas compatible, elle est grisée avec la raison, comme un radiateur de 360 mm dans un boîtier compact ou de la DDR4 sur une carte DDR5.' },
+          { tag: 'Configurateur PC', pitch: 'Les pièces incompatibles sont écartées aussitôt.', body: 'Le client choisit un boîtier et commence le montage. Le boîtier tourne pour montrer son côté ouvert, et chaque pièce se met en place. Si une pièce n’est pas compatible, elle est grisée avec la raison, comme un radiateur de 360 mm dans un boîtier compact ou de la DDR4 sur une carte DDR5.' },
           { tag: 'Boutique en ligne', pitch: 'De vraies photos, des filtres et un panier qui revérifie.', body: 'Chaque catégorie se filtre par marque et par caractéristique, et la recherche est instantanée. Avant chaque commande, le serveur vérifie à nouveau les prix et le stock du panier.' },
-          { tag: 'Animation', pitch: 'Des dessins qui bougent au survol.', body: 'Chaque catégorie a son propre dessin gravé : les ventilateurs tournent, les touches s’allument, le son sort du casque. Chaque écran arrive morceau par morceau, et les pages changent derrière un ruban.' },
-          { tag: 'Administration', pitch: 'Le propriétaire peut tout modifier.', body: 'Les produits et leurs photos, la page d’accueil, le prix de livraison de chacune des 58 wilayas et chaque commande, de la réception à la livraison, dans un seul espace.' },
+          { tag: 'Animation', pitch: 'Des dessins faits pour cette boutique, et pour elle seule.', body: 'Chaque catégorie a son propre dessin gravé : les ventilateurs tournent, les touches s’allument, le son sort du casque. Chaque écran arrive morceau par morceau, et les pages changent derrière un ruban.' },
+          { tag: 'Administration', pitch: 'Le propriétaire gère sa boutique sans développeur.', body: 'Les produits et leurs photos, la page d’accueil, le prix de livraison de chaque région et chaque commande, de la réception à la livraison, dans un seul espace.' },
         ],
         tryTitle: 'try',
         try: [
           'Ouvrez l’accueil et passez le pointeur sur la carte graphique. Les deux ventilateurs se mettent à tourner et ses lumières défilent.',
           'Faites défiler et regardez chaque nouvel écran arriver pendant que celui que vous quittez recule.',
           'Appuyez sur le soleil et l’autre thème se répand depuis le bouton.',
-          'Ouvrez la boutique, filtrez une catégorie, ajoutez un produit et passez commande. La livraison est tarifée par wilaya, et vous payez à la livraison.',
+          'Ouvrez la boutique, filtrez une catégorie, ajoutez un produit et passez commande. La livraison est tarifée par région, et vous payez à la livraison.',
           'Passez en arabe et toute la boutique se lit de droite à gauche.',
         ],
         role: ['J’ai conçu la marque et développé toute la plateforme : le logo, la boutique, le configurateur PC, les animations et l’espace d’administration. La boutique tourne avec des produits d’exemple tant que sa base de données n’est pas connectée.'],
@@ -563,18 +557,18 @@ export const T = {
       },
       naftal: {
         title: 'Naftal AI Platform · Mohamed Amar Selmani',
-        description: 'Une plateforme IA interne pour Naftal. Une IA locale rédige des rapports à partir des données de vente de l’entreprise et cite ses sources, et chaque employé ne voit que son propre district ou centre. Démo en ligne avec des données synthétiques.',
+        description: 'Une plateforme IA interne pour Naftal, un distributeur de carburants. Une IA locale rédige des rapports à partir des données de vente de l’entreprise et cite ses sources, et chaque employé ne voit que son propre district ou centre. Démo en ligne avec des données synthétiques.',
         kicker: 'Plateforme web IA · Projet de stage · 2026',
         l1: 'Naftal AI Platform',
         l2: 'Chaque réponse {c:cite} sa source.',
-        sub: 'Une plateforme interne pour Naftal, le distributeur algérien de carburants. Les employés se connectent, et une IA locale rédige des rapports à partir des données de vente de l’entreprise. Elle tourne sur la machine de Naftal, et chaque employé ne voit que son propre district ou centre.',
+        sub: 'Pour les entreprises dont les données doivent rester en interne. Les employés se connectent, et une IA qui tourne sur la machine de l’entreprise rédige des rapports à partir de ses données de vente. Je l’ai développée pour Naftal, un distributeur de carburants, où chaque employé ne voit que son propre district ou centre.',
         facts: [
           { text: '100 %', label: 'IA locale : aucune donnée ne quitte la machine' },
           { n: 80, suffix: '', label: 'Tests automatisés, dont une suite de sécurité' },
-          { n: 3, suffix: '', label: 'Comptes de démo, d’un seul centre au pays entier' },
+          { n: 3, suffix: '', label: 'Comptes de démo, d’un seul centre à toute l’entreprise' },
         ],
         does: [
-          { tag: 'Assistant IA', pitch: 'Posez une question en français, obtenez une réponse chiffrée.', body: 'L’assistant lance les bonnes requêtes, répond avec les vrais chiffres et liste les données qu’il a lues pour y arriver.' },
+          { tag: 'Assistant IA', pitch: 'Posez une question, obtenez les chiffres.', body: 'L’assistant lance les bonnes requêtes, répond en français avec les vrais chiffres et liste les données qu’il a lues pour y arriver.' },
           { tag: 'Accès aux données', pitch: 'Les employés ne voient que ce qu’ils ont le droit de voir.', body: 'Un responsable de district voit un district, et un chef de centre voit un centre. Une suite de tests le vérifie à chaque changement, y compris les tentatives de tromper l’IA.' },
           { tag: 'Connexion', pitch: 'Un second code, et des comptes validés par un administrateur.', body: 'Les employés saisissent un code à usage unique après leur mot de passe, et cinq essais erronés bloquent l’accès. Un nouveau compte ne fonctionne qu’une fois qu’un administrateur a défini ce qu’il peut voir.' },
           { tag: 'Rapports', pitch: 'Tableaux de bord, analyses et exports PDF.', body: 'Les livraisons mensuelles, le taux de service de chaque centre, une base de connaissances où l’on cherche par le sens, et des rapports à télécharger.' },
@@ -584,7 +578,7 @@ export const T = {
           'Connectez-vous avec {code:com212} et n’importe quel mot de passe, puis saisissez le code {code:482913} affiché à l’écran.',
           'Demandez à l’assistant « Résume les livraisons de juin 2026 et explique la variation ». À droite, vous verrez les données qu’il a lues, et les centres hors de votre accès qu’il n’a pas lus.',
           'Déconnectez-vous, puis connectez-vous avec {code:cdd208g}. Les chiffres se réduisent à un seul centre.',
-          'Connectez-vous avec {code:Admin} pour voir tout le pays et l’espace d’administration.',
+          'Connectez-vous avec {code:Admin} pour voir toute l’entreprise et l’espace d’administration.',
         ],
         role: ['J’ai développé la plateforme comme projet de stage : le back-end FastAPI, le modèle de permissions, la recherche documentaire sur des modèles locaux et l’interface React.', 'Dans la démo publique, des données synthétiques qui tournent dans votre navigateur remplacent le back-end.'],
         stack: ['React', 'TypeScript', 'FastAPI', 'SQL Server, en lecture seule', 'Ollama · Qwen 2.5', 'Qdrant', 'Python'],
@@ -623,19 +617,19 @@ export const T = {
       },
       bn: {
         title: 'BN Signature · Mohamed Amar Selmani',
-        description: 'BN Signature est un concept pour le BN Hotel à Blida. Il transforme les soirées de l’hôtel en expériences que les clients peuvent réserver, et il est accompagné de la présentation animée qui le défend.',
-        kicker: 'Concept et présentation · BN Hotel, Blida · 2026',
+        description: 'BN Signature est un concept pour le BN Hotel. Il transforme les soirées de l’hôtel en expériences que les clients peuvent réserver, et il est accompagné de la présentation animée qui le défend.',
+        kicker: 'Concept et présentation · BN Hotel · 2026',
         l1: 'BN Signature',
         l2: 'Des soirées d’hôtel que l’on peut {c:réserver}.',
-        sub: 'Un concept pour le BN Hotel à Blida, qui transforme ses chambres, son restaurant et ses tables privées en expériences que les clients peuvent demander. Il est accompagné d’une présentation animée, en français, qui défend l’idée auprès de l’hôtel.',
+        sub: 'Un hôtel a déjà les chambres, le restaurant et les tables tranquilles. BN Signature en fait des soirées que les clients peuvent demander en ligne. C’est un concept pour le BN Hotel, accompagné d’une présentation animée, en français, qui défend l’idée auprès de l’hôtel.',
         facts: [
           { n: 15, suffix: '', label: 'Diapositives animées, en français' },
           { n: 3, suffix: '', label: 'Expériences : une nuit, une escapade gourmande, une table privée' },
           { n: 4, suffix: '', label: 'Étapes, de l’idée à la demande' },
         ],
         does: [
-          { tag: 'Idée', pitch: 'Chaque service devient une expérience.', body: '« Une nuit à retenir », « L’Escapade gourmande » et « La Table privée » donnent un nom aux soirées de l’hôtel et les réunissent.' },
-          { tag: 'Demande', pitch: 'Préparez une célébration en quatre étapes.', body: 'Les clients composent une demande de célébration, et rien n’est confirmé sans l’équipe de l’hôtel.' },
+          { tag: 'Idée', pitch: 'Chambres, dîners et tables deviennent des soirées qui ont un nom.', body: '« Une nuit à retenir », « L’Escapade gourmande » et « La Table privée » réunissent chacune plusieurs services de l’hôtel en une seule offre.' },
+          { tag: 'Demande', pitch: 'Les clients préparent une célébration en quatre étapes.', body: 'Ils composent leur demande en ligne, et rien n’est confirmé sans l’équipe de l’hôtel.' },
           { tag: 'Présentation', pitch: 'Un pitch qui se regarde comme un film.', body: 'Quinze diapositives qui se déroulent l’une après l’autre, faites pour une réunion avec la direction de l’hôtel.' },
           { tag: 'Plan de lancement', pitch: 'Valider, montrer, construire, lancer.', body: 'Un lancement en quatre étapes, avec les chiffres qui montrent si ça marche.' },
         ],
@@ -652,7 +646,7 @@ export const T = {
       },
     },
     footer: {
-      bio: 'Ingénieur full-stack et IA à Blida, en Algérie. Je développe des sites, des applications mobiles et des outils d’IA qui tiennent la route quand ça compte.',
+      bio: 'Ingénieur full-stack et IA à Messine, en Italie. Je développe des sites, des applications mobiles et des outils d’IA qui tiennent la route quand ça compte.',
       pages: 'Pages', demos: 'Projets', elsewhere: 'Ailleurs',
       demoNames: ['Aksat', 'HyperTech', 'Naftal AI Platform', 'Naftal B2B', 'Marine Bot', 'BN Signature'],
       made: 'Conçu et développé par moi',
@@ -660,7 +654,6 @@ export const T = {
     },
     money: {
       eur: (n) => n.toLocaleString('fr-FR').replace(/\s/g, NN) + NB + '€',
-      dzd: (n) => n.toLocaleString('fr-FR').replace(/\s/g, NN) + NB + 'DA',
     },
   }),
 
@@ -672,9 +665,9 @@ export const T = {
     theme: { toDark: 'Accendi la luce di sicurezza (modalità scura)', toLight: 'Riaccendi le luci (modalità chiara)' },
     home: {
       title: 'Mohamed Amar Selmani · Ingegnere full-stack e IA',
-      description: 'Ingegnere full-stack e IA a Blida, in Algeria. Sviluppo piattaforme web, app mobili e strumenti di IA che reggono quando conta, ognuno con una demo online.',
+      description: 'Ingegnere full-stack e IA a Messina. Sviluppo piattaforme web, app mobili e strumenti di IA che reggono quando conta, ognuno con una demo online.',
       hero: {
-        kicker: 'Ingegnere full-stack e IA · Blida, Algeria',
+        kicker: 'Ingegnere full-stack e IA · Messina, Italia',
         l1: 'Costruiamo un software',
         l2: 'che {c:regge} quando conta.',
         sub: 'Progetto e sviluppo siti web, app mobili e strumenti di IA per aziende che non possono permettersi errori.',
@@ -692,11 +685,11 @@ export const T = {
       },
       projects: {
         aksat: { title: 'Aksat', kind: 'Negozio e gestionale · 2026', line: 'Per i negozi che vendono a rate mensili: un negozio online che mostra ogni prezzo al mese e un gestionale che segue ogni contratto fino all’ultimo pagamento.', alt: 'Il negozio Aksat su computer e telefono: “Équipez la maison. Payez au mois.”' },
-        hypertech: { title: 'HyperTech', kind: 'Piattaforma e-commerce · 2026', line: 'Un negozio online di componenti per PC in Algeria, con un configuratore che controlla che ogni pezzo sia compatibile e un pannello di amministrazione dove il titolare può modificare tutto.', alt: 'Il negozio HyperTech su computer e telefono, con la scheda grafica animata della pagina iniziale' },
-        naftal: { title: 'Naftal AI Platform', kind: 'Piattaforma web con IA', line: 'Un assistente IA che scrive report a partire dai dati aziendali. Gira sui server dell’azienda e ogni team vede solo il proprio distretto.', alt: 'La dashboard Naftal AI del distretto di Tébessa, su computer e telefono' },
+        hypertech: { title: 'HyperTech', kind: 'Piattaforma e-commerce · 2026', line: 'Per i negozi con prodotti che devono funzionare insieme: un negozio online di componenti per PC con un configuratore che controlla che ogni pezzo sia compatibile, e un pannello di amministrazione dove il titolare può modificare tutto.', alt: 'Il negozio HyperTech su computer e telefono, con la scheda grafica animata della pagina iniziale' },
+        naftal: { title: 'Naftal AI Platform', kind: 'Piattaforma web con IA', line: 'Un assistente IA che scrive report a partire dai dati aziendali. Gira sui server dell’azienda e ogni team vede solo il proprio distretto.', alt: 'La dashboard Naftal AI di un distretto, su computer e telefono' },
         b2b: { title: 'Naftal B2B', kind: 'App mobile · iOS e Android', line: 'I clienti aziendali ordinano pneumatici e lubrificanti a credito dal telefono, e gli agenti di Naftal approvano account e pagamenti in una console web.', alt: 'L’app Naftal B2B: il catalogo degli pneumatici e la schermata degli ordini con il credito disponibile' },
         marine: { title: 'Algerian Coast Marine Bot', kind: 'Bot Telegram · IA', line: 'Ogni giorno, una valutazione della sicurezza in mare per la costa algerina, basata su previsioni meteo reali e inviata su Telegram.', alt: 'La carta della baia di Algeri con la risposta del giorno, su computer e su telefono' },
-        bn: { title: 'BN Signature', kind: 'Concept e presentazione · BN Hotel, Blida', line: 'Un modo per gli ospiti dell’hotel di prenotare online serate e celebrazioni, con la presentazione animata che propone l’idea.', alt: 'La presentazione BN Signature si apre sulla torre del BN Hotel al tramonto' },
+        bn: { title: 'BN Signature', kind: 'Concept e presentazione · Hotel', line: 'Un modo per gli ospiti dell’hotel di prenotare online serate e celebrazioni, con la presentazione animata che propone l’idea.', alt: 'La presentazione BN Signature si apre sulla torre del BN Hotel al tramonto' },
       },
       counts: [
         { n: 6, suffix: '', label: 'Progetti online da provare' },
@@ -708,7 +701,7 @@ export const T = {
         title: 'Quattro modi in cui {em:posso aiutarti.}',
         more: 'Dettagli e prezzi',
         cards: [
-          { id: 'websites', tag: 'Siti web e landing page', pitch: 'Un sito progettato intorno al tuo marchio e animato con cura.', body: 'Pensato per te, fluido sul telefono, in inglese, francese o arabo.' },
+          { id: 'websites', tag: 'Siti web e landing page', pitch: 'Un sito progettato intorno al tuo marchio e animato con cura.', body: 'Pensato per te, fluido sul telefono, nelle lingue dei tuoi clienti.' },
           { id: 'webapps', tag: 'Applicazioni web e dashboard', pitch: 'Il software che il tuo team usa ogni giorno, costruito intorno alle tue regole.', body: 'Account utente e ruoli, un database e un’API, dashboard e report.' },
           { id: 'mobile', tag: 'App mobili', pitch: 'Una sola app per iPhone e Android, collegata alla tua attività.', body: 'Sviluppata con React Native ed Expo e testata su telefoni reali.' },
           { id: 'ai', tag: 'Assistenti IA e bot', pitch: 'Risposte dai tuoi documenti e bot che si occupano del lavoro ripetitivo.', body: 'Bot Telegram, assistenti per il tuo sito e modelli locali quando i dati devono restare in azienda.' },
@@ -719,7 +712,7 @@ export const T = {
         title: 'Ciao, sono {c:Mohamed}.',
         role: 'Ingegnere full-stack e IA',
         body: [
-          'Sono studente magistrale in Intelligenza artificiale all’Università Saad Dahlab, Blida 1. Sviluppo software per aziende in cui un errore costa denaro, come gli ordini a credito, i report su cui si basano le decisioni e le prenotazioni.',
+          'Sono studente magistrale in Data Science all’Università di Messina. Sviluppo software per aziende in cui un errore costa denaro, come gli ordini a credito, i report su cui si basano le decisioni e le prenotazioni.',
           'Scrivo test automatici per le regole che riguardano denaro, magazzino e accessi, e ogni progetto è accompagnato da una nota onesta su ciò che ancora non fa.',
         ],
         stack: ['React', 'React Native', 'TypeScript', 'Node.js', 'Python', 'PostgreSQL', 'IA e LLM'],
@@ -738,14 +731,14 @@ export const T = {
       },
       tablist: 'Servizi',
       from: 'Da', onRequest: 'Su richiesta', price: 'Prezzo di partenza',
-      currency: { label: 'Prezzi per', eur: 'Internazionale · €', dzd: 'Algeria · DA', note: `1${NB}€ = 275${NB}DA. Ricevi un preventivo scritto per ogni progetto.` },
+      currency: { label: 'Prezzi di partenza in euro', note: 'Il prezzo finale dipende da ciò che ti serve. Ricevi un preventivo scritto prima che il lavoro inizi.' },
       includes: 'Incluso', seen: 'Esempi',
       cta: 'Scrivimi su WhatsApp', email: 'Oppure via email',
       waText: (s) => `Ciao Mohamed, vorrei parlare di un progetto: ${s}.`,
       items: [
         { id: 'websites', tab: 'Siti web', tag: 'Siti web e landing page', pitch: 'Un sito progettato intorno al tuo marchio e animato con cura.',
           body: 'Per aziende, hotel, ristoranti e marchi che vogliono farsi ricordare. Progetto ogni sito da zero e mi assicuro che sia veloce sul telefono, anche con i dati mobili.',
-          list: ['Design su misura con modalità chiara e scura', 'Animazioni che restano fluide sul telefono', 'Inglese, francese e arabo', 'Modulo di contatto o di prenotazione', 'SEO di base e statistiche delle visite'],
+          list: ['Design su misura con modalità chiara e scura', 'Animazioni che restano fluide sul telefono', 'Più lingue, anche da destra a sinistra', 'Modulo di contatto o di prenotazione', 'SEO di base e statistiche delle visite'],
           proof: [['HyperTech', 'hypertech'], ['BN Signature', 'bn'], ['questo portfolio', null]] },
         { id: 'webapps', tab: 'Applicazioni web', tag: 'Applicazioni web e dashboard', pitch: 'Il software che il tuo team usa ogni giorno, costruito intorno alle tue regole.',
           body: 'Portali clienti, gestionali e strumenti interni. Le tue regole aziendali girano sul server e sono coperte da test, così i numeri della dashboard corrispondono a quelli del database.',
@@ -776,10 +769,10 @@ export const T = {
       title: 'Hai un progetto? {c:Parliamone}.',
       lead: 'Dimmi di cosa hai bisogno e ti risponderò su WhatsApp o via email. Sono aperto anche a offerte di lavoro come ingegnere, tirocini e collaborazioni.',
       form: {
-        name: 'Il tuo nome', namePh: 'Esempio: Nadia K.',
+        name: 'Il tuo nome', namePh: 'Esempio: Giulia R.',
         need: 'Di cosa hai bisogno?',
         needs: ['Un sito web', 'Un’applicazione web', 'Un’app mobile', 'Un assistente IA o un bot', 'Un lavoro o un tirocinio', 'Altro'],
-        message: 'Il tuo messaggio', messagePh: 'Esempio: un sito di prenotazioni per il mio ristorante, in francese e arabo.',
+        message: 'Il tuo messaggio', messagePh: 'Esempio: un sito di prenotazioni per il mio ristorante, in italiano e inglese.',
         error: 'Raccontami qualcosa del tuo progetto, così posso darti una risposta utile.',
         wa: 'Invia su WhatsApp', mail: 'Invia via email',
         note: 'Si apre WhatsApp o la tua app di posta con il messaggio pronto da inviare. Su questo sito non viene salvato nulla.',
@@ -798,8 +791,8 @@ export const T = {
         description: 'Aksat è per i negozi che vendono a rate mensili. Ho progettato e sviluppato il negozio, in francese e arabo, e il gestionale che segue ogni contratto, ogni pagamento e ogni mese in ritardo.',
         kicker: 'Negozio e gestionale · 2026',
         l1: 'Aksat',
-        l2: 'Ogni mese {c:contato}, fino all’ultimo dinaro.',
-        sub: 'Molti negozi algerini vendono elettrodomestici e telefoni a rate mensili e ne tengono traccia su carta. Aksat offre loro un negozio online che mostra ogni prezzo al mese e un gestionale che calcola i piani rateali, registra i pagamenti e mostra chi è in ritardo.',
+        l2: 'Sai chi ha pagato e chi è {c:in ritardo}.',
+        sub: 'Quando vendi elettrodomestici o telefoni a rate, ogni vendita ti lascia mesi di pagamenti da seguire. Aksat dà alla tua attività un negozio online che mostra ogni prezzo al mese e un gestionale che calcola i piani rateali, registra i pagamenti e mostra chi è in ritardo.',
         facts: [
           { n: 28, suffix: '', label: 'Test automatici del database su denaro, ruoli e limiti' },
           { n: 4, suffix: '', label: 'Ruoli per il personale, imposti dal database stesso' },
@@ -807,9 +800,9 @@ export const T = {
         ],
         does: [
           { tag: 'Negozio online', pitch: 'Il prezzo mensile viene prima di tutto.', body: 'I clienti sfogliano un catalogo con i prezzi al mese, impostano durata e anticipo in un simulatore e inviano una richiesta in pochi tocchi. Il server controlla di nuovo i prezzi.' },
-          { tag: 'Monitoraggio', pitch: 'Un codice e un numero di telefono, senza bisogno di un account.', body: 'I clienti vedono a che punto è la loro richiesta, poi quali mesi sono pagati, quando scade il prossimo e quanto resta.' },
+          { tag: 'Monitoraggio', pitch: 'I clienti controllano da soli quanto resta da pagare, senza account.', body: 'Con un codice e il numero di telefono vedono a che punto è la richiesta, quali mesi sono pagati, quando scade il prossimo e quanto resta.' },
           { tag: 'Contratti', pitch: 'Piani rateali in cui i conti tornano sempre.', body: 'L’arrotondamento va sull’ultimo mese e ogni pagamento copre prima il mese aperto più vecchio. Un assegno respinto viene stornato con il motivo, e nulla viene mai cancellato.' },
-          { tag: 'Gestionale', pitch: 'Vedi quanto è stato incassato, quanto è dovuto e chi è in ritardo.', body: 'Richieste in tempo reale, ricevute da stampare, un rapporto di cassa giornaliero, promemoria WhatsApp, una dashboard per qualsiasi periodo e un registro di chi ha fatto cosa.' },
+          { tag: 'Gestionale', pitch: 'Inizia la giornata sapendo cosa c’è da incassare.', body: 'Richieste in tempo reale, ricevute da stampare, un rapporto di cassa giornaliero, promemoria WhatsApp, una dashboard per qualsiasi periodo e un registro di chi ha fatto cosa.' },
         ],
         tryTitle: 'try',
         try: [
@@ -825,28 +818,28 @@ export const T = {
       },
       hypertech: {
         title: 'HyperTech · Negozio online e configuratore PC · Mohamed Amar Selmani',
-        description: 'HyperTech è un negozio online di componenti per PC in Algeria. Ho progettato il marchio e sviluppato l’intero negozio, con un configuratore PC che controlla che ogni pezzo sia compatibile e un pannello di amministrazione.',
+        description: 'HyperTech è un negozio online di componenti per PC ed elettronica. Ho progettato il marchio e sviluppato l’intero negozio, con un configuratore PC che controlla che ogni pezzo sia compatibile e un pannello di amministrazione.',
         kicker: 'Piattaforma e-commerce · 2026',
         l1: 'HyperTech',
         l2: 'Sai che è {c:compatibile} prima di ordinare.',
-        sub: 'HyperTech vende componenti per PC ed elettronica in Algeria. Ho progettato il marchio e sviluppato l’intero negozio: un catalogo in francese, arabo e inglese, un configuratore PC che controlla che ogni pezzo sia compatibile, il pagamento alla consegna con un prezzo per ogni wilaya e un pannello di amministrazione per modificare tutto.',
+        sub: 'Un componente incompatibile di solito torna indietro come reso. HyperTech controlla ogni pezzo mentre il cliente sta ancora scegliendo. Ho progettato il marchio e sviluppato l’intero negozio: un catalogo in tre lingue, un configuratore PC, la consegna con un prezzo per ogni regione e un pannello di amministrazione per modificare tutto.',
         facts: [
           { n: 3, suffix: '', label: 'Lingue: francese, arabo (da destra a sinistra) e inglese' },
           { n: 7, suffix: '', label: 'Regole di compatibilità controllate durante il montaggio: socket, memoria, dimensioni, alimentazione' },
           { n: 13, suffix: '', label: 'Categorie, ognuna con il suo disegno animato' },
         ],
         does: [
-          { tag: 'Configuratore PC', pitch: 'Scegli un case e inizia a montare.', body: 'Il case ruota per mostrare il lato aperto e ogni pezzo va al suo posto. Se un pezzo non è compatibile, appare in grigio con il motivo, come un radiatore da 360 mm in un case compatto o una DDR4 su una scheda DDR5.' },
+          { tag: 'Configuratore PC', pitch: 'I pezzi incompatibili vengono esclusi subito.', body: 'Il cliente sceglie un case e inizia a montare. Il case ruota per mostrare il lato aperto e ogni pezzo va al suo posto. Se un pezzo non è compatibile, appare in grigio con il motivo, come un radiatore da 360 mm in un case compatto o una DDR4 su una scheda DDR5.' },
           { tag: 'Negozio online', pitch: 'Foto reali, filtri e un carrello che ricontrolla.', body: 'Ogni categoria si può filtrare per marca e caratteristiche, e la ricerca è istantanea. Prima di ogni ordine, il server controlla di nuovo i prezzi e le disponibilità del carrello.' },
-          { tag: 'Animazione', pitch: 'Disegni che si muovono al passaggio del mouse.', body: 'Ogni categoria ha il suo disegno inciso: le ventole girano, i tasti si illuminano, il suono esce dalle cuffie. Ogni schermata arriva un pezzo alla volta e le pagine cambiano dietro un nastro.' },
-          { tag: 'Amministrazione', pitch: 'Il titolare può modificare tutto.', body: 'I prodotti e le loro foto, la pagina iniziale, il prezzo di consegna per ognuna delle 58 wilaya e ogni ordine, dalla ricezione alla consegna, in un unico pannello.' },
+          { tag: 'Animazione', pitch: 'Disegni fatti solo per questo negozio.', body: 'Ogni categoria ha il suo disegno inciso: le ventole girano, i tasti si illuminano, il suono esce dalle cuffie. Ogni schermata arriva un pezzo alla volta e le pagine cambiano dietro un nastro.' },
+          { tag: 'Amministrazione', pitch: 'Il titolare gestisce il negozio senza uno sviluppatore.', body: 'I prodotti e le loro foto, la pagina iniziale, il prezzo di consegna per ogni regione e ogni ordine, dalla ricezione alla consegna, in un unico pannello.' },
         ],
         tryTitle: 'try',
         try: [
           'Apri la pagina iniziale e passa il puntatore sulla scheda grafica. Le due ventole iniziano a girare e le sue luci cominciano a scorrere.',
           'Scorri verso il basso e guarda ogni nuova schermata arrivare mentre quella che lasci arretra.',
           'Premi l’icona del sole e l’altro tema si diffonde a partire dal pulsante.',
-          'Apri il negozio, filtra una categoria, aggiungi un prodotto e fai un ordine. La consegna ha un prezzo per ogni wilaya e si paga alla consegna.',
+          'Apri il negozio, filtra una categoria, aggiungi un prodotto e fai un ordine. La consegna ha un prezzo per ogni regione e si paga alla consegna.',
           'Passa all’arabo e tutto il negozio si legge da destra a sinistra.',
         ],
         role: ['Ho progettato il marchio e sviluppato l’intera piattaforma: il logo, il negozio, il configuratore PC, le animazioni e il pannello di amministrazione. Il negozio funziona con prodotti di esempio finché il suo database non sarà collegato.'],
@@ -856,18 +849,18 @@ export const T = {
       },
       naftal: {
         title: 'Naftal AI Platform · Mohamed Amar Selmani',
-        description: 'Una piattaforma IA interna per Naftal. Un’IA locale scrive report a partire dai dati di vendita dell’azienda e cita le fonti, e ogni dipendente vede solo il proprio distretto o centro. Demo online con dati sintetici.',
+        description: 'Una piattaforma IA interna per Naftal, un distributore di carburanti. Un’IA locale scrive report a partire dai dati di vendita dell’azienda e cita le fonti, e ogni dipendente vede solo il proprio distretto o centro. Demo online con dati sintetici.',
         kicker: 'Piattaforma web con IA · Progetto di tirocinio · 2026',
         l1: 'Naftal AI Platform',
         l2: 'Ogni risposta {c:cita} la sua fonte.',
-        sub: 'Una piattaforma interna per Naftal, il distributore di carburanti dell’Algeria. I dipendenti accedono e un’IA locale scrive report a partire dai dati di vendita dell’azienda. Gira su una macchina di Naftal e ogni dipendente vede solo il proprio distretto o centro.',
+        sub: 'Per le aziende i cui dati devono restare in casa. I dipendenti accedono e un’IA che gira su una macchina dell’azienda scrive report a partire dai suoi dati di vendita. L’ho sviluppata per Naftal, un distributore di carburanti, dove ogni dipendente vede solo il proprio distretto o centro.',
         facts: [
           { text: '100%', label: 'IA locale: nessun dato lascia la macchina' },
           { n: 80, suffix: '', label: 'Test automatici, inclusa una suite di sicurezza' },
-          { n: 3, suffix: '', label: 'Account demo, da un solo centro all’intero Paese' },
+          { n: 3, suffix: '', label: 'Account demo, da un solo centro all’intera azienda' },
         ],
         does: [
-          { tag: 'Assistente IA', pitch: 'Fai una domanda in francese e ottieni una risposta con le cifre.', body: 'L’assistente esegue le query giuste, risponde con i numeri reali ed elenca i dati che ha letto per arrivarci.' },
+          { tag: 'Assistente IA', pitch: 'Fai una domanda e ottieni le cifre.', body: 'L’assistente esegue le query giuste, risponde in francese con i numeri reali ed elenca i dati che ha letto per arrivarci.' },
           { tag: 'Accesso ai dati', pitch: 'I dipendenti vedono solo ciò che sono autorizzati a vedere.', body: 'Un responsabile di distretto vede un distretto e un responsabile di centro vede un centro. Una suite di test lo verifica a ogni modifica, compresi i tentativi di ingannare l’IA.' },
           { tag: 'Login', pitch: 'Un secondo codice e account approvati da un amministratore.', body: 'I dipendenti inseriscono un codice monouso dopo la password e cinque tentativi sbagliati li bloccano. I nuovi account funzionano solo dopo che un amministratore ha definito cosa possono vedere.' },
           { tag: 'Report', pitch: 'Dashboard, analisi ed esportazioni in PDF.', body: 'Le consegne mensili, il tasso di servizio di ogni centro, una base di conoscenza in cui cercare per significato e report da scaricare.' },
@@ -877,7 +870,7 @@ export const T = {
           'Accedi come {code:com212} con una password qualsiasi, poi inserisci il codice {code:482913} mostrato sullo schermo.',
           'Chiedi all’assistente “Résume les livraisons de juin 2026 et explique la variation” (riassumi le consegne di giugno 2026 e spiega la variazione). A destra vedrai i dati che ha letto e i centri fuori dal tuo accesso che non ha letto.',
           'Esci, poi accedi come {code:cdd208g}. Le cifre si riducono a un solo centro.',
-          'Accedi come {code:Admin} per vedere l’intero Paese e il pannello di amministrazione.',
+          'Accedi come {code:Admin} per vedere l’intera azienda e il pannello di amministrazione.',
         ],
         role: ['Ho sviluppato la piattaforma come progetto di tirocinio: il backend FastAPI, il modello dei permessi, la ricerca nei documenti con modelli locali e l’interfaccia React.', 'Nella demo pubblica, dati sintetici che girano nel tuo browser sostituiscono il backend.'],
         stack: ['React', 'TypeScript', 'FastAPI', 'SQL Server, in sola lettura', 'Ollama · Qwen 2.5', 'Qdrant', 'Python'],
@@ -916,19 +909,19 @@ export const T = {
       },
       bn: {
         title: 'BN Signature · Mohamed Amar Selmani',
-        description: 'BN Signature è un concept per il BN Hotel di Blida. Trasforma le serate dell’hotel in esperienze che gli ospiti possono prenotare ed è accompagnato dalla presentazione animata che lo propone.',
-        kicker: 'Concept e presentazione · BN Hotel, Blida · 2026',
+        description: 'BN Signature è un concept per il BN Hotel. Trasforma le serate dell’hotel in esperienze che gli ospiti possono prenotare ed è accompagnato dalla presentazione animata che lo propone.',
+        kicker: 'Concept e presentazione · BN Hotel · 2026',
         l1: 'BN Signature',
         l2: 'Serate in hotel che gli ospiti possono {c:prenotare}.',
-        sub: 'Un concept per il BN Hotel di Blida che trasforma le sue camere, il ristorante e i tavoli privati in esperienze che gli ospiti possono richiedere. È accompagnato da una presentazione animata, in francese, che propone l’idea all’hotel.',
+        sub: 'Un hotel ha già le camere, il ristorante e i tavoli tranquilli. BN Signature li trasforma in serate che gli ospiti possono richiedere online. È un concept per il BN Hotel, accompagnato da una presentazione animata, in francese, che propone l’idea all’hotel.',
         facts: [
           { n: 15, suffix: '', label: 'Diapositive animate, in francese' },
           { n: 3, suffix: '', label: 'Esperienze: una notte, una fuga gourmet, un tavolo privato' },
           { n: 4, suffix: '', label: 'Passaggi, dall’idea alla richiesta' },
         ],
         does: [
-          { tag: 'Idea', pitch: 'Ogni servizio diventa un’esperienza.', body: '“Une nuit à retenir”, “L’Escapade gourmande” e “La Table privée” danno un nome alle serate dell’hotel e le riuniscono.' },
-          { tag: 'Richiesta', pitch: 'Organizza una celebrazione in quattro passaggi.', body: 'Gli ospiti compongono la richiesta per una celebrazione, e nulla viene confermato senza il personale dell’hotel.' },
+          { tag: 'Idea', pitch: 'Camere, cene e tavoli diventano serate con un nome.', body: '“Une nuit à retenir”, “L’Escapade gourmande” e “La Table privée” riuniscono ciascuna più servizi dell’hotel in un’unica offerta.' },
+          { tag: 'Richiesta', pitch: 'Gli ospiti organizzano una celebrazione in quattro passaggi.', body: 'Compongono la richiesta online, e nulla viene confermato senza il personale dell’hotel.' },
           { tag: 'Presentazione', pitch: 'Una presentazione che si guarda come un film.', body: 'Quindici diapositive che si susseguono una dopo l’altra, pensate per un incontro con la direzione dell’hotel.' },
           { tag: 'Piano di lancio', pitch: 'Validare, mostrare, costruire, lanciare.', body: 'Un lancio in quattro fasi, con i numeri che mostrano se sta funzionando.' },
         ],
@@ -945,7 +938,7 @@ export const T = {
       },
     },
     footer: {
-      bio: 'Ingegnere full-stack e IA a Blida, in Algeria. Sviluppo siti web, app mobili e strumenti di IA che reggono quando conta.',
+      bio: 'Ingegnere full-stack e IA a Messina. Sviluppo siti web, app mobili e strumenti di IA che reggono quando conta.',
       pages: 'Pagine', demos: 'Progetti', elsewhere: 'Altrove',
       demoNames: ['Aksat', 'HyperTech', 'Naftal AI Platform', 'Naftal B2B', 'Marine Bot', 'BN Signature'],
       made: 'Progettato e sviluppato da me',
@@ -953,7 +946,6 @@ export const T = {
     },
     money: {
       eur: (n) => n.toLocaleString('it-IT', { useGrouping: 'always' }) + NB + '€',
-      dzd: (n) => n.toLocaleString('it-IT', { useGrouping: 'always' }) + NB + 'DA',
     },
   },
 };

@@ -1,4 +1,4 @@
 User-agent: *
-Disallow: /archive/
+Allow: /
 
 Sitemap: https://amarselmani.github.io/sitemap.xml

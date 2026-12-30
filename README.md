@@ -14,11 +14,9 @@ contact. Add to it only what a client needs to decide.
 ### The previous design, "Contact Sheet"
 
 Condensed serif capitals and more sections (a statement, "Try to break it" challenges, a contact-sheet footer).
-Kept three ways:
+Kept in git only (its online copy, `archive/contact-sheet/`, was taken down on 2026-12-30; it is in commit `91fefad`):
 
-- **To look at:** `archive/contact-sheet/`, a frozen copy of the four pages (`noindex`), online at
-  <https://amarselmani.github.io/archive/contact-sheet/> once pushed.
-- **In git:** the tag `design-contact-sheet` and the branch `design/contact-sheet` (commit `8da12bc`).
+- **Where:** the tag `design-contact-sheet` and the branch `design/contact-sheet` (commit `8da12bc`).
 - **To go back:** check out from the tag the files this redesign changed, then rebuild:
   `git checkout design-contact-sheet -- src assets/site.css assets/site.js demos/demo.css demos/marine-bot/app.css demos/naftal-b2b/index.html demos/naftal-b2b/fr.html demos/marine-bot/index.html demos/marine-bot/fr.html`
   and `node src/build.mjs`. If a demo page changed since, restore only its font `<link>` and `?v=` instead.
@@ -48,16 +46,12 @@ The contact form sends nothing itself: it opens WhatsApp or the visitor's e-mail
 | `img/` | Real captures of the demos (October 2026: `aksat*.webp`, `naftal-ai-v2*.webp` and `naftal-ai-assistant.webp`, and `marine-chart*.webp`, December 2026; the older captures stay for the archived design), the portrait (`portrait-halation.webp`), BN Signature stills in `bn/`, link previews `og.jpg` / `og-fr.jpg`. Desktop captures are 1600 × 1000, phone captures 780 × 1410 (390 wide at 2×), without the browser's scrollbar. |
 | `demos/` | The live demos. `bn-signature/` is the presentation deck (speaker notes removed). |
 | `demos/cut.css` | The portfolio's page cut for the demos that keep their own styles (Naftal AI, Marine Bot): the cross-document opt-in, the same wipe as `assets/site.css`, and the safety net. |
-| `archive/contact-sheet/` | The previous design, frozen (see above). Not generated: `src/build.mjs` leaves it alone. |
 
 ## Prices
 
-`src/content.mjs` → `site.prices.eur` (in euros). The dinar list is computed from it at `site.dzdPerEur`
-(275 DA per euro), rounded to the nearest 5,000 DA, so change only the euro prices or the rate. `null` shows
-"On request" / "Sur demande". Set 2026-10-15 from market research: above Algerian freelancers (Onyxlab 2026
-barometer), below French senior freelancers (Malt, TJMètre, Lescreavores). The Services page has a € / DA
-toggle; visitors in the Africa/Algiers time zone see dinars first, and a choice is remembered
-(`localStorage["pf-cur"]`). Then `node src/build.mjs`.
+`src/content.mjs` → `site.prices`, in euros: the starting price of each service. `null` shows "On request" /
+"Sur demande". Set 2026-12-30 from published freelance prices in Italy, France, the UK and on Upwork, near the low
+end for a first version. Then `node src/build.mjs`.
 
 ## Local preview
 

@@ -1,7 +1,7 @@
 // Renders the portfolio from src/content.mjs:
 //   node src/build.mjs  ->  index.html, services.html, work/<slug>/index.html (one description page per
 //                           project), and the same under fr/ and it/; then 404.html, sitemap.xml and robots.txt
-// Design: "Clean Sheet", the simpler edition of "Contact Sheet" (kept at archive/contact-sheet/ and the
+// Design: "Clean Sheet", the simpler edition of "Contact Sheet" (kept in git, the
 // git tag design-contact-sheet). Halation 1.0.0 motion and colours (Thriller · intensity 1 · light first,
 // tint "selmani"), set in Zalando Sans, with the headline font chosen in assets/site.css.
 import { writeFile, mkdir } from 'node:fs/promises';
@@ -89,7 +89,6 @@ ${alternates(Object.fromEntries(Object.keys(LANGS).map((l) => [l, urlOf(l, L.pat
 <script>try{if(localStorage.getItem('pf-theme')==='dark'){var h=document.documentElement;h.dataset.theme='dark';h.removeAttribute('data-tint')}}catch(e){}</script>
 <script>/* page changes: the new page is shown once it is ready (#pf-ready, after the scripts), so the cut never runs over its set-up; on a slow machine it stops waiting after a moment. A language switch (assets/site.js leaves a note) is a soft fade that keeps the reader's place */(function(){try{var h=document.documentElement,n=JSON.parse(sessionStorage.getItem('pf-swap')||'null');sessionStorage.removeItem('pf-swap');if(n&&n.to===location.pathname&&Date.now()-n.at<8000){window.pfSwap=n;h.classList.add('pf-swap')}if(document.referrer&&new URL(document.referrer).origin===location.origin){var l=document.createElement('link');l.rel='expect';l.href='#pf-ready';l.setAttribute('blocking','render');document.head.appendChild(l);setTimeout(function(){l.remove()},window.pfSwap?1500:900)}}catch(e){}})()</script>
 <script>/* page cut safety net: when Chrome skips the cross-document transition (a slow first render), the page still opens out of black */try{if('CSSViewTransitionRule' in window&&document.referrer&&new URL(document.referrer).origin===location.origin)addEventListener('pagereveal',function(e){var n=performance.getEntriesByType('navigation')[0];if(!e.viewTransition&&(!n||n.type==='navigate'))document.documentElement.classList.add('pf-cut-in')},{once:true})}catch(e){}</script>
-<script>/* price list: the visitor's choice, else dinars for visitors in Algeria, else euros */(function(){var c='eur';try{c=localStorage.getItem('pf-cur')||((Intl.DateTimeFormat().resolvedOptions().timeZone||'')==='Africa/Algiers'?'dzd':'eur')}catch(e){}document.documentElement.dataset.cur=c})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
@@ -396,11 +395,9 @@ function services(t) {
     mobile: mock(byId.b2b.mock, p),
     ai: mock({ ...byId.marine.mock, url: byId.marine.url }, p),
   };
-  // both lists are in the page; html[data-cur] (set before first paint, see head()) shows one
-  const one = (cur, id) => site.prices[cur][id] == null
-    ? `<span class="cur-${cur}"><span class="price__v price__v--ask">${s.onRequest}</span></span>`
-    : `<span class="cur-${cur}"><span class="price__from h-eyebrow">${s.from}</span><span class="price__v h-num">${t.money[cur](site.prices[cur][id])}</span></span>`;
-  const price = (id) => one('eur', id) + one('dzd', id);
+  const price = (id) => site.prices[id] == null
+    ? `<span class="price__v price__v--ask">${s.onRequest}</span>`
+    : `<span class="price__from h-eyebrow">${s.from}</span><span class="price__v h-num">${t.money.eur(site.prices[id])}</span>`;
   const proof = (items) => `${s.seen}${t.lang === 'fr' ? ' :' : ':'} ` + items.map(([n, id]) => (id ? `<a href="${projectHref(L, byId[id])}" data-cut>${n}</a>` : n)).join(', ');
   return `${head(t, L, s)}
 <body data-page="services" id="top">
@@ -425,11 +422,7 @@ ${nav(t, L, 'services')}
   <section class="tabs-sec" aria-label="${s.tablist}">
     <div class="h-wrap">
       <div class="curbar">
-        <p class="curbar__label h-eyebrow" id="cur-label">${s.currency.label}</p>
-        <div class="curseg" role="group" aria-labelledby="cur-label" data-currency>
-          <button type="button" data-cur="eur" aria-pressed="true">${s.currency.eur}</button>
-          <button type="button" data-cur="dzd" aria-pressed="false">${s.currency.dzd}</button>
-        </div>
+        <p class="curbar__label h-eyebrow">${s.currency.label}</p>
         <p class="curbar__note h-caption">${s.currency.note}</p>
       </div>
       <div class="seg" role="tablist" aria-label="${s.tablist}" data-tabs>
@@ -609,7 +602,7 @@ ${scripts(L)}`;
 
 // ------------------------------------------------------------------------ write
 // Cache version: bump when the demo pages or the stylesheets/scripts change, so no browser keeps a stale copy.
-const V = '16';
+const V = '17';
 // Pages open the edition of a demo in their own language where there is one (fr.html, it.html next to
 // index.html); the Marine Bot demo has no Italian edition, so Italian pages open the English one.
 const DEMOS = { en: [], fr: ['naftal-b2b', 'marine-bot'], it: ['naftal-b2b'] };
@@ -652,7 +645,7 @@ ${entries.join('\n')}
 </urlset>
 `);
 await writeFile(join(root, 'robots.txt'), `User-agent: *
-Disallow: /archive/
+Allow: /
 
 Sitemap: ${site.url}sitemap.xml
 `);

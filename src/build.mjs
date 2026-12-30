@@ -416,7 +416,7 @@ ${nav(t, L, 'services')}
         <p class="lead" data-reveal>${s.hero.lead}</p>
       </div>
       <div class="fan" data-assemble aria-hidden="true">
-        ${[['img/b2b-catalog.webp', 420, 909], ['img/naftal-ai-phone-v2.webp', 780, 1410], ['img/marine-phone-v2.webp', 780, 1410]].map(([src, w, h], i) => `<div class="fan__slot fan__${i}"><div class="mock mock--phone" style="--ar:${w} / ${h}" data-part="${['from-start', 'from-bottom', 'from-end'][i]}"><div class="mock__screen"><img src="${p}${src}" alt="" width="${w}" height="${h}" decoding="async"${i === 1 ? ' fetchpriority="high"' : ''}></div></div></div>`).join('')}
+        ${[['img/b2b-catalog.webp', 420, 909], ['img/naftal-ai-phone-v2.webp', 780, 1410], ['img/marine-chart-phone.webp', 780, 1410]].map(([src, w, h], i) => `<div class="fan__slot fan__${i}"><div class="mock mock--phone" style="--ar:${w} / ${h}" data-part="${['from-start', 'from-bottom', 'from-end'][i]}"><div class="mock__screen"><img src="${p}${src}" alt="" width="${w}" height="${h}" decoding="async"${i === 1 ? ' fetchpriority="high"' : ''}></div></div></div>`).join('')}
       </div>
     </div>
   </section>
@@ -609,7 +609,7 @@ ${scripts(L)}`;
 
 // ------------------------------------------------------------------------ write
 // Cache version: bump when the demo pages or the stylesheets/scripts change, so no browser keeps a stale copy.
-const V = '15';
+const V = '16';
 // Pages open the edition of a demo in their own language where there is one (fr.html, it.html next to
 // index.html); the Marine Bot demo has no Italian edition, so Italian pages open the English one.
 const DEMOS = { en: [], fr: ['naftal-b2b', 'marine-bot'], it: ['naftal-b2b'] };

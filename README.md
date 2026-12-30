@@ -45,7 +45,7 @@ The contact form sends nothing itself: it opens WhatsApp or the visitor's e-mail
 | `assets/site.js` | Red pencil marks, light table, service drawings, counters, tabs, form, theme and motion toggles. |
 | `assets/halation/` | Copied from Halation 1.0.0 (`Documents\Motion design`), including `selmani.css` (the paper tint). Re-copy to update; don't edit here. |
 | `assets/vendor/` | GSAP 3.13 + ScrollTrigger. |
-| `img/` | Real captures of the demos (October 2026: `aksat*.webp`, `naftal-ai-v2*.webp` and `naftal-ai-assistant.webp`, `marine-v2.webp`, `marine-phone-v2.webp`, `marine-ratings.webp`, `marine-message.webp`; the older captures stay for the archived design), the portrait (`portrait-halation.webp`), BN Signature stills in `bn/`, link previews `og.jpg` / `og-fr.jpg`. Desktop captures are 1600 × 1000, phone captures 780 × 1410 (390 wide at 2×), without the browser's scrollbar. |
+| `img/` | Real captures of the demos (October 2026: `aksat*.webp`, `naftal-ai-v2*.webp` and `naftal-ai-assistant.webp`, and `marine-chart*.webp`, December 2026; the older captures stay for the archived design), the portrait (`portrait-halation.webp`), BN Signature stills in `bn/`, link previews `og.jpg` / `og-fr.jpg`. Desktop captures are 1600 × 1000, phone captures 780 × 1410 (390 wide at 2×), without the browser's scrollbar. |
 | `demos/` | The live demos. `bn-signature/` is the presentation deck (speaker notes removed). |
 | `demos/cut.css` | The portfolio's page cut for the demos that keep their own styles (Naftal AI, Marine Bot): the cross-document opt-in, the same wipe as `assets/site.css`, and the safety net. |
 | `archive/contact-sheet/` | The previous design, frozen (see above). Not generated: `src/build.mjs` leaves it alone. |
@@ -71,8 +71,8 @@ Open <http://localhost:8000> (add `?h-debug` for an fps / tier overlay).
 
 All static, with no backend and no API keys. Sources live in each project's repository.
 
-The demo pages share the portfolio's design: `naftal-b2b/index.html` and `marine-bot/index.html` load
-Halation, `assets/site.css`, `assets/site.js` and `demos/demo.css` (their own components in `marine-bot/app.css`).
+`naftal-b2b/index.html` shares the portfolio's design: it loads Halation, `assets/site.css`, `assets/site.js` and
+`demos/demo.css`. `marine-bot/` has its own look, built with Halation 3 (its copy is in `marine-bot/halation/`).
 Both have a French edition, `fr.html`, next to `index.html` (the French portfolio links to it; `src/build.mjs`
 rewrites the links). The B2B pages set `localStorage["naftal.lang"]` so the app and console open in the page's
 language. The Marine Bot's `app.js` reads the page's `lang`: on `fr.html` it labels everything in French and

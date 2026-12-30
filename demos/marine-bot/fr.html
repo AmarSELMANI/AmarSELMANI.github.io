@@ -1,219 +1,138 @@
 <!doctype html>
-<!-- Version française. Marine Bot · Halation 1.0.0 (Drama · intensity 1 · dark first, tint "marine"). A standalone demo page.
-     Shots: establishing (the sea, its swell drawn from today's forecast) → insert (the coast: pick a city)
-     → close-up (the place and its four ratings) → insert (the readings) → two-shot (the message and its flags)
-     → scroll scene (the models disagree) → title card and table (through the day) → credits.
-     Every id below is filled by app.js through the bot's engine: keep them. -->
-<html lang="fr" data-genre="drama" data-intensity="1" data-theme="dark" data-tint="marine">
+<!-- Marine Bot, live demo. Halation 3 (Swiss structure, project "marine"). A sailor's chart that says when to go out. French edition of index.html.
+     app.js fills the page from the bot's own engine; words.js writes the sentences; chart.js draws the bay. -->
+<html lang="fr" data-screens data-philosophy="swiss" data-project="marine" data-theme="light" data-intensity="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Marine Bot · Côte algérienne · Démo en direct</title>
-<meta name="description" content="Les évaluations marines du jour pour six villes de la côte algérienne, récupérées en direct sur Open-Meteo et notées par le moteur déterministe du bot, dans votre navigateur.">
+<title>Marine Bot · Quand sortir en mer, pour six baies algériennes</title>
+<meta name="description" content="La mer du jour devant six villes algériennes, en une réponse claire : quand naviguer, pêcher ou se baigner, avec le vent et les vagues heure par heure. La démo en direct du bot Telegram.">
 <link rel="alternate" hreflang="en" href="https://amarselmani.github.io/demos/marine-bot/">
 <link rel="alternate" hreflang="fr" href="https://amarselmani.github.io/demos/marine-bot/fr.html">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem("mb-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wdth,wght@0,62.5..100,100..900;1,62.5..100,100..900&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Fragment+Mono:ital@0;1&display=swap">
-<link rel="stylesheet" href="halation/halation.css?v=9">
-<link rel="stylesheet" href="halation/marine.css?v=9">
-<link rel="stylesheet" href="app.css?v=9">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@400..800&family=Zalando+Sans:ital,wdth,wght@0,75..125,200..900;1,75..125,200..900&display=swap">
+<link rel="stylesheet" href="halation/halation.css?v=15">
+<link rel="stylesheet" href="halation/swiss.css?v=15">
+<link rel="stylesheet" href="halation/marine.css?v=15">
+<link rel="stylesheet" href="app.css?v=23">
 <!-- the portfolio's page cut -->
 <link rel="stylesheet" href="../cut.css?v=14">
 <script>/* page cut safety net: when Chrome skips the cross-document transition (a slow first render), the page still opens out of black */try{if('CSSViewTransitionRule' in window&&document.referrer&&new URL(document.referrer).origin===location.origin)addEventListener('pagereveal',function(e){var n=performance.getEntriesByType('navigation')[0];if(!e.viewTransition&&(!n||n.type==='navigate'))document.documentElement.classList.add('pf-cut-in')},{once:true})}catch(e){}</script>
 </head>
 <body>
 
-<a class="skip" href="#coast">Aller à la prévision</a>
-
-<header class="nav h-nav" data-nav>
-  <a class="brand" href="#top" aria-label="Marine Bot, haut de la page">
-    <span class="brand__name">Marine Bot</span>
-    <span class="brand__sub">Côte algérienne</span>
-  </a>
+<header class="h-nav" data-nav>
+  <a class="h-nav__mark-name" href="#top">Marine Bot</a>
   <div class="nav__tools">
-    <a class="h-btn h-btn--quiet h-btn--sm" href="./" hreflang="en" lang="en" aria-label="English">EN</a>
-    <button class="h-btn h-btn--quiet h-btn--sm h-btn--icon" type="button" data-theme-toggle data-to-light="Passer en mode clair" data-to-dark="Passer en mode sombre" aria-label="Passer en mode clair"><svg class="h-glyph" aria-hidden="true"><use href="#g-sun"></use></svg></button>
-    <button class="h-reel" type="button" data-reel data-runtime="150" aria-pressed="false"><span data-reel-time>00:00:00:00</span><span class="h-sr">Mettre en pause le mouvement d’ambiance</span></button>
-    <a class="h-btn h-btn--ghost h-btn--sm nav__back" href="../../fr/" data-cut><svg class="h-glyph" aria-hidden="true" data-mirror><use href="#g-arrow-left"></use></svg><span>Portfolio</span></a>
+    <a href="./" hreflang="en" lang="en" aria-label="English">EN</a>
+    <button class="h-btn h-btn--quiet h-btn--icon" type="button" data-theme-toggle data-to-light="Passer en mode clair" data-to-dark="Passer en mode sombre" aria-label="Passer en mode sombre"><svg class="h-glyph" aria-hidden="true"><use href="#g-moon"></use></svg></button>
+    <a class="nav__back" href="../../" data-cut><svg class="h-glyph" aria-hidden="true"><use href="#g-arrow-left"></use></svg><span>Portfolio</span></a>
   </div>
 </header>
 
 <main id="main">
 
-  <!-- 1 · Establishing: dusk over the water. The swell lines are drawn from the forecast once it arrives. -->
-  <section class="sea" id="top" aria-labelledby="title">
-    <div class="h-wrap sea__copy" data-reveal-group>
-      <p class="h-slug h-eyebrow" data-reveal><span class="h-tc" id="sea-coords">36,82° N · 3,10° E</span><span>Démo en direct</span></p>
-      <h1 class="h-title" id="title" data-reveal>
-        <span class="h-title__sans">Marine Bot</span>
-        <span class="h-title__serif">Le code décide, le modèle écrit.</span>
-      </h1>
-      <div class="sea__side">
-        <p class="h-lead" data-reveal>La mer du jour au large de six villes algériennes, récupérée sur Open-Meteo à l’instant et notée par le moteur du bot, ici, dans votre navigateur. Aucun modèle ne décide d’une note.</p>
-        <div class="sea__act" data-reveal>
-          <a class="h-btn h-btn--primary h-btn--lg" href="#coast" data-magnetic="0.3"><span data-magnetic-inner>Lire la mer du jour</span></a>
-          <a class="h-link" href="https://github.com/AmarSELMANI/algerian-coast-marine-bot" target="_blank" rel="noopener noreferrer">Le moteur sur GitHub</a>
-        </div>
-      </div>
+  <!-- The answer, on the chart of the chosen bay -->
+  <section class="h-screen sheet" id="top" data-layout="chart" aria-labelledby="answer">
+    <div class="sheet__map">
+      <svg id="chart" aria-hidden="true" focusable="false"></svg>
+      <figure class="wind" id="wind" hidden>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="wind__ring" cx="50" cy="50" r="42"></circle><path class="wind__ring" d="M50 8V2M92 50h6M50 92v6M8 50H2"></path><text class="wind__north" x="50" y="-5">N</text><g class="wind__arrow" id="wind-arrow"><path d="M50 78V34"></path><path class="wind__head" d="M50 18l9 19H41z"></path></g></svg>
+        <figcaption id="wind-words"></figcaption>
+      </figure>
+      <p class="sheet__note">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>. Ne pas utiliser pour naviguer.</p>
     </div>
-    <div class="sea__horizon" data-theme="dark">
-      <div class="sea__sun" aria-hidden="true"></div>
-      <div class="sea__water" aria-hidden="true">
-        <div class="sea__swell" id="swell"></div>
-        <div class="sea__glitter"></div>
-      </div>
-      <div class="sea__readout"><p class="h-wrap h-micro" id="sea-readout" aria-live="polite"></p></div>
-    </div>
-  </section>
-
-  <!-- 2 · Insert: the coast, six forecast points at their real coordinates -->
-  <section class="coast h-scene" id="coast" aria-labelledby="coast-h">
-    <div class="h-wrap">
-      <div class="coast__head" data-reveal-group>
-        <p class="h-slug h-eyebrow" data-reveal><span>01</span><span>La côte</span></p>
-        <h2 class="h-headline" id="coast-h" data-reveal>Six points, <em>à quelques kilomètres au large.</em></h2>
-        <p class="coast__note" data-reveal>Chaque point est placé en mer, à 3 à 6 km de sa ville, pour que les modèles marins décrivent la mer et non la terre.</p>
-      </div>
-      <div class="coast__map" data-reveal>
-        <span class="coast__sea-name" aria-hidden="true">Mer Méditerranée</span>
-        <svg class="coast__line" id="coast-line" aria-hidden="true" focusable="false"></svg>
-        <div class="coast__cities" id="cities" role="group" aria-label="Ville"></div>
-      </div>
-      <div class="coast__controls">
-        <div class="control">
-          <span class="h-eyebrow" id="profile-label">Expérience</span>
-          <div class="h-seg" role="group" aria-labelledby="profile-label" id="profiles"></div>
+    <div class="h-screen__frame">
+      <div class="h-screen__copy" id="words">
+        <h1 class="h-display" id="answer" aria-live="polite">Lecture de la prévision…</h1>
+        <p class="h-lead" id="reason"></p>
+        <div class="choices">
+          <label><span>Ville</span><select class="h-input" id="city"></select></label>
+          <label><span>Activité</span><select class="h-input" id="activity"></select></label>
+          <label><span>Expérience</span><select class="h-input" id="profile"></select></label>
+          <div class="choices__day" id="days"><div class="h-seg" role="group" aria-label="Jour"><button type="button" data-day="0" aria-pressed="true">Aujourd’hui</button><button type="button" data-day="1" aria-pressed="false">Demain</button></div></div>
         </div>
-        <div class="control">
-          <span class="h-eyebrow" id="lang-label">Langue du message</span>
-          <div class="h-seg" role="group" aria-labelledby="lang-label" id="languages"></div>
+        <button class="h-btn h-btn--primary" type="button" id="retry" hidden>Réessayer</button>
+      </div>
+      <div></div>
+      <div class="margin" id="hours">
+        <div class="margin__head">
+          <div class="margin__what"><div class="h-seg" role="group" aria-label="Afficher" id="measures"><button type="button" data-measure="gusts" aria-pressed="true">Rafales</button><button type="button" data-measure="waves" aria-pressed="false">Vagues</button></div><span id="date"></span></div>
+          <ul class="legend" id="legend"></ul>
         </div>
-        <p id="status" class="status h-status" role="status" aria-live="polite" hidden></p>
+        <div class="plot" id="plot"><ol class="bars" id="bars" role="img"></ol></div>
       </div>
     </div>
   </section>
 
-  <div id="report" class="report" hidden>
-
-    <!-- 3 · Close-up: the place, today, and what each activity gets -->
-    <section class="verdict h-scene" aria-labelledby="report-title" data-ambient="light">
-      <div class="h-wrap">
-        <div class="verdict__head">
-          <p class="h-slug h-eyebrow"><span>02</span><span>Les notes du jour</span></p>
-          <h2 class="h-display" id="report-title"></h2>
-          <p class="verdict__date h-tc" id="report-date"></p>
-          <p class="verdict__sub h-micro" id="report-sub"></p>
-        </div>
-        <ol class="acts" id="activities" role="list"></ol>
-      </div>
-    </section>
-
-    <!-- 4 · Insert: the readings, as an instrument strip -->
-    <section class="readings" aria-labelledby="metrics-title">
-      <div class="h-wrap">
-        <figure class="gauges" data-theme="dark" data-reveal>
-          <h3 class="h-sr" id="metrics-title">Prévision clé</h3>
-          <dl class="gauges__grid" id="metrics"></dl>
-          <figcaption class="gauges__cap"><span id="metrics-source"></span><span class="h-tc" id="metrics-time"></span></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- 5 · Two-shot: the message a subscriber receives, and the flags behind it -->
-    <section class="msg h-scene" aria-labelledby="msg-h">
-      <div class="h-wrap h-grid msg__grid">
-        <figure class="chat" data-theme="dark" data-reveal>
-          <div class="chat__bar"><span class="chat__name">Marine Bot</span><span class="h-micro">bot</span></div>
-          <div class="chat__body">
-            <div class="chat__bubble" id="telegram"></div>
-            <span class="chat__time h-tc" id="telegram-time"></span>
-          </div>
-          <figcaption class="chat__cap h-caption">Le message déterministe, tel que le moteur le compose.</figcaption>
-        </figure>
-        <div class="msg__text" data-reveal-group>
-          <p class="h-slug h-eyebrow" data-reveal><span>03</span><span>Le message</span></p>
-          <h2 class="h-headline" id="msg-h" data-reveal>Le modèle réécrit la prose. <em>Il ne touche à aucune note.</em></h2>
-          <p class="msg__note" data-reveal>En production, un modèle reformule les motifs en phrases plus fluides. Les notes sont réappliquées depuis cette évaluation une fois sa réponse analysée, et cette version déterministe part chaque fois que le modèle échoue à l’un de ses quatre contrôles de sortie.</p>
-          <div class="flags" data-reveal>
-            <h3 class="h-eyebrow flags__h">Signaux levés</h3>
-            <div id="flags"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6 · Scroll scene: several models, combined in the cautious direction -->
-    <section class="models" data-scene="dolly" data-length="130%" aria-labelledby="models-h">
-      <div class="models__light" data-depth="-0.6" aria-hidden="true"></div>
-      <div class="h-wrap h-grid models__grid">
-        <div class="models__text">
-          <p class="h-slug h-eyebrow"><span>04</span><span>Les modèles</span></p>
-          <h2 class="h-headline" id="models-h" data-depth="0.2">Le chiffre d’un seul modèle <em>n’est pas la réponse.</em></h2>
-          <ol class="models__steps" role="list">
-            <li data-scene-in="0.12">Le moteur interroge plusieurs modèles sur les mêmes heures.</li>
-            <li data-scene-in="0.32">Il garde le côté prudent de chaque mesure : les vagues les plus hautes, la période la plus courte, les rafales les plus fortes.</li>
-            <li data-scene-in="0.52">Quand ils divergent au-delà d’un seuil, la note reste à PRUDENCE et le bulletin le dit.</li>
-          </ol>
-        </div>
-        <div class="models__bars" id="ensemble"></div>
-      </div>
-    </section>
-
-    <!-- 7 · Title card and table: the day, window by window -->
-    <section class="day h-scene" aria-labelledby="day-title">
-      <div class="h-wrap">
-        <h2 class="h-display day__h" id="day-title" data-reveal>Au fil <em>de la journée.</em></h2>
-        <div class="h-table-wrap" data-reveal>
-          <table class="h-table" id="windows-table">
-            <thead>
-              <tr>
-                <th scope="col">Fenêtre</th>
-                <th scope="col" class="is-num">Rafale</th>
-                <th scope="col" class="is-num">Vague</th>
-                <th scope="col" class="is-num">Période</th>
-                <th scope="col">Voile</th>
-                <th scope="col">Baignade</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  </div>
+  <!-- Before you leave: what no forecast replaces -->
+  <section class="h-screen leave" id="leave" data-field="sand" aria-labelledby="leave-title"><div class="h-screen__frame">
+    <h2 class="h-display" id="leave-title">Avant de partir</h2>
+    <ul class="leave__list">
+      <li><h3 class="h-heading">Consultez les avis officiels.</h3><p>Le bot ne peut pas le faire : l’Algérie ne publie pas d’avis marins lisibles par un logiciel.</p></li>
+      <li><h3 class="h-heading">Demandez au port, regardez la mer.</h3><p>Les consignes du port, les drapeaux et ce que vous voyez du quai passent avant toute prévision.</p></li>
+      <li><h3 class="h-heading">Gardez une marge.</h3><p>Les limites sont un point de départ. Les marins d’ici ne les ont pas encore éprouvées, et une prévision peut se tromper.</p></li>
+    </ul>
+    <footer class="leave__foot">
+      <nav class="h-actions" aria-label="Liens"><a class="h-btn h-btn--primary" href="https://github.com/AmarSELMANI/algerian-coast-marine-bot" target="_blank" rel="noopener noreferrer">Code sur GitHub</a><a class="h-link h-link--under" href="../../" data-cut>Mon portfolio</a></nav>
+      <p class="leave__credits">Données météo et marines : <a href="https://open-meteo.com" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (CC&nbsp;BY&nbsp;4.0), avec les modèles de services météo européens. Trait de côte : © les contributeurs d’<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>. Bot et moteur : Mohamed Amar Selmani.</p>
+    </footer>
+  </div></section>
 
 </main>
 
-<!-- 8 · Credits -->
-<footer class="credits h-scene" data-theme="dark" data-ambient="dust">
-  <div class="h-wrap credits__inner" data-reveal-group>
-    <p class="credits__title" data-reveal>Marine Bot</p>
-    <dl class="credits__roll" data-reveal>
-      <div><dt>Moteur, seuils et bot</dt><dd>Mohamed Amar Selmani</dd></div>
-      <div><dt>Données météo et marines</dt><dd><a href="https://open-meteo.com" target="_blank" rel="noopener noreferrer">Open-Meteo</a>, CC&nbsp;BY&nbsp;4.0</dd></div>
-      <div><dt>Seuils d’après</dt><dd>les échelles de Beaufort et de Douglas</dd></div>
-    </dl>
-    <div class="credits__note" data-reveal>
-      <p><strong>Une prévision, pas un état de mer observé, ni une autorité de sécurité.</strong> Elle ne remplace ni les avis maritimes officiels, ni les consignes du port, ni les drapeaux des sauveteurs, ni votre jugement au bord de l’eau. L’ONM ne publie aucun flux d’avis lisible par une machine : les avis officiels ne sont donc pas vérifiés ici, et ils sont signalés comme non vérifiés, jamais comme absents.</p>
-      <p>Les seuils sont des hypothèses de départ, pas des observations locales. La hauteur et la période des vagues, comme la température de la mer, n’ont aucune mesure publique sur cette côte et restent non vérifiées.</p>
-    </div>
-    <nav class="credits__links" aria-label="Plus" data-reveal>
-      <a class="h-link h-link--key" href="https://github.com/AmarSELMANI/algerian-coast-marine-bot" target="_blank" rel="noopener noreferrer">Le code sur GitHub</a>
-      <a class="h-link" href="../../fr/" data-cut>Portfolio</a>
-      <a class="h-link" href="../../fr/work/naftal-ai/" data-cut>Naftal AI Platform</a>
-      <a class="h-link" href="../naftal-b2b/fr.html" data-cut>Naftal B2B</a>
-    </nav>
-  </div>
-</footer>
+<nav class="h-pager" data-pager aria-label="Écrans"></nav>
 
-<script src="../../assets/vendor/gsap.min.js"></script>
-<script src="../../assets/vendor/ScrollTrigger.min.js"></script>
-<script src="halation/glyphs.js?v=9"></script>
-<script src="halation/halation-motion.js?v=9"></script>
+<!-- These screens need a complete forecast. screens.js puts them before "Before you leave" once there is one. -->
+<template id="rest">
+  <section class="h-screen rates-screen" id="ratings" data-field="paper" aria-labelledby="rates-title"><div class="h-screen__frame">
+    <h2 class="h-headline" id="rates-title"></h2>
+    <ul class="rates" id="rates"></ul>
+  </div></section>
+
+  <section class="h-scene sheet day" id="day" data-layout="chart" aria-label="La journée passe"><div class="h-scene__stage">
+    <div class="sheet__map"><svg id="day-chart" aria-hidden="true" focusable="false"></svg><figure class="wind wind--day" id="day-wind"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="wind__ring" cx="50" cy="50" r="42"></circle><path class="wind__ring" d="M50 8V2M92 50h6M50 92v6M8 50H2"></path><text class="wind__north" x="50" y="-5">N</text><g class="wind__arrow" id="day-arrow"><path d="M50 78V34"></path><path class="wind__head" d="M50 18l9 19H41z"></path></g></svg><figcaption id="day-words"></figcaption></figure></div>
+    <div class="h-screen__frame">
+      <div class="h-scene__steps">
+          <div class="h-scene__step" data-part-step="morning"><h2 class="h-display"></h2><p class="h-lead when"></p><ul class="facts"></ul></div>
+          <div class="h-scene__step" data-part-step="midday"><h2 class="h-display"></h2><p class="h-lead when"></p><ul class="facts"></ul></div>
+          <div class="h-scene__step" data-part-step="afternoon"><h2 class="h-display"></h2><p class="h-lead when"></p><ul class="facts"></ul></div>
+      </div>
+      <div class="dayline" id="dayline" role="group" aria-label="Moment de la journée"><button type="button" data-part="morning"><b></b><span></span></button><button type="button" data-part="midday"><b></b><span></span></button><button type="button" data-part="afternoon"><b></b><span></span></button></div>
+    </div>
+  </div></section>
+
+  <section class="h-screen models" id="models" data-field="paper" aria-labelledby="models-title"><div class="h-screen__frame">
+    <div class="h-screen__copy"><h2 class="h-headline" id="models-title"></h2><p class="h-lead" id="models-text"></p><p class="models__limits" id="models-limits" data-optional></p></div>
+    <div class="poles" id="poles">
+      <figure id="pole-waves"><figcaption><span>Vagues</span> <strong></strong></figcaption><svg role="img"></svg></figure>
+      <figure id="pole-gusts"><figcaption><span>Rafales</span> <strong></strong></figcaption><svg role="img"></svg></figure>
+    </div>
+  </div></section>
+
+  <section class="h-screen msg" id="message" data-field="color" aria-labelledby="message-title"><div class="h-screen__frame">
+    <div class="h-screen__copy"><h2 class="h-headline" id="message-title">Chaque matin à 7 h, sur Telegram.</h2><p class="h-lead" id="message-of"></p><p class="msg__note">Dans le vrai bot, une IA peut reformuler les phrases. Elle ne peut pas changer une note.</p>
+      <div class="h-seg" role="group" aria-label="Langue du message" id="said"><button type="button" data-lang="en" lang="en" aria-pressed="false">English</button><button type="button" data-lang="fr" aria-pressed="true">Français</button></div></div>
+    <div class="bubble" id="telegram"></div>
+  </div></section>
+</template>
+<template id="rest-message">
+  <section class="h-screen msg msg--more" data-field="color"><div class="h-screen__frame">
+    <h2 class="h-headline"></h2>
+    <div class="bubble"></div>
+    <p class="msg__note">Dans le vrai bot, une IA peut reformuler les phrases. Elle ne peut pas changer une note.</p>
+  </div></section>
+</template>
+
+
+<script src="halation/lenis.min.js?v=23"></script>
+<script src="halation/glyphs.js?v=23"></script>
+<script src="halation/halation-motion.js?v=23"></script>
 <script>HalationGlyphs.mount(); Halation.init();</script>
-<script type="module" src="app.js?v=9"></script>
+<script type="module" src="app.js?v=23"></script>
+<script>/* this demo has no Italian edition: visitors from the Italian portfolio go back to it */try{if(localStorage.getItem('pf-lang')==='it')document.querySelectorAll('a[href^="../../"]').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace('../../','../../it/'))})}catch(e){}</script>
 </body>
 </html>
